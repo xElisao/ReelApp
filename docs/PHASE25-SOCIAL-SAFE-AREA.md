@@ -254,7 +254,15 @@ Instagram-/TikTok-Oberfläche. Vor Veröffentlichung in der Plattform
 prüfen. Ein geometrisch adaptives Layout pro Quellformat bleibt ein
 separater, späterer Verbesserungsschritt.
 
-**Abnahme:** Automatisierte Tests und GitHub-CI nach diesem Commit
-prüfen; Nutzer-Nachtest mit neuer Versionskennung und erneuter MP4
-steht noch aus. Der ältere 191-Test-Erfolg gilt für den **vorherigen**
-Farbwahl-Fix, nicht automatisch für diese Änderung.
+**Automatische Abnahme des Code-Commits `c59de4ca` erfolgreich:**
+GitHub-Actions-Lauf [`46275314097`](https://github.com/xElisao/ReelApp/actions/runs/46275314097)
+meldete **192/192 Tests grün**, einschließlich echter FFmpeg-Exporte,
+sowie erfolgreiche Staging-Abhängigkeitsprüfungen mit Python 3.12 und
+3.13. Die 191 früheren Tests gehörten zum vorherigen Farbwahl-Fix;
+der zusätzliche 192. Test deckt die neue Position im scharfen 16:9-Bild ab.
+
+**Manueller Nachtest noch offen:** Geschützte Test-App rebooten,
+`Social-Titelposition 1 | 2026-11-29` prüfen und das gespeicherte
+Reel mit den vorhandenen Vorschauclips erneut lokal exportieren.
+Auch die tatsächliche veröffentlichte Instagram- und TikTok-Ansicht
+ist nicht abschließend geprüft.
