@@ -36,7 +36,7 @@ from reel_export import (
 from staging_preflight import VideoPreflightError, inspect_videos
 
 
-LAB_BUILD = "Social-Schutzbereich 1 | 2026-11-24"
+LAB_BUILD = "Farbwahl-Fix 1 | 2026-11-29"
 
 
 st.set_page_config(
@@ -941,6 +941,8 @@ if clips_to_show:
     reel_title_text = ""
     reel_cta_text = ""
     reel_brand_color = None
+    reel_brand_color_error = None
+    reel_brand_color_signature = None
     reel_design_template = "classic"
     if reel_text_enabled:
         reel_title_text = st.text_input(
@@ -992,12 +994,39 @@ if clips_to_show:
             ),
         )
         if brand_color_enabled:
-            selected_brand_color = st.color_picker(
+            # Verzicht auf Streamlits dynamisch geladenen ColorPicker:
+            # dessen JS-Chunk kann nach einem Cloud-Deploy im Browser-Cache
+            # fehlen und das Formular mit "Failed to fetch dynamically
+            # imported module" blockieren. Selectbox und Textfeld sind
+            # bereits in der laufenden Test-App vorhanden.
+            brand_color_presets = {
+                "Dunkelblau (#245582)": "#245582",
+                "Rot (#AD2436)": "#AD2436",
+                "Gold (#F0C020)": "#F0C020",
+                "Dunkelgrün (#146B55)": "#146B55",
+            }
+            chosen_color_name = st.selectbox(
                 "Markenfarbe für Titel und Schlusszeile",
-                value="#245582",
-                key=f"velocut_reel_brand_color_{preview_identifier}",
+                options=[*brand_color_presets, "Eigene Farbe (HEX-Code)"],
+                index=0,
+                key=f"velocut_reel_brand_color_choice_{preview_identifier}",
             )
-            reel_brand_color = normalize_brand_color(selected_brand_color)
+            if chosen_color_name == "Eigene Farbe (HEX-Code)":
+                chosen_color_value = st.text_input(
+                    "Eigene Firmenfarbe (z. B. #245582)",
+                    value="#245582",
+                    max_chars=7,
+                    key=f"velocut_reel_brand_color_hex_{preview_identifier}",
+                )
+            else:
+                chosen_color_value = brand_color_presets[chosen_color_name]
+            try:
+                reel_brand_color = normalize_brand_color(chosen_color_value)
+                reel_brand_color_signature = reel_brand_color
+            except ReelExportError as exc:
+                reel_brand_color_error = str(exc)
+                reel_brand_color_signature = f"invalid:{chosen_color_value}"
+                st.error(f"Firmenfarbe korrigieren: {exc}")
             st.caption(
                 "Die Farbfläche ist für gute Lesbarkeit vollständig deckend. "
                 "Die Schrift wird automatisch schwarz oder weiß. "
@@ -1142,7 +1171,7 @@ if clips_to_show:
                 preview_identifier, reel_order, reel_background_mode,
                 reel_audio_mode, reel_transition_mode,
                 reel_fade_duration, reel_title_text, reel_cta_text,
-                reel_brand_color, reel_design_template,
+                reel_brand_color_signature, reel_design_template,
                 reel_safe_area_mode, reel_logo_signature, selected_edits_signature,
             ],
             ensure_ascii=True,
@@ -1169,6 +1198,7 @@ if clips_to_show:
         disabled=(
             len(selected_for_reel) < 2 or not order_valid
             or edit_error is not None or reel_logo_error is not None
+            or reel_brand_color_error is not None
         ),
         key=f"velocut_reel_render_{preview_identifier}",
     ):
