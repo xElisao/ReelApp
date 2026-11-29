@@ -122,3 +122,56 @@ hochqualitativer Originalvideo-Export. Die 1080-Pixel-Breite
 bleibt bei den aktuellen Preview-Quellen **Upscaling**, keine
 wiederhergestellte Kameraschärfe. **Keine neue OpenAI-Analyse
 erforderlich.**
+
+
+## Kontrollierter A/B-Praxistest Standard vs. Full-HD (29.11.2026)
+
+Nach dem ersten 1080p-Test hat der Nutzer **dieselben beiden Szenen
+mit denselben Texten** (Titel `Tolles Bild`, Schlusszeile
+`Coole Bilder`), der gleichen Firmenfarbe `#245582`, Modern-Layout,
+aktiviertem Social-Schutz, unscharfem Hintergrund, direktem Schnitt
+und ohne Ton nochmals mit **Standard (540 × 960)** exportiert.
+
+**Geprüfte Originaldateien aus dem Chat** (nicht ins öffentliche
+Repository hochgeladen):
+- Standard: `velocut_test_reel_9x16_blur_mute_cut_text_brand_modern_social (2).mp4`
+- Full-HD: `velocut_test_reel_9x16_blur_mute_cut_text_brand_modern_social_1080p.mp4`
+
+| `ffprobe` / Decoderprüfung | Standard | Full-HD |
+|---|---:|---:|
+| Auflösung | 540 × 960 | 1080 × 1920 |
+| Dauer | 6,000000 s | 6,000000 s |
+| Videobilder / Bildrate | 144 / 24 fps | 144 / 24 fps |
+| Codec / Pixelformat | H.264 / yuv420p | H.264 / yuv420p |
+| Audiospur | Keine | Keine |
+| Dateigröße | **284.101 Bytes** | **1.373.885 Bytes** |
+| Volldekodierung (`ffmpeg -v error -xerror`) | Fehlerfrei | Fehlerfrei |
+
+Full-HD enthält **viermal so viele Bildpunkte pro Frame**, benötigt
+hier aber **4,836-mal so viel Speicher**. Die Dateigrößenzunahme
+entspricht keiner proportionalen Zunahme echter Motivdetails.
+
+**Kontrollierter Bildvergleich:** Bei 0,5 s und 5,5 s sind Titel
+und Schlusszeile in beiden Versionen klar erkennbar, mit
+dunkelblauer Fläche und weißer Schrift im scharfen 16:9-Mittelbild.
+Die Bildinhalte stimmen an diesen Zeitpunkten überein. Nach
+Downscaling der Full-HD-Datei auf 540 × 960 mit Lanczos erreicht
+das vollständige 144-Frame-Video gegenüber Standard einen
+mittleren SSIM-Wert von **0,97289** (Minimum 0,96558);
+dies misst die *Ähnlichkeit der beiden Exporte* bei gleicher
+Bildgröße, **nicht** die Qualität gegenüber den Kameraoriginalen.
+
+**Praxiseinschätzung:** Die optionalen 1080p-Reels sind als
+hochaufgelöste Container inklusive proportional skalierter
+Texteinblendungen technisch funktionsfähig. Weil der Endexport
+noch aus höchstens 720 px großen Preview-Clips statt aus
+Originalaufnahmen arbeitet, ist eine substanzielle Verbesserung
+der Motivschärfe dadurch nicht belegt. Für die spätere Produktqualität
+hat **direktes Rendern aus den Originalvideos unter Wiederverwendung
+der gespeicherten Schnittzeiten** Vorrang vor weiterem Upscaling.
+
+**Offen:** Rendering-Zeiten beider Qualitätsstufen am
+Staging-Server messen, Export direkt aus Originalvideodateien
+implementieren und technisch absichern, anschließend finale
+App-Ansichten bei Instagram/TikTok prüfen. Keiner dieser
+Punkte wird durch diesen A/B-Test bereits erledigt.
