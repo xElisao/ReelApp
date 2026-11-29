@@ -172,7 +172,13 @@ Nur in der geschützten `staging_app.py`:
 Drei zusätzliche Regressionstests prüfen die Entfernung
 des problematischen Widgets, sichere vordefinierte HEX-
 Farben, eigenes HEX-Feld und Blockierung ungültiger Werte.
-**GitHub-CI-Status wird separat dokumentiert.**
+**GitHub-CI am 29.11.2026 erfolgreich:** insgesamt
+**191 von 191 Tests grün**, einschließlich der drei
+Regressionstests. Push-Lauf `46273013114`
+und PR-Lauf `46273017570` (Commit `aa1ee1e2`):
+Unit-Tests und die Staging-Abhängigkeitsprüfungen für
+Python 3.12 und 3.13 erfolgreich.
+**Manueller Browser-Nachtest des behobenen Widgets noch offen.**
 
 ## Browser-Abnahme noch offen
 
