@@ -266,3 +266,47 @@ der zusätzliche 192. Test deckt die neue Position im scharfen 16:9-Bild ab.
 Reel mit den vorhandenen Vorschauclips erneut lokal exportieren.
 Auch die tatsächliche veröffentlichte Instagram- und TikTok-Ansicht
 ist nicht abschließend geprüft.
+
+
+## Manuelle MP4-Abnahme der korrigierten Textposition (29.11.2026)
+
+**Nutzer-Nachtest bestätigt:** Nach Reboot zeigte die geschützte Staging-Test-App
+die Kennung `Social-Titelposition 1 | 2026-11-29`. Mit den vorhandenen
+Landschafts-Vorschauclips wurde ein neues Reel als
+`velocut_test_reel_9x16_blur_mute_cut_text_brand_modern_social (1).mp4`
+lokal exportiert und im Chat zur Prüfung bereitgestellt. Dieses Video
+wurde nicht in das öffentliche Repository übernommen.
+
+**Unabhängige Medienprüfung der tatsächlichen MP4:**
+- `ffprobe`: H.264, **540 × 960**, **24 fps**, **144 Frames**,
+  **6,000000 Sekunden**, ausschließlich eine Videospur (ohne Ton).
+- `ffmpeg` vollständige Dekodierung: **keine Fehlermeldung**.
+- Frames bei **0,5 s** und **5,5 s** sowie weitere Stichproben
+  untersucht. Die dunkelblaue Textfläche `#245582` und weiße Schrift
+  sind in Titel und Schlusszeile sichtbar und gut lesbar.
+- Vergleich der alten und neuen Brand/Modern/Social-Exporte mittels
+  Einzelbildern und Farbpixelmessung:
+  - Alter Anfangstitel: blaues Rechteck **y≈276–349**, überschneidet
+    die obere Kante des scharfen 16:9-Videobildes bei **y≈328**.
+  - Neuer Anfangstitel: blaues Rechteck **y≈345–419**, damit
+    **vollständig im scharfen Bereich** bei diesem 16:9-Material.
+  - Schlusszeile: blaues Rechteck **y≈530–603** in beiden Versionen,
+    unverändert und innerhalb des scharfen Bereichs (bis **y≈632**).
+  - Textflächen links (`x≈62` für den Titel) halten den rechten
+    Social-UI-Bereich weiterhin frei.
+- Es war **keine neue OpenAI-Analyse** erforderlich. Die Umpositionierung
+  ist ein lokaler FFmpeg-Export aus vorhandenen Vorschauclips.
+
+**Ergebnis: MANUELLE MP4-ABNAHME FÜR DIE 16:9-SOCIAL-TITELPOSITION
+BESTANDEN.** Das beweist weder eine garantierte sichere Platzierung
+in jeder Social-Media-App noch für alle anderen Quellseitenverhältnisse.
+Ausstehend bleiben ein kontrollierter Test in der endgültigen
+Instagram-Reel-Ansicht sowie TikTok mit realen Bedienelementen und
+verschiedenen Caption-Längen. Die vorherige Instagram-Editor-Vorschau
+war ein separater Test mit der alten Titelposition.
+
+**Automatische Absicherung:** GitHub-Actions-Lauf
+[`46275314097`](https://github.com/xElisao/ReelApp/actions/runs/46275314097)
+für den implementierenden Commit `c59de4ca`:
+**192/192 Tests erfolgreich**, Python 3.12 und 3.13 erfolgreich.
+Keine Änderung an `main`, Stripe, Kundendaten oder API-Verbrauch.
