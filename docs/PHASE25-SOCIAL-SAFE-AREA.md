@@ -135,6 +135,45 @@ Staging-Abhängigkeiten Python 3.12/3.13 ebenfalls grün.
 Der nachfolgende Testpositions-Fix `9ab31ec5`
 ändert ausschließlich die Prüfstelle im Testbild.
 
+## Farbwahl-Fix im Browser (29.11.2026)
+
+Beim vorbereitenden manuellen Social-Schutzbereich-Test
+meldete der Browser beim eingeblendeten Firmenfarbwähler
+`TypeError: Failed to fetch dynamically imported module:
+…/static/js/ColorPicker…js`. Dadurch wurde die Farbwahl
+nicht gerendert, obwohl `Modern (linksbündig)` und die
+Checkbox für Firmenfarben bereits auswählbar waren.
+Das ist ein Fehler beim Laden einer Streamlit-Frontend-
+Komponente, **kein Fehler im vom Nutzer ausgewählten Farbwert
+und noch keine Abnahme des Social-Reel-MP4**.
+
+Nur in der geschützten `staging_app.py`:
+- Der dynamisch importierte `st.color_picker` wird
+  **nicht mehr verwendet**.
+- Stattdessen reguläre `st.selectbox` mit voreingestellten
+  Firmenfarben **Dunkelblau `#245582`**, Rot `#AD2436`,
+  Gold `#F0C020`, Dunkelgrün `#146B55`.
+- Mit `Eigene Farbe (HEX-Code)` kann weiterhin ein
+  beliebiger sechsstelliger `#RRGGBB`-Code über ein
+  normales Texteingabefeld gewählt werden.
+- Alle Farbwerte werden durch die vorhandene sichere
+  Funktion `normalize_brand_color` geprüft. Ungültige
+  Farben zeigen eine verständliche Meldung und
+  **deaktivieren den Render-Button**.
+- Der Farbwert bzw. bei ungültiger Eingabe ein
+  eigener Fehlerwert fließt in die Signatur ein,
+  damit vorherige MP4-Vorschauen nicht als aktuell
+  erscheinen. Die Farbflächen im gerenderten MP4,
+  Kontrastwahl, Logo und Social-Schutzzone bleiben
+  unverändert.
+- Neues Label für den Browser-Nachtest:
+  **`Farbwahl-Fix 1 | 2026-11-29`**.
+
+Drei zusätzliche Regressionstests prüfen die Entfernung
+des problematischen Widgets, sichere vordefinierte HEX-
+Farben, eigenes HEX-Feld und Blockierung ungültiger Werte.
+**GitHub-CI-Status wird separat dokumentiert.**
+
 ## Browser-Abnahme noch offen
 
 - [x] Schutzbereich im FFmpeg-Export und sichere Platzierung
@@ -142,7 +181,7 @@ Der nachfolgende Testpositions-Fix `9ab31ec5`
 - [x] Automatisierte Tests angelegt
 - [x] GitHub CI: 188/188 Tests und Python 3.12/3.13 grün
 - [ ] **Echter Nutzer-MP4-Test:** Geschützte Streamlit-App
-      rebooten; oben `Social-Schutzbereich 1 | 2026-11-24`
+      rebooten; oben `Farbwahl-Fix 1 | 2026-11-29`
       prüfen. Bestehende zwei Landschaftsclips mit
       gespeichertem Vorschau-JSON ohne neue KI laden,
       Modern, Blau `#245582`, Titel
