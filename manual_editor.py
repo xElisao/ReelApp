@@ -163,6 +163,53 @@ def validate_manual_edits(edits: Sequence[ClipEdit]) -> None:
         raise EditorError(str(exc)) from exc
 
 
+def validate_original_export_edits(
+    edits: Sequence[ClipEdit],
+    original_paths: Sequence[Path],
+) -> None:
+    """Prüft manuell veränderte Schnitte, ohne niedrigauflösende MP4s zu rendern.
+
+    Der tatsächliche Originalexport erfolgt danach in reel_export.py.
+    Dateihashes müssen im aufrufenden Streamlit-Prozess abgeglichen sein.
+    """
+    validate_manual_edits(edits)
+    if not isinstance(original_paths, (list, tuple)) or not 1 <= len(original_paths) <= 3:
+        raise EditorError("Für den Originalexport fehlen Originalvideos.")
+    # Unveränderte Vorschläge wurden bereits bei der Vorschau geprüft.
+    changed = [edit for edit in edits if edit.changed]
+    if not changed:
+        return
+    metadata = {}
+    for number, path in enumerate(original_paths, 1):
+        try:
+            info = probe_video(path, source_id=f"video-{number}")
+        except (VideoProbeError, ValueError, OSError) as exc:
+            raise EditorError("Das Originalvideo konnte nicht geprüft werden.") from exc
+        if info.duration_seconds > MAX_SOURCE_SECONDS:
+            raise EditorError("Originalvideos dürfen maximal 60 Sekunden lang sein.")
+        metadata[info.source_id] = info
+    cuts = {}
+    for edit in changed:
+        info = metadata.get(edit.source_id)
+        if info is None:
+            raise EditorError("Ein Ausschnitt verweist auf ein unbekanntes Originalvideo.")
+        if edit.end_seconds > info.duration_seconds + 0.05:
+            raise EditorError("Der manuelle Ausschnitt reicht über das Originalvideo hinaus.")
+        if edit.source_id not in cuts:
+            try:
+                cuts[edit.source_id] = detect_hard_cuts(
+                    info.path, duration_seconds=info.duration_seconds,
+                )
+            except (ShotDetectionError, ValueError, OSError) as exc:
+                raise EditorError(
+                    "Die Schnittprüfung ist fehlgeschlagen; kein Export."
+                ) from exc
+        if crosses_hard_cut(edit.start_seconds, edit.end_seconds, cuts[edit.source_id]):
+            raise EditorError(
+                "Der geänderte Ausschnitt enthält einen erkannten harten Bildwechsel."
+            )
+
+
 def prepare_edited_segments(
     edits: Sequence[ClipEdit],
     original_paths: Sequence[Path] | None = None,

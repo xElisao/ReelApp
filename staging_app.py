@@ -20,6 +20,7 @@ from preview_clips import PreviewError, pick_suggestions, render_report_previews
 from manual_editor import (
     ClipEdit, EditorError, prepare_edited_segments,
     render_single_scene_preview, validate_manual_edits, validate_single_edit,
+    validate_original_export_edits,
 )
 from scene_preview_state import (
     expire_scene_preview, read_current_scene_preview,
@@ -36,7 +37,7 @@ from reel_export import (
 from staging_preflight import VideoPreflightError, inspect_videos
 
 
-LAB_BUILD = "Exportqualität 1 | 2026-11-29"
+LAB_BUILD = "Originalexport 1 | 2026-11-29"
 
 
 st.set_page_config(
@@ -841,7 +842,7 @@ if clips_to_show:
         "gleichen Originalvideo neu ausgeschnitten. "
         "Die KI-Beschreibungen beziehen sich auf die ursprünglichen Vorschläge. "
         "Aus 2 bis 3 ausgewählten Szenen entsteht ein gemeinsames "
-        "9:16-Hochkantvideo (540 × 960 Pixel). Die ursprünglichen Bilder "
+        "9:16-Hochkantvideo (540 × 960 oder 1080 × 1920 Pixel). Die ursprünglichen Bilder "
         "bleiben vollständig sichtbar. Ein weichgezeichneter Hintergrund "
         "ersetzt standardmäßig die schwarzen Balken. "
         "Ohne Ton ist die Standardeinstellung; vorhandener Originalton "
@@ -944,12 +945,40 @@ if clips_to_show:
     reel_output_resolution = (
         "full_hd" if reel_quality_label.startswith("Hochauflösend") else "standard"
     )
-    if reel_output_resolution == "full_hd":
+    reel_source_label = st.radio(
+        "Quelle für den fertigen Export",
+        [
+            "Vorschauclips (schneller, bisheriger Standard)",
+            "Originalvideos (mehr Bilddetails, Test)",
+        ],
+        horizontal=True,
+        key=f"velocut_reel_source_{preview_identifier}",
+        help=(
+            "Mit Originalvideos werden dieselben Szenenzeiten direkt aus den "
+            "erneut hochgeladenen Kameraaufnahmen verarbeitet. "
+            "Die Reihenfolge und der Dateiinhalt müssen exakt zur Vorschau passen. "
+            "Längerer Export, aber keine neue KI-Analyse."
+        ),
+    )
+    reel_from_original = reel_source_label.startswith("Originalvideos")
+    originals_match = _uploads_still_match_preview(uploads) if reel_from_original else True
+    if reel_from_original:
         st.caption(
-            "Test-Hochformat: 1080 × 1920 Pixel. Die Szenen stammen "
-            "weiterhin aus den reduzierten Vorschauclips; höhere "
-            "Bilddetails erfordern später einen Originalvideo-Export. "
-            "Keine neue KI-Analyse."
+            "Echte Bilddetails: direkter Schnitt aus Originaldateien "
+            "ohne neue KI-Auswertung. Bei kurzen oder niedrigauflösenden "
+            "Quellen werden keine Details künstlich erzeugt. "
+            "Die Verarbeitung kann deutlich länger dauern."
+        )
+        if not originals_match:
+            st.warning(
+                "Bitte genau dieselben Originalvideos in derselben Reihenfolge "
+                "hochladen, die für die Szenen-Vorschau verwendet wurden. "
+                "Bis dahin ist der Originalexport gesperrt."
+            )
+    elif reel_output_resolution == "full_hd":
+        st.caption(
+            "1080 × 1920 aus verkleinerten Vorschauclips ist Upscaling. "
+            "Für zusätzliche Quellbilddetails oben Originalvideos wählen."
         )
     st.markdown("##### ✍️ Texteinblendungen (optional)")
     reel_text_enabled = st.checkbox(
@@ -1196,8 +1225,10 @@ if clips_to_show:
                 reel_audio_mode, reel_transition_mode,
                 reel_fade_duration, reel_title_text, reel_cta_text,
                 reel_brand_color_signature, reel_design_template,
-                reel_safe_area_mode, reel_output_resolution, reel_logo_signature,
-                selected_edits_signature,
+                reel_safe_area_mode, reel_output_resolution,
+                "original" if reel_from_original and originals_match else (
+                    "invalid_originals" if reel_from_original else "preview"
+                ), reel_logo_signature, selected_edits_signature,
             ],
             ensure_ascii=True,
         ).encode("utf-8")
@@ -1224,32 +1255,13 @@ if clips_to_show:
             len(selected_for_reel) < 2 or not order_valid
             or edit_error is not None or reel_logo_error is not None
             or reel_brand_color_error is not None
+            or not originals_match
         ),
         key=f"velocut_reel_render_{preview_identifier}",
     ):
         with st.spinner("Die ausgewählten Szenen werden lokal zu einem MP4 zusammengesetzt ..."):
             try:
-                if any(edit.changed for edit in edits_for_reel):
-                    if not _uploads_still_match_preview(uploads):
-                        raise EditorError(
-                            "Die Originalvideos wurden seit der Vorschau "
-                            "ausgetauscht oder entfernt. Für neue Schnitte "
-                            "bitte die Vorschau mit den passenden Uploads "
-                            "nochmals erstellen."
-                        )
-                    with tempfile.TemporaryDirectory(
-                        prefix="velocut_edit_"
-                    ) as directory:
-                        original_paths = _write_uploaded_videos(
-                            uploads, directory
-                        )
-                        segments = prepare_edited_segments(
-                            edits_for_reel, original_paths
-                        )
-                else:
-                    segments = prepare_edited_segments(edits_for_reel)
-                output = render_test_reel(
-                    segments,
+                render_options = dict(
                     background_mode=reel_background_mode,
                     audio_mode=reel_audio_mode,
                     transition_mode=reel_transition_mode,
@@ -1261,8 +1273,55 @@ if clips_to_show:
                     design_template=reel_design_template,
                     safe_area_mode=reel_safe_area_mode,
                     output_resolution=reel_output_resolution,
-                    timeout_seconds=200 if reel_output_resolution == "full_hd" else 100,
+                    timeout_seconds=(
+                        300 if reel_from_original else
+                        200 if reel_output_resolution == "full_hd" else 100
+                    ),
                 )
+                if reel_from_original:
+                    # Der Hashvergleich verhindert eine stille Vermischung von
+                    # Vorschauzeiten und einem anderen Originalvideo.
+                    if not _uploads_still_match_preview(uploads):
+                        raise EditorError(
+                            "Originalvideos stimmen nicht mehr mit der Vorschau überein."
+                        )
+                    with tempfile.TemporaryDirectory(
+                        prefix="velocut_original_reel_"
+                    ) as directory:
+                        original_paths = _write_uploaded_videos(uploads, directory)
+                        validate_original_export_edits(edits_for_reel, original_paths)
+                        # Für den Originalexport die gewählten Zeitintervalle
+                        # direkt weiterreichen, nicht erneut 720px-MP4s rendern.
+                        segments = [
+                            ReelSegment(
+                                edit.source_id, edit.start_seconds,
+                                edit.end_seconds, edit.mp4_bytes,
+                            )
+                            for edit in edits_for_reel
+                        ]
+                        output = render_test_reel(
+                            segments, original_video_paths=original_paths,
+                            **render_options,
+                        )
+                else:
+                    if any(edit.changed for edit in edits_for_reel):
+                        if not _uploads_still_match_preview(uploads):
+                            raise EditorError(
+                                "Die Originalvideos wurden seit der Vorschau "
+                                "ausgetauscht oder entfernt. Für neue Schnitte "
+                                "bitte die Vorschau mit den passenden Uploads "
+                                "nochmals erstellen."
+                            )
+                        with tempfile.TemporaryDirectory(
+                            prefix="velocut_edit_"
+                        ) as directory:
+                            original_paths = _write_uploaded_videos(uploads, directory)
+                            segments = prepare_edited_segments(
+                                edits_for_reel, original_paths
+                            )
+                    else:
+                        segments = prepare_edited_segments(edits_for_reel)
+                    output = render_test_reel(segments, **render_options)
                 st.session_state["velocut_reel_bytes"] = output
                 st.session_state["velocut_reel_signature"] = reel_signature
                 st.success(
@@ -1294,7 +1353,8 @@ if clips_to_show:
                 f"{'_modern' if reel_design_template == 'modern' else ''}"
                 f"{'_social' if reel_safe_area_mode == 'social' else ''}"
                 f"{'_logo' if reel_logo_bytes is not None else ''}"
-                f"{'_1080p' if reel_output_resolution == 'full_hd' else ''}.mp4"
+                f"{'_1080p' if reel_output_resolution == 'full_hd' else ''}"
+                f"{'_original' if reel_from_original else ''}.mp4"
             ),
             mime="video/mp4",
             key=f"velocut_reel_download_{preview_identifier}",

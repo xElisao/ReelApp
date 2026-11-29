@@ -6,7 +6,9 @@ Standardmäßig weichgezeichneter Bildhintergrund.
 Das vollständige Quellbild bleibt in der Mitte sichtbar; optionale schwarze Balken.
 Diese Laborversion exportiert standardmäßig OHNE Ton; vorhandener Originalton
 kann beim Export ausdrücklich aktiviert werden. Keine Sprachanalyse/Musikmischung.
-Es wird weder das Originalvideo noch die OpenAI-API erneut benötigt.
+Der normale Export verwendet nur Vorschau-MP4s. Ein ausdrücklich aktivierter
+Originalvideo-Export liest stattdessen die lokalen Originaldateien erneut
+(mit identischen Schnittzeitfenstern), aber niemals die OpenAI-API.
 """
 
 from __future__ import annotations
@@ -24,6 +26,7 @@ from pathlib import Path
 from typing import Sequence
 
 from PIL import Image, ImageFont, UnidentifiedImageError
+from video_probe import VideoProbeError, probe_video
 
 
 MAX_SEGMENTS = 3
@@ -464,6 +467,50 @@ def _clip_has_audio(path: Path, *, timeout_seconds: int = 12) -> bool:
     return bool(result.stdout.strip())
 
 
+
+def _validated_original_video_sources(
+    segments: Sequence[ReelSegment],
+    original_video_paths: Sequence[Path],
+) -> dict[str, tuple[Path, bool]]:
+    """Originaldateien und Clipzeiten vor einem FFmpeg-Export überprüfen.
+
+    Zuordnung ausschließlich über video-1, video-2, ... in Upload-Reihenfolge.
+    Der Streamlit-Aufrufer muss vorher die Datei-Hashes gegen die beim
+    Vorschauerstellen gespeicherten Hashes abgleichen.
+    """
+    if (
+        isinstance(original_video_paths, (str, bytes, Path))
+        or not isinstance(original_video_paths, (list, tuple))
+        or not 1 <= len(original_video_paths) <= 3
+    ):
+        raise ReelExportError("Für den Originalexport fehlen die Originalvideos.")
+    sources: dict[str, tuple[Path, bool, float]] = {}
+    for number, item in enumerate(original_video_paths, 1):
+        if not isinstance(item, Path) or not item.is_file():
+            raise ReelExportError("Originalvideo nicht gefunden; bitte erneut hochladen.")
+        key = f"video-{number}"
+        try:
+            meta = probe_video(item, source_id=key)
+        except (VideoProbeError, ValueError, OSError) as exc:
+            raise ReelExportError(
+                "Das Originalvideo konnte nicht sicher geprüft werden."
+            ) from exc
+        if meta.duration_seconds > 60.05:
+            raise ReelExportError("Originalvideos dürfen höchstens 60 Sekunden lang sein.")
+        sources[key] = (item.resolve(), meta.has_audio, meta.duration_seconds)
+    for segment in segments:
+        info = sources.get(segment.source_id)
+        if info is None:
+            raise ReelExportError(
+                "Die gewählten Szenen passen nicht zur Reihenfolge der Originalvideos."
+            )
+        if segment.end_seconds > info[2] + 0.05:
+            raise ReelExportError(
+                "Ein Schnittpunkt liegt außerhalb der Originalvideolänge."
+            )
+    return {key: (value[0], value[1]) for key, value in sources.items()}
+
+
 def render_test_reel(
     segments: Sequence[ReelSegment],
     *,
@@ -478,14 +525,16 @@ def render_test_reel(
     design_template: str = "classic",
     safe_area_mode: str = "off",
     output_resolution: str = "standard",
+    original_video_paths: Sequence[Path] | None = None,
     timeout_seconds: int = 100,
 ) -> bytes:
     """Fügt bis zu drei kurze Clips mit normalisierter Hochkant-Leinwand zusammen.
 
     Jedes Segment wird standardmäßig auf 540x960 / 24fps / SAR=1 normalisiert.
-    Optional steht ein 1080x1920-Testexport bereit. Die Quelldetails bleiben
-    durch die höchstens 720px großen Vorschauclips begrenzt; kein Ersatz für
-    einen späteren Export direkt aus Originalvideos.
+    Optional steht 1080x1920 bereit. Ohne original_video_paths stammen die
+    Bilddetails aus höchstens 720px großen Vorschauclips. Mit ausdrücklich
+    gewählten, bereits hashgeprüften Originalvideos und denselben Schnittzeiten
+    werden die Quellbilder stattdessen lokal direkt dekodiert (keine neue KI).
     Audio: standardmäßig stumm. Bei "original" wird die schon in der
     Vorschau vorhandene Tonspur übernommen; stumme Clips erhalten an
     gleicher Position lokal erzeugte Stille für einen stabilen Export.
@@ -536,8 +585,12 @@ def render_test_reel(
         raise ReelExportError("Unbekannter Hintergrundmodus.")
     if audio_mode not in AUDIO_MODES:
         raise ReelExportError("Unbekannter Tonmodus.")
-    if timeout_seconds <= 0:
+    if not isinstance(timeout_seconds, int) or timeout_seconds <= 0:
         raise ReelExportError("Ungültiges Render-Zeitlimit.")
+    original_sources = (
+        _validated_original_video_sources(segments, original_video_paths)
+        if original_video_paths is not None else None
+    )
     ffmpeg = shutil.which("ffmpeg")
     if ffmpeg is None:
         raise ReelExportError("FFmpeg fehlt auf dem Testserver.")
@@ -547,12 +600,23 @@ def render_test_reel(
         cmd = [ffmpeg, "-hide_banner", "-nostdin", "-loglevel", "error", "-y"]
         graph = []
         for index, segment in enumerate(segments):
-            clip_path = target / f"clip_{index:02d}.mp4"
-            clip_path.write_bytes(segment.mp4_bytes)
-            cmd.extend(["-i", str(clip_path)])
+            if original_sources is None:
+                clip_path = target / f"clip_{index:02d}.mp4"
+                clip_path.write_bytes(segment.mp4_bytes)
+                cmd.extend(["-i", str(clip_path)])
+                has_audio = _clip_has_audio(clip_path) if audio_mode == "original" else False
+            else:
+                original_path, has_audio = original_sources[segment.source_id]
+                # -ss vor -i für effizientes, genaues Seeken beim Re-Encoding;
+                # -t begrenzt den eingelesenen Bereich. Keine Shell-Kommandos.
+                cmd.extend([
+                    "-ss", f"{segment.start_seconds:.6f}",
+                    "-t", f"{segment.duration_seconds:.6f}",
+                    "-i", str(original_path),
+                ])
             if audio_mode == "original":
                 segment_duration = f"{segment.duration_seconds:.6f}"
-                if _clip_has_audio(clip_path):
+                if has_audio:
                     # Einheitliches Format für die FFmpeg-Verkettung.
                     # apad/atrim hält Audio exakt auf der Videolänge;
                     # sehr kurze Tonspuren bleiben sonst nicht synchron.
