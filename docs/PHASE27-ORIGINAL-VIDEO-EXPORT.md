@@ -71,3 +71,29 @@ direkt auf die Originalaufnahmen angewendet werden.
   vorhandenes Video und JSON ohne neue KI hochladen,
   Quelle **Originalvideos** + Auflösung **1080 × 1920**,
   MP4 erstellen und auf Bilddetails sowie Laufzeit prüfen.
+
+## CI-Status – verifiziert am 29.11.2026
+
+Der implementierende Commit
+[`6446fa1f`](https://github.com/xElisao/ReelApp/commit/6446fa1fcaa5717a281254e9c62f16407f7084c6)
+wurde in GitHub Actions mit Lauf
+[`46278304409`](https://github.com/xElisao/ReelApp/actions/runs/46278304409)
+erfolgreich geprüft:
+
+- **204 von 204 Tests bestanden** (gegenüber vorher 197).
+- Echte FFmpeg-Originalvideo-Tests: synthetische 1280×720-Quelle,
+  zwei unterschiedliche Schnittzeitfenster, 1080×1920-Ausgabe,
+  H.264, 24 fps, 48 Bilder und fehlerfreie Volldekodierung.
+- Echte Audio-/Fade-Prüfung mit Originalton, Ausgabedauer 1,5 s.
+- Strenge Ablehnung falscher Quell-ID, fehlender Dateien
+  und überlanger Schnittzeitfenster.
+- Regression für manuell veränderte Szenen: Shot-Grenzen werden
+  kontrolliert; keine unnötigen 720px-Zwischenclips.
+- Streamlit-Absicherung: Hash-Bedingung, deaktivierter Render-Button
+  bei Quellmismatch, Cache-Unterscheidung und Dateinamenssuffix.
+- **Staging-Abhängigkeiten Python 3.12 und Python 3.13 erfolgreich**.
+
+**Einschränkung:** Das ist eine erfolgreiche automatisierte Abnahme.
+Die konkrete Streamlit-Browser-Sitzung und das reale Nutzer-Originalvideo
+sind noch nicht mit dieser Änderung getestet. Keine Freigabe
+für den öffentlichen Verkauf oder eine Garantie für perfekte Schnitte.
