@@ -74,3 +74,51 @@ geprüft:
   `Exportqualität 1 | 2026-11-29` und einen echten Export mit beiden
   Qualitätsstufen prüfen; Dateigrößen, Layout und Verarbeitungszeit
   vergleichen. Nur die geschützte Staging-Test-App verwenden.
+
+
+## Echter Nutzer-MP4-Test: 1080 × 1920 (29.11.2026)
+
+**Getestete Datei:** Vom Nutzer nach Aktivierung von
+`Hochauflösend (1080 × 1920, Test)` bereitgestelltes MP4 mit
+`blur / mute / cut / text / brand / modern / social / _1080p`.
+Der Clip wurde nicht ins öffentliche Repository geladen.
+
+**Unabhängig per `ffprobe` ermittelt:**
+- Auflösung: **1080 × 1920 Pixel**, H.264 / yuv420p
+- Laufzeit: **6,000000 s**, Bildrate **24 fps**, **144 Frames**
+- Ton: **keine Audiospur** (wie vom Nutzer gewählt)
+- Größe: **1.373.885 Bytes** (ca. 1,37 MB dezimal)
+- Dekodierung aller Frames mit `ffmpeg -v error -xerror -f null`:
+  **fehlerfrei**
+
+**Bild- und Social-Layout-Prüfung:**
+- Stichproben bei 0,5 / 2,5 / 3,5 / 5,5 Sekunden aus der MP4 erzeugt
+- Anfangstitel **„Tolles Bild“**, Schlusszeile **„Coole Bilder“**
+  sichtbar und lesbar, dunkle Markenfarbfläche und weiße Schrift
+- Bei 0,5 s: gemessene passende blaue Pixel im Titelbereich
+  ungefähr **x=124–460, y=690–769**; bei 5,5 s im CTA-Bereich
+  ungefähr **x=124–517, y=1130–1209**.
+- Beim getesteten 16:9-Material liegt das scharfe Mittelbild
+  ungefähr **y=656–1264**, somit sind die beiden Textflächen
+  vollständig darin und die rechte App-Aktionsspalte bleibt frei.
+  Dies ist **keine plattformübergreifende Safe-Area-Garantie**.
+- Vergleich mit dem zuvor bereitgestellten 540 × 960-MP4
+  (ebenfalls 6,0 s und 144 Frames): **284.186 Bytes** gegenüber
+  **1.373.885 Bytes** (Faktor ca. 4,83). **Achtung:** Die
+  Texteinblendungen unterscheiden sich zwischen diesen zwei
+  Dateien, deshalb ist dieser Größenvergleich **kein streng
+  kontrollierter A/B-Qualitätsvergleich**.
+- Ein Logo war im Nutzer-MP4 **nicht** enthalten; diese Kombination
+  wurde nur in automatisierten FFmpeg-Tests bestätigt.
+- Die **Renderdauer** wurde nicht gemessen; kein Beleg, dass
+  Full-HD auf dem Streamlit-Server ausreichend schnell ist.
+
+**Ergebnis:** Der **manuelle technische Full-HD-MP4-Test ist
+bestanden** (Format, Laufzeit, Darstellung, Dekodierung und
+Textposition). **Noch offen**: kontrollierter Standard-vs.-Full-HD-
+Vergleich mit identischem Text und Videomaterial, Geschwindigkeits-
+messung, Test im tatsächlichen Instagram-/TikTok-Player sowie
+hochqualitativer Originalvideo-Export. Die 1080-Pixel-Breite
+bleibt bei den aktuellen Preview-Quellen **Upscaling**, keine
+wiederhergestellte Kameraschärfe. **Keine neue OpenAI-Analyse
+erforderlich.**
