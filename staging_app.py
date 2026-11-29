@@ -36,7 +36,7 @@ from reel_export import (
 from staging_preflight import VideoPreflightError, inspect_videos
 
 
-LAB_BUILD = "Social-Titelposition 1 | 2026-11-29"
+LAB_BUILD = "Exportqualität 1 | 2026-11-29"
 
 
 st.set_page_config(
@@ -928,6 +928,29 @@ if clips_to_show:
             "enthalten. Diese Testfunktion bitte zunächst nur mit "
             "eigenen oder freigegebenen Aufnahmen verwenden."
         )
+    st.markdown("##### 🎞️ Exportqualität (Test)")
+    reel_quality_label = st.radio(
+        "Auflösung des fertigen Reels",
+        ["Standard (540 × 960, schneller)", "Hochauflösend (1080 × 1920, Test)"],
+        horizontal=True,
+        key=f"velocut_reel_quality_{preview_identifier}",
+        help=(
+            "Die höhere Pixelzahl kann schärfere Texteinblendungen liefern, "
+            "aber keine neuen Bilddetails aus den maximal 720 Pixel "
+            "großen Szenenvorschauen herstellen. "
+            "Der Export dauert länger und benötigt mehr Ressourcen."
+        ),
+    )
+    reel_output_resolution = (
+        "full_hd" if reel_quality_label.startswith("Hochauflösend") else "standard"
+    )
+    if reel_output_resolution == "full_hd":
+        st.caption(
+            "Test-Hochformat: 1080 × 1920 Pixel. Die Szenen stammen "
+            "weiterhin aus den reduzierten Vorschauclips; höhere "
+            "Bilddetails erfordern später einen Originalvideo-Export. "
+            "Keine neue KI-Analyse."
+        )
     st.markdown("##### ✍️ Texteinblendungen (optional)")
     reel_text_enabled = st.checkbox(
         "Titel und Schlusszeile einblenden",
@@ -1173,7 +1196,8 @@ if clips_to_show:
                 reel_audio_mode, reel_transition_mode,
                 reel_fade_duration, reel_title_text, reel_cta_text,
                 reel_brand_color_signature, reel_design_template,
-                reel_safe_area_mode, reel_logo_signature, selected_edits_signature,
+                reel_safe_area_mode, reel_output_resolution, reel_logo_signature,
+                selected_edits_signature,
             ],
             ensure_ascii=True,
         ).encode("utf-8")
@@ -1236,6 +1260,8 @@ if clips_to_show:
                     brand_color=reel_brand_color,
                     design_template=reel_design_template,
                     safe_area_mode=reel_safe_area_mode,
+                    output_resolution=reel_output_resolution,
+                    timeout_seconds=200 if reel_output_resolution == "full_hd" else 100,
                 )
                 st.session_state["velocut_reel_bytes"] = output
                 st.session_state["velocut_reel_signature"] = reel_signature
@@ -1267,7 +1293,8 @@ if clips_to_show:
                 f"{'_brand' if reel_brand_color is not None else ''}"
                 f"{'_modern' if reel_design_template == 'modern' else ''}"
                 f"{'_social' if reel_safe_area_mode == 'social' else ''}"
-                f"{'_logo' if reel_logo_bytes is not None else ''}.mp4"
+                f"{'_logo' if reel_logo_bytes is not None else ''}"
+                f"{'_1080p' if reel_output_resolution == 'full_hd' else ''}.mp4"
             ),
             mime="video/mp4",
             key=f"velocut_reel_download_{preview_identifier}",

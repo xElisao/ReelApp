@@ -1,0 +1,58 @@
+# Phase 26 – Optionale Exportauflösung 1080 × 1920 (Labor)
+
+**Stand:** 29.11.2026. Nur Branch `feature/velocut-2-video-analysis`; keine Änderung an
+`main`, Stripe, Kundendaten oder Zugriffsschutz der Test-App.
+
+## Ausgangslage und Entscheidung
+
+Der bestehende Reel-Export rendert auf **540 × 960 Pixel / 24 fps**.
+Die lokalen Szenenvorschauen werden vorher in `preview_clips.py`
+mit `scale=720:720:force_original_aspect_ratio=decrease`
+auf maximal **720 Pixel Kantenlänge** reduziert. Ein Full-HD-Export
+aus diesen MP4-Vorschauen ist daher zunächst ein **Upscale**, keine
+Wiederherstellung verlorener Originaldetails. Wir kennzeichnen die
+Funktion ausdrücklich als *Test-Hochformat*, nicht als bereits
+vollwertige Produktionsqualität. Für wirkliche Details muss später
+beim Endexport das Originalvideo erneut mit den gespeicherten
+Schnittzeitfenstern verarbeitet werden (ohne neue KI-Analyse).
+
+## Änderung
+
+- Neue Wahl im geschützten Streamlit-Labor:
+  **Standard (540 × 960, schneller)** oder
+  **Hochauflösend (1080 × 1920, Test)**; Standard bleibt voreingestellt.
+- `render_test_reel(..., output_resolution="standard"|"full_hd")`
+  akzeptiert ausschließlich feste Werte, vor FFmpeg validiert.
+- FFmpeg skaliert Leinwand, scharfes Mittelbild und Blur-/Letterbox-
+  Hintergrund passend auf 1080 × 1920. 24 fps, H.264, YUV420p und
+  Audiowahl bleiben erhalten; bei Full-HD wird CRF **24** statt **28**
+  verwendet (bessere Qualität, höherer Aufwand und größere Dateien).
+- Titel, CTA, Schrift, Zeilenumbruch, Textflächen, Logo-Abstände und
+  Social-Schutzkorridor werden mit Faktor 2 skaliert. Ein vorbereitetes
+  Logo wird für das größere Bild mit Lanczos skaliert; dies erzeugt
+  **keine neuen Bilddetails**. Standard-Graphen behalten ihre Positionen.
+- Für den Full-HD-Test: maximales Ausgabevolumen 80 MB statt 40 MB,
+  separates Renderlimit 200 s in Staging statt 100 s. Die teurere
+  Option wird **nicht automatisch** verwendet.
+- Die Qualitätswahl wird in die Reel-Cache-Signatur aufgenommen:
+  Beim Umschalten darf kein altes Video als aktueller Export erscheinen.
+  Downloads enthalten bei Test-Hochformat das Suffix `_1080p`.
+- Neue Testversionskennung: `Exportqualität 1 | 2026-11-29`.
+
+## Tests und offene Punkte
+
+- Ungültige Qualitätswerte und mögliche Filter-Manipulationen werden
+  vor dem lokalen FFmpeg-Aufruf abgewiesen.
+- Graphvergleich prüft unveränderten 540p-Standard und korrekte
+  Verdopplung von Leinwand, Text-/Social-Positionen und Logo.
+- Echter Full-HD-MP4-Test mit synthetischen Clips, Firmenfarbe,
+  modernem Titel, Schlusszeile und Logo. `ffprobe` prüft 1080 × 1920,
+  24 fps, 48 Frames bei 2 s sowie Videospur; FFmpeg prüft Farbpixel.
+- UI-Regressionsprüfung sichert Auswahl, Cache-Signatur, Dateinamen.
+- Erst nach grünem GitHub-CI und manuellem Export darf der Teiltest
+  abgenommen werden; reale Smartphones und unterschiedliche Ausgangs-
+  videos bleiben zusätzlich zu testen.
+- **Nicht erfüllt:** Export direkt aus dem hochauflösenden Original;
+  dokumentierter Folgeschritt, damit „1080p“ nicht fälschlich als
+  höhere *Quellbildschärfe* verkauft wird. Keine zusätzlichen
+  OpenAI-Aufrufe oder KI-API-Kosten für diese Änderung.

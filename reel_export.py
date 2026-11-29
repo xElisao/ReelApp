@@ -1,7 +1,8 @@
 """Erster lokaler MP4-Reel-Export aus bereits geprüften Vorschauclips.
 
 Die Clips bleiben temporär und in der aktuellen Streamlit-Sitzung.
-Hochkantformat (540x960), standardmäßig mit weichgezeichnetem Bildhintergrund.
+Hochkantformat: Standard 540x960; optional Testexport 1080x1920.
+Standardmäßig weichgezeichneter Bildhintergrund.
 Das vollständige Quellbild bleibt in der Mitte sichtbar; optionale schwarze Balken.
 Diese Laborversion exportiert standardmäßig OHNE Ton; vorhandener Originalton
 kann beim Export ausdrücklich aktiviert werden. Keine Sprachanalyse/Musikmischung.
@@ -35,6 +36,9 @@ AUDIO_MODES = frozenset({"mute", "original"})
 TRANSITION_MODES = frozenset({"cut", "fade"})
 DESIGN_TEMPLATES = frozenset({"classic", "modern"})
 SAFE_AREA_MODES = frozenset({"off", "social"})
+# Die Qualitätswahl ist strikt begrenzt; alte Aufrufer behalten 540x960.
+EXPORT_RESOLUTIONS = {"standard": (540, 960), "full_hd": (1080, 1920)}
+MAX_FULL_HD_REEL_BYTES = 80 * 1024 * 1024
 # Gemeinsamer konservativer Bereich für 540×960-Reels. Meta nennt
 # ca. 14% oben, 35% unten und 6% an den Seiten; TikTok reserviert
 # zusätzliche Fläche rechts für Aktionen. Kein Plattformversprechen:
@@ -126,7 +130,7 @@ def _brand_text_style(brand_color: str | None) -> tuple[str, str]:
     return f"0x{brand_color[1:]}", font_color
 
 
-def _wrap_social_text(value: str, font_size: int) -> list[str]:
+def _wrap_social_text(value: str, font_size: int, max_width: int = 280) -> list[str]:
     """Umbruch nach tatsächlicher Schriftbreite statt Zeichenzahl.
 
     Einschließlich Textboxrand bleibt die Schrift innerhalb des
@@ -134,7 +138,6 @@ def _wrap_social_text(value: str, font_size: int) -> list[str]:
     gegebenenfalls zeichenweise umgebrochen.
     """
     font = ImageFont.truetype(str(OVERLAY_FONT_PATH), font_size)
-    max_width = 280
     lines: list[str] = []
     current = ""
     for word in value.split():
@@ -173,6 +176,7 @@ def _append_reel_text_overlays(
     brand_color: str | None = None,
     design_template: str = "classic",
     safe_area_mode: str = "off",
+    resolution_scale: int = 1,
 ) -> str:
     """Blendet optionale Texte in sicheren Bereichen ein, ohne KI-Aufruf.
 
@@ -197,11 +201,11 @@ def _append_reel_text_overlays(
     if design_template == "classic":
         wrap_width, font_size, border_width, line_spacing = 16, 30, 16, 6
         x_position = "(w-text_w)/2"
-        title_y, cta_y = "150", "h-185-text_h"
+        title_y, cta_y = str(150 * resolution_scale), f"h-{185 * resolution_scale}-text_h"
     else:
         wrap_width, font_size, border_width, line_spacing = 14, 28, 12, 7
-        x_position = "44"
-        title_y, cta_y = "210", "h-235-text_h"
+        x_position = str(44 * resolution_scale)
+        title_y, cta_y = str(210 * resolution_scale), f"h-{235 * resolution_scale}-text_h"
     if safe_area_mode == "social":
         # Logo links oben, Titel bei typischen 16:9-Quellen komplett
         # innerhalb des scharfen Mittelbildes; CTA und rechte
@@ -209,18 +213,28 @@ def _append_reel_text_overlays(
         # Alte Layouts bleiben bei safe_area_mode="off" unverändert.
         font_size = 27 if design_template == "classic" else 26
         border_width, line_spacing = 10, 5
-        x_position = "(450-text_w)/2" if design_template == "classic" else "72"
-        title_y = str(
-            SOCIAL_TITLE_CLASSIC_Y if design_template == "classic"
-            else SOCIAL_TITLE_MODERN_Y
+        x_position = (
+            f"({450 * resolution_scale}-text_w)/2"
+            if design_template == "classic" else str(72 * resolution_scale)
         )
-        cta_y = "600-text_h" if design_template == "classic" else "595-text_h"
+        title_y = str(
+            (SOCIAL_TITLE_CLASSIC_Y if design_template == "classic"
+             else SOCIAL_TITLE_MODERN_Y) * resolution_scale
+        )
+        cta_y = (
+            f"{(600 if design_template == 'classic' else 595) * resolution_scale}-text_h"
+        )
+    # Schrift, Textflächen und Abstände müssen zusammen mit der Leinwand
+    # wachsen; nur Pixelzahl zu erhöhen würde die Schrift halbieren.
+    font_size *= resolution_scale
+    border_width *= resolution_scale
+    line_spacing *= resolution_scale
     for kind, text in (("title", title_text), ("cta", cta_text)):
         if not text:
             continue
         text_path = target / f"overlay_{kind}.txt"
         if safe_area_mode == "social":
-            lines = _wrap_social_text(text, font_size)
+            lines = _wrap_social_text(text, font_size, max_width=280 * resolution_scale)
         else:
             lines = textwrap.wrap(
                 text, width=wrap_width,
@@ -302,14 +316,26 @@ def _append_reel_logo_overlay(
     graph: list[str], output_video_label: str,
     logo_input_index: int,
     safe_area_mode: str = "off",
+    resolution_scale: int = 1,
 ) -> str:
-    """Setzt das gereinigte Logo in die ausgewählte sichere Position."""
+    """Setzt das gereinigte Logo im selben relativen Größenverhältnis ein."""
     if safe_area_mode == "social":
-        x_pos, y_pos = str(SOCIAL_LOGO_LEFT), str(SOCIAL_LOGO_TOP)
+        x_pos = str(SOCIAL_LOGO_LEFT * resolution_scale)
+        y_pos = str(SOCIAL_LOGO_TOP * resolution_scale)
     else:
-        x_pos, y_pos = f"W-w-{LOGO_MARGIN_RIGHT}", str(LOGO_MARGIN_TOP)
+        x_pos = f"W-w-{LOGO_MARGIN_RIGHT * resolution_scale}"
+        y_pos = str(LOGO_MARGIN_TOP * resolution_scale)
+    logo_label = f"{logo_input_index}:v:0"
+    if resolution_scale != 1:
+        # Gleiche relative Logo-Größe; das bereits normalisierte PNG
+        # wird lokal skaliert. Das erzeugt keine neuen Quelldetails.
+        graph.append(
+            f"[{logo_label}]scale=iw*{resolution_scale}:ih*{resolution_scale}:"
+            "flags=lanczos[reel_scaled_logo]"
+        )
+        logo_label = "reel_scaled_logo"
     graph.append(
-        f"[{output_video_label}][{logo_input_index}:v:0]"
+        f"[{output_video_label}][{logo_label}]"
         f"overlay=x={x_pos}:y={y_pos}:"
         "shortest=0:format=auto,"
         "format=yuv420p,settb=AVTB,fps=24"
@@ -451,12 +477,15 @@ def render_test_reel(
     brand_color: str | None = None,
     design_template: str = "classic",
     safe_area_mode: str = "off",
+    output_resolution: str = "standard",
     timeout_seconds: int = 100,
 ) -> bytes:
     """Fügt bis zu drei kurze Clips mit normalisierter Hochkant-Leinwand zusammen.
 
-    Jedes Segment wird auf 540x960 / 24fps / SAR=1 normalisiert; unterschiedliche
-    Originalauflösungen und Seitenverhältnisse sind damit zulässig.
+    Jedes Segment wird standardmäßig auf 540x960 / 24fps / SAR=1 normalisiert.
+    Optional steht ein 1080x1920-Testexport bereit. Die Quelldetails bleiben
+    durch die höchstens 720px großen Vorschauclips begrenzt; kein Ersatz für
+    einen späteren Export direkt aus Originalvideos.
     Audio: standardmäßig stumm. Bei "original" wird die schon in der
     Vorschau vorhandene Tonspur übernommen; stumme Clips erhalten an
     gleicher Position lokal erzeugte Stille für einen stabilen Export.
@@ -488,6 +517,13 @@ def render_test_reel(
     brand_color = normalize_brand_color(brand_color)
     if not isinstance(safe_area_mode, str) or safe_area_mode not in SAFE_AREA_MODES:
         raise ReelExportError("Ungültiger Social-Schutzbereich.")
+    if (
+        not isinstance(output_resolution, str)
+        or output_resolution not in EXPORT_RESOLUTIONS
+    ):
+        raise ReelExportError("Ungültige Exportauflösung.")
+    canvas_width, canvas_height = EXPORT_RESOLUTIONS[output_resolution]
+    resolution_scale = canvas_width // 540
     if (
         not isinstance(design_template, str)
         or design_template not in DESIGN_TEMPLATES
@@ -546,14 +582,14 @@ def render_test_reel(
                 graph.extend([
                     f"[{index}:v:0]fps=24,setsar=1,split=2[bg{index}][fg{index}]",
                     f"[bg{index}]"
-                    "scale=540:960:force_original_aspect_ratio=increase,"
-                    "crop=540:960,"
-                    "boxblur=luma_radius=18:luma_power=2:"
-                    "chroma_radius=9:chroma_power=2,"
+                    f"scale={canvas_width}:{canvas_height}:force_original_aspect_ratio=increase,"
+                    f"crop={canvas_width}:{canvas_height},"
+                    f"boxblur=luma_radius={18 * resolution_scale}:luma_power=2:"
+                    f"chroma_radius={9 * resolution_scale}:chroma_power=2,"
                     "eq=brightness=-0.055:saturation=0.9"
                     f"[blur{index}]",
                     f"[fg{index}]"
-                    "scale=540:960:force_original_aspect_ratio=decrease:"
+                    f"scale={canvas_width}:{canvas_height}:force_original_aspect_ratio=decrease:"
                     "force_divisible_by=2,setsar=1"
                     f"[sharp{index}]",
                     f"[blur{index}][sharp{index}]"
@@ -566,9 +602,9 @@ def render_test_reel(
                 graph.append(
                     f"[{index}:v:0]"
                     "fps=24,"
-                    "scale=540:960:force_original_aspect_ratio=decrease:"
+                    f"scale={canvas_width}:{canvas_height}:force_original_aspect_ratio=decrease:"
                     "force_divisible_by=2,"
-                    "pad=540:960:(ow-iw)/2:(oh-ih)/2:color=black,"
+                    f"pad={canvas_width}:{canvas_height}:(ow-iw)/2:(oh-ih)/2:color=black,"
                     "setsar=1,format=yuv420p,setpts=PTS-STARTPTS,"
                     f"trim=duration={segment.duration_seconds:.6f},settb=AVTB,fps=24"
                     f"[v{index}]"
@@ -623,6 +659,7 @@ def render_test_reel(
         output_video_label = _append_reel_text_overlays(
             graph, target, total_seconds, title_text, cta_text,
             brand_color, design_template, safe_area_mode,
+            resolution_scale,
         )
         if logo_png_bytes is not None:
             logo_path = target / "brand_logo.png"
@@ -633,7 +670,7 @@ def render_test_reel(
             ])
             output_video_label = _append_reel_logo_overlay(
                 graph, output_video_label, logo_input_index,
-                safe_area_mode,
+                safe_area_mode, resolution_scale,
             )
         destination = target / "velocut_test_reel.mp4"
         cmd.extend([
@@ -655,7 +692,8 @@ def render_test_reel(
         else:
             cmd.append("-an")
         cmd.extend([
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "28",
+            "-c:v", "libx264", "-preset", "veryfast",
+            "-crf", "24" if resolution_scale == 2 else "28",
             "-pix_fmt", "yuv420p", "-threads", "2",
             "-movflags", "+faststart", str(destination),
         ])
@@ -675,7 +713,8 @@ def render_test_reel(
                 "Die Vorschauclips konnten nicht zu einem MP4-Reel kombiniert werden."
             )
         size = destination.stat().st_size
-        if not 8 <= size <= MAX_REEL_BYTES:
+        max_bytes = MAX_FULL_HD_REEL_BYTES if resolution_scale == 2 else MAX_REEL_BYTES
+        if not 8 <= size <= max_bytes:
             raise ReelExportError("Das erstellte Reel überschreitet das Größenlimit.")
         output = destination.read_bytes()
         if output[4:8] != b"ftyp":
