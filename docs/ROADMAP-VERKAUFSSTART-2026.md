@@ -201,6 +201,16 @@ Diesen Zahlungs- und Anmeldepfad nicht ungeprüft in den Verkauf übernehmen.
   Originalton) und Testserver-Python 3.12/3.13.
   **Echter Nutzer-Browser-Test und Schutzmodus-Cache-Wechsel
   noch offen; keine universelle Plattformgarantie.**
+  **Farbwahl-Staging-Fix vom 29.11.2026:** Beim
+  Browser-Praxistest konnte das Streamlit-Frontend den
+  `ColorPicker…js`-Baustein nicht dynamisch laden.
+  Das problematische `st.color_picker` wurde deshalb
+  durch eine reguläre Farbliste mit Dunkelblau `#245582`,
+  Rot `#AD2436`, Gold und Dunkelgrün plus optionales
+  eigenes HEX-Textfeld ersetzt. Strenge Validierung vor
+  FFmpeg und sichere Cache-Signatur bleiben erhalten.
+  Version `Farbwahl-Fix 1 | 2026-11-29` – realer
+  Browser-Nachtest dieser Reparatur noch ausstehend.
   **Realer Nutzer-MP4-Test mit Design Modern am 24.11.2026
   bestanden:** Datei
   `velocut_test_reel_9x16_blur_mute_fade_050cs_text_brand_modern_logo.mp4`
@@ -416,15 +426,17 @@ Modern-MP4 mit 5,500 s / 132 Frames visuell erfolgreich;
 Browser-Cache-Wechsel Modern → Klassisch vom Nutzer bestätigt.
 **184/184 Tests grün.**
 
-**Jetzt:** Geschützte Streamlit-App rebooten und
-Label `Social-Schutzbereich 1 | 2026-11-24` bestätigen.
-Danach bei vorhandenem Video + gespeicherter Vorschau-JSON
-ohne KI erneut die beiden Landschaftsszenen laden und
-Modern + Blau `#245582` + Titel/CTA + DEMO-Logo +
-0,5-s-Fade rendern, **mit aktivierter neuer Checkbox
-`Texte und Logo vor App-Schaltflächen schützen`**.
-MP4 im Chat hochladen. Wir kontrollieren Titel/CTA/Logo
-im mittleren Bereich sowie die exakten 5,500 s / 132 Frames.
+**Jetzt:** Geschützte Streamlit-App nach dem
+Farbwahl-Frontend-Fix **rebooten** und Label
+`Farbwahl-Fix 1 | 2026-11-29` bestätigen. Falls der
+Browser alte Module zwischenspeichert, die Seite
+anschließend hart neu laden (Strg+Umschalt+R).
+Danach die bereits vorbereiteten Landschaftsclips,
+Modern, Dunkelblau `#245582` über die neue Farbliste,
+DEMO-Logo, 0,5-s-Fade und die bereits aktive Checkbox
+`Texte und Logo vor App-Schaltflächen schützen` nutzen.
+Ohne neue KI den MP4-Export vornehmen und zur
+unabhängigen Bild-/Frameprüfung hochladen.
 Anschließend den Cache-Test des Schutzmodus durchführen.
 
 **Noch offen:** universelle Social-Safe-Area-Abnahme auf
