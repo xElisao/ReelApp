@@ -45,6 +45,11 @@ SOCIAL_SAFE_TOP = 145
 SOCIAL_SAFE_BOTTOM = 615
 SOCIAL_LOGO_LEFT = 72
 SOCIAL_LOGO_TOP = 152
+# Bei üblichen 16:9-Clips beginnt das scharfe Mittelbild bei 540x960
+# ungefähr bei y=328. Die Textbox (10 px Rand) bleibt darunter.
+# Andere, insbesondere ultrabreite Quellformate erfordern Sichtprüfung.
+SOCIAL_TITLE_CLASSIC_Y = 350
+SOCIAL_TITLE_MODERN_Y = 355
 FADE_SECONDS = 0.5  # Alter Standard, auch für bestehende Aufrufer.
 FADE_DURATIONS = frozenset({0.25, 0.5, 1.0})
 MAX_OVERLAY_CHARACTERS = 56
@@ -198,13 +203,17 @@ def _append_reel_text_overlays(
         x_position = "44"
         title_y, cta_y = "210", "h-235-text_h"
     if safe_area_mode == "social":
-        # Logo links oben im Schutzbereich, Text darunter; die
-        # unteren 35% und die rechte Schaltflächenspalte sind frei.
+        # Logo links oben, Titel bei typischen 16:9-Quellen komplett
+        # innerhalb des scharfen Mittelbildes; CTA und rechte
+        # Schaltflächenspalte behalten ihre geschützten Positionen.
         # Alte Layouts bleiben bei safe_area_mode="off" unverändert.
         font_size = 27 if design_template == "classic" else 26
         border_width, line_spacing = 10, 5
         x_position = "(450-text_w)/2" if design_template == "classic" else "72"
-        title_y = "272" if design_template == "classic" else "285"
+        title_y = str(
+            SOCIAL_TITLE_CLASSIC_Y if design_template == "classic"
+            else SOCIAL_TITLE_MODERN_Y
+        )
         cta_y = "600-text_h" if design_template == "classic" else "595-text_h"
     for kind, text in (("title", title_text), ("cta", cta_text)):
         if not text:

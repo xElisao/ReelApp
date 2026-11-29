@@ -207,3 +207,54 @@ Python 3.12 und 3.13 erfolgreich.
 
 **F2-02 Brand Kit bleibt offen.** Auch dieser
 Teilschritt ist kein öffentlicher Launch.
+
+
+## Praxistest und Textpositions-Fix (29.11.2026)
+
+**Beobachtung aus dem realen Nutzer-Test:** In der geschützten Staging-App
+mit `Farbwahl-Fix 1` wurde das gespeicherte Analyse-JSON erneut verwendet;
+aus zwei Landschaftsclips entstand lokal ein 6-s-Reel mit direktem Schnitt,
+`Modern`, Firmenfarbe `#245582`, Anfangstitel
+`Abenteuer auf zwei Rädern` und Schlusszeile
+`Mehr Abenteuer entdecken`. Der Nutzer importierte die MP4 in den
+**Instagram-Reel-Editor**; beide Texte waren dort sichtbar und lesbar,
+ohne über den gezeigten Editor-Bedienelementen zu liegen.
+
+**Visuelle Schwäche:** Der Anfangstitel lag bei den gezeigten
+16:9-Quellen über der Grenze zwischen dem unscharfen oberen Hintergrund
+und dem scharfen Bild. Die Schlusszeile lag bereits im scharfen Bildbereich.
+Der Editor-Test ersetzt keine Abnahme im veröffentlichten Reel, und
+**TikTok ist weiterhin nicht getestet**.
+
+**Gezielter Fix nur im Feature-Branch:**
+- Im Social-Modus Titelposition `Klassisch: y=350` (vorher 272),
+  `Modern: y=355` (vorher 285). Der 10-px-Textboxrand beginnt damit
+  bei typischen 16:9-Quellen unter der scharfen Bildoberkante von
+  ungefähr 328 px im 540×960-Export.
+- Schlusszeilenpositionen `600-text_h` bzw. `595-text_h`,
+  Logo `(72,152)`, Schriftgrößen, Firmenfarben, Audio, Übergänge,
+  Ausgabeformat und Social-Seitenabstände bleiben unverändert.
+- Ohne Social-Modus bleiben alle älteren Titel-/CTA-Positionen
+  pixelgenau unverändert (Abwärtskompatibilität).
+- Neue Regression: selbst die längste erlaubte, breit umbrochene
+  Titelzeile passt bei 16:9 in den geschützten scharfen Bildbereich;
+  bestehende echte FFmpeg-Tests prüfen die veränderten Pixelpositionen
+  und die vorherige, jetzt freie Bildstelle.
+- Version in der geschützten Test-App:
+  **`Social-Titelposition 1 | 2026-11-29`**.
+- Die Umpositionierung erfolgt beim lokalen FFmpeg-Export **ohne neue
+  OpenAI-Anfrage und ohne zusätzliche KI-Analyse**. Ein erneuter
+  Reel-Export ist erforderlich; ein bereits exportiertes MP4 ändert
+  sich nicht rückwirkend.
+
+**Bewusste Grenze:** Bei extrem breiten oder ungewöhnlich beschnittenen
+Quellvideos kann der scharfe Bildbereich kleiner als bei 16:9 sein.
+Keine pauschale Garantie für jedes Seitenverhältnis bzw. jede
+Instagram-/TikTok-Oberfläche. Vor Veröffentlichung in der Plattform
+prüfen. Ein geometrisch adaptives Layout pro Quellformat bleibt ein
+separater, späterer Verbesserungsschritt.
+
+**Abnahme:** Automatisierte Tests und GitHub-CI nach diesem Commit
+prüfen; Nutzer-Nachtest mit neuer Versionskennung und erneuter MP4
+steht noch aus. Der ältere 191-Test-Erfolg gilt für den **vorherigen**
+Farbwahl-Fix, nicht automatisch für diese Änderung.

@@ -36,7 +36,7 @@ from reel_export import (
 from staging_preflight import VideoPreflightError, inspect_videos
 
 
-LAB_BUILD = "Farbwahl-Fix 1 | 2026-11-29"
+LAB_BUILD = "Social-Titelposition 1 | 2026-11-29"
 
 
 st.set_page_config(
@@ -1084,8 +1084,9 @@ if clips_to_show:
         st.caption(
             "Empfohlen: Schaltflächen rechts, Kopfzeile und untere "
             "Bildbeschreibungen bleiben frei. Das Logo sitzt dann "
-            "links oberhalb des Textes. Prüfe die fertige MP4 "
-            "in Instagram/TikTok vor der Veröffentlichung. "
+            "links oberhalb des Textes. Bei 16:9-Clips liegt der Titel "
+            "innerhalb des scharfen Bildbereichs. Andere Bildformate "
+            "und die fertige MP4 bitte in Instagram/TikTok prüfen. "
             "Ohne Schutzmodus gilt die bisherige Positionierung."
         )
 

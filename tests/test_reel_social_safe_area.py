@@ -18,6 +18,7 @@ from reel_export import (
     OVERLAY_FONT_PATH, SAFE_AREA_MODES, ReelExportError,
     ReelSegment, SOCIAL_SAFE_LEFT, SOCIAL_SAFE_RIGHT,
     SOCIAL_SAFE_TOP, SOCIAL_SAFE_BOTTOM,
+    SOCIAL_TITLE_CLASSIC_Y, SOCIAL_TITLE_MODERN_Y,
     _wrap_social_text, render_test_reel,
 )
 
@@ -146,10 +147,34 @@ class SafeAreaValidationTests(unittest.TestCase):
             self.assertEqual(rendered.count("boxcolor=0x245582"), 2)
             self.assertNotIn("Bergstraßen entdecken", rendered)
             self.assertNotIn("y=h-185-text_h", rendered)
-        self.assertIn("x=(450-text_w)/2:y=272", graph[0])
-        self.assertIn("x=72:y=285", graph[1])
+        self.assertIn("x=(450-text_w)/2:y=350", graph[0])
+        self.assertIn("x=72:y=355", graph[1])
         self.assertIn("y=600-text_h", graph[0])
         self.assertIn("y=595-text_h", graph[1])
+
+
+    def test_title_fits_sharp_middle_picture_for_standard_16_9_clips(self):
+        # Bei 540x960 und 16:9 skaliert FFmpeg das scharfe Bild
+        # auf rund 540x304; oben und unten liegt unscharfer Hintergrund.
+        sharp_top = (960 - 304) // 2
+        sharp_bottom = (960 + 304) // 2
+        for title_y, font_size in (
+            (SOCIAL_TITLE_CLASSIC_Y, 27),
+            (SOCIAL_TITLE_MODERN_Y, 26),
+        ):
+            with self.subTest(title_y=title_y):
+                # Die Farbfläche beginnt 10 Pixel vor dem Schriftursprung.
+                self.assertGreaterEqual(title_y - 10, sharp_top)
+                # Auch ein langer zulässiger Titel muss Platz für jede
+                # umgebrochene Zeile plus Zeilenabstand und Rahmen haben.
+                wrapped = _wrap_social_text("W" * 56, font_size)
+                conservative_height = len(wrapped) * (font_size + 5) + 20
+                self.assertLessEqual(
+                    title_y + conservative_height, SOCIAL_SAFE_BOTTOM
+                )
+        # Die Schlusszeile endet vor der Unterkante des Mittelbilds.
+        self.assertLessEqual(600 + 10, sharp_bottom)
+        self.assertLessEqual(595 + 10, sharp_bottom)
 
 
 @unittest.skipUnless(
@@ -199,11 +224,15 @@ class SafeAreaFFmpegTests(unittest.TestCase):
                     # Kein Logo in der bisherigen oberen rechten Position.
                     rgb = pixel_at(target, 0.6, 450, 85)
                     self.assertGreater(rgb[0], rgb[1], rgb)
-                    # Blauer Titel innerhalb der sicheren Fläche.
+                    # Alte Titelhöhe bleibt nun frei (rotes Videobild),
+                    # die neue Titelbox beginnt unter dem scharfen Bildrand.
                     if design == "classic":
-                        rgb = pixel_at(target, 0.6, 225, 267)
+                        old_rgb = pixel_at(target, 0.6, 225, 267)
+                        rgb = pixel_at(target, 0.6, 225, 345)
                     else:
-                        rgb = pixel_at(target, 0.6, 65, 280)
+                        old_rgb = pixel_at(target, 0.6, 65, 280)
+                        rgb = pixel_at(target, 0.6, 65, 350)
+                    self.assertGreater(old_rgb[0], old_rgb[2], old_rgb)
                     self.assertLess(rgb[0], 85, rgb)
                     self.assertGreater(rgb[2], rgb[0], rgb)
                     # Untere 35% enthalten nur die rote/blaue Videoszene.
