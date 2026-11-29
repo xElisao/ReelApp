@@ -56,3 +56,21 @@ Schnittzeitfenstern verarbeitet werden (ohne neue KI-Analyse).
   dokumentierter Folgeschritt, damit „1080p“ nicht fälschlich als
   höhere *Quellbildschärfe* verkauft wird. Keine zusätzlichen
   OpenAI-Aufrufe oder KI-API-Kosten für diese Änderung.
+
+## Verifizierter GitHub-CI-Stand (29.11.2026)
+
+Commit [`0b35f9b`](https://github.com/xElisao/ReelApp/commit/0b35f9b26dac32309e278eae0fae169787bfabed)
+wurde in GitHub Actions mit Lauf
+[`46276438049`](https://github.com/xElisao/ReelApp/actions/runs/46276438049)
+geprüft:
+
+- **197 von 197 automatisierten Tests bestanden**; enthalten ist der
+  echte Full-HD-MP4-Exporttest mit Text, Markenfarbe und Logo
+  (`test_real_hd_mp4_with_social_text_logo_and_brand_color`).
+- Staging-Abhängigkeiten unter **Python 3.12 und 3.13 erfolgreich**.
+- Die Quellbildgrenze von max. 720px bei Vorschauclips bleibt bestehen:
+  **ein 1080p-Container ist kein Beweis höherer Motivdetails**.
+- **Manuelle Abnahme offen**: Nach Reboot das Versionslabel
+  `Exportqualität 1 | 2026-11-29` und einen echten Export mit beiden
+  Qualitätsstufen prüfen; Dateigrößen, Layout und Verarbeitungszeit
+  vergleichen. Nur die geschützte Staging-Test-App verwenden.
