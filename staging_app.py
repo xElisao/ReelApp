@@ -86,11 +86,17 @@ stored_fingerprint = st.session_state.get("velocut_access_fingerprint")
 expected_fingerprint = auth_fingerprint(
     access_role, access_password, pilot_passwords,
 )
-if not expected_fingerprint or stored_fingerprint != expected_fingerprint:
+if access_role is not None and (
+    not expected_fingerprint or stored_fingerprint != expected_fingerprint
+):
     # Entfernt auch alte Clips/Analysen vor einem Rollenwechsel oder
     # nach Passwortrotation. Keine Sessiondaten zwischen Rollen weitergeben.
     st.session_state.clear()
     access_role = None
+elif access_role is None and "velocut_lab_authenticated" in st.session_state:
+    # Alte Sitzungen aus der vorherigen Login-Implementierung übernehmen
+    # keine gespeicherten Analysen oder Vorschauclips.
+    st.session_state.clear()
 
 if access_role is None:
     st.info("Nur für eingeladene Testpersonen oder Entwickler. Keine öffentliche Freigabe.")
