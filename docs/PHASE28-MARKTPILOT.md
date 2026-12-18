@@ -1,0 +1,86 @@
+# Phase 28 – VeloCut-Marktpilot (18.12.2026)
+
+**Geltung:** ausschließlich geschützte Streamlit-Test-App im Branch
+`feature/velocut-2-video-analysis`; `main`, Stripe, öffentliches Angebot und Analysepipeline
+bleiben unverändert.
+
+## Geschäftshypothese – ausdrücklich unbewiesen
+
+Erste **Testzielgruppe:** kleine Hotels, Pensionen und Ferienunterkünfte,
+die bereits kurze eigene Videoaufnahmen besitzen, aber nicht regelmäßig
+professionell schneiden. Es ist eine **reversible Hypothese** und keine
+endgültige Positionierung, keine nachgewiesene Zahlungsbereitschaft und
+keine Aussage über die Größe dieser Zielgruppe.
+
+**Wertversprechen, zu überprüfen:**
+„Aus kurzen eigenen Handyvideos entsteht mit wenigen Schritten ein
+Hochformat-Reel mit passenden Szenen, Firmenfarben und optionalem Logo.“
+
+Es besteht erheblicher Wettbewerb (u. a. CapCut, OpusClip, Vizard).
+Bloße Unterstützung von KI-Reels ist kein Alleinstellungsmerkmal.
+
+## Pilot – erster realer Validierungszyklus
+
+- 10–20 **unabhängige** Personen aus der Testzielgruppe,
+  nach Möglichkeit unterschiedliche Betriebe; keine positiven Antworten
+  aus eigener Entwicklerperspektive als Kundennachweis werten.
+- Mit Einverständnis: eigene, zur Verarbeitung freigegebene 20–60-s-
+  Aufnahmen verwenden, 2–3 Szenen auswählen, Reel exportieren.
+- Testaufgabe ohne Hilfe: „Erstelle ein kurzes Reel mit den schönsten
+  Ansichten deiner Ferienunterkunft.“ Dauer und benötigte Hilfe
+  während des gesamten Wegs dokumentieren.
+- Danach 1–5 Punkte für Ergebnisnutzen, Szenenauswahl und Bedienbarkeit
+  sowie die Frage nach einem **kostenpflichtigen Test** und freiwillig
+  einem Preisband erfassen. Absicht ist **nicht** tatsächlicher Kauf.
+- Nach Möglichkeit direkt einen **realen kostenpflichtigen Pilotvertrag**
+  bzw. eine unabhängig überprüfbare Kaufzusage testen, bevor
+  Zahlungsbereitschaft als bestätigt gilt. Keine unbezahlten Zusagen
+  zu zahlenden Kunden zählen.
+
+## Vorläufige Entscheidungskriterien (keine Marktstatistik)
+
+Bei 15 Tests als Lernschwelle, nicht Erfolgsprognose:
+- mindestens 10 können ohne Hilfe einen brauchbaren Reel-Export abschließen;
+- mindestens 10 bewerten den Nutzen mit 4/5 oder 5/5;
+- mindestens 10 bewerten die Szenenauswahl mit 4/5 oder 5/5;
+- mindestens 3 unabhängige Betriebe sind bereit, einen konkreten
+  kostenpflichtigen Pilotversuch tatsächlich zu beginnen.
+
+Werden diese Schwellen verfehlt, **keine breite Vermarktung**;
+erst Ursachen, Zielgruppe oder Workflow prüfen. Auch wenn sie
+erreicht werden, sind größere Tests nötig; keine Marktprognose.
+
+## Technische Umsetzung für Pilotfeedback
+
+Nach **erfolgreichem** Reel-Export zeigt die geschützte App einen
+optional aufklappbaren 2-Minuten-Markttest. Die sechs Pflichtfelder
+sind Gruppe, Abschluss ohne Hilfe, Nutzen, Szenenauswahl,
+Bedienbarkeit und Interesse an einem kostenpflichtigen Test.
+Preisband und max. 400 Zeichen Kommentar sind optional.
+
+- Modul `pilot_feedback.py` validiert Antworten unabhängig von Streamlit.
+- Export als `velocut_pilot_feedback.json` **nur durch ausdrücklichen
+  Download**, nicht automatisch dauerhaft gespeichert oder an Dritte übertragen.
+- Absichtlich **keine** Upload-Hashes, Bilddateinamen, Videos, Kontaktdaten,
+  IPs, API-Keys oder Sessionkennungen in der JSON-Struktur.
+  Freitext darf keine persönlichen Informationen enthalten.
+- Kein neuer KI-Aufruf oder API-Verbrauch für den Fragebogen.
+- Keine neue allgemeine Accountdatenbank und keine Änderungen an Stripe.
+- JSON-Dateien können später nur nach ausdrücklicher Freigabe und
+  manueller Bereitstellung ausgewertet werden.
+- CI prüft die Validierung, das JSON-Schema und die UI-Einbettung.
+
+## Nächste Schritte und Grenzen
+
+1. Reboot der Staging-App; Kennung `Marktpilot 1 | 2026-12-18`
+   kontrollieren. Mit gespeicherter JSON-Analyse ohne neue KI
+   ein Reel exportieren und den freiwilligen Fragebogen prüfen.
+2. **Erst danach** echte Testpersonen gewinnen; Video-Rechte und
+   Einverständnis für externe KI-Bildverarbeitung sicherstellen.
+3. Pro Test Zeit, Hilfe und offene Einwände zusätzlich getrennt
+   dokumentieren (keine privaten Kundendaten im GitHub-Repo).
+4. Rückmeldungen der ersten 10–20 Teilnehmenden auswerten, bevor
+   zusätzliche KI-Schnittfunktionen oder eine Verkaufsseite entstehen.
+
+Es wurden **noch keine** echten Pilotkunden rekrutiert und keine
+Zahlungen oder Marktakzeptanz nachgewiesen.

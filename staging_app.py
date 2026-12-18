@@ -35,9 +35,13 @@ from reel_export import (
     normalize_brand_color, normalize_logo_png, render_test_reel,
 )
 from staging_preflight import VideoPreflightError, inspect_videos
+from pilot_feedback import (
+    PILOT_GROUPS, USABILITY_RESULTS, PAID_TRIAL_CHOICES, PRICE_BANDS,
+    build_pilot_feedback,
+)
 
 
-LAB_BUILD = "Originalexport 1 | 2026-11-29"
+LAB_BUILD = "Marktpilot 1 | 2026-12-18"
 
 
 st.set_page_config(
@@ -1359,3 +1363,88 @@ if clips_to_show:
             mime="video/mp4",
             key=f"velocut_reel_download_{preview_identifier}",
         )
+
+        # Freiwilliger Test nach erfolgreichem Export, nicht Teil des
+        # Schnitt-/Analyseablaufs. Kein Speichern in einer Datenbank.
+        with st.expander("🧪 Freiwilliger Markttest (ca. 2 Minuten)"):
+            st.caption(
+                "Hilf uns zu prüfen, ob VeloCut für kleine Betriebe nützlich ist. "
+                "Antworten kannst du selbst als JSON herunterladen; "
+                "es erfolgt keine automatische Weitergabe. "
+                "Bitte keine Namen, Kontaktdaten oder Kundendaten eingeben."
+            )
+            pilot_key = reel_signature[:16]
+            pilot_group = st.selectbox(
+                "Zu welcher Gruppe gehörst du?",
+                ["Bitte auswählen", *PILOT_GROUPS],
+                key=f"velocut_pilot_group_{pilot_key}",
+            )
+            pilot_completion = st.selectbox(
+                "Konntest du ohne fremde Hilfe ein Reel erstellen?",
+                ["Bitte auswählen", *USABILITY_RESULTS],
+                key=f"velocut_pilot_completion_{pilot_key}",
+            )
+            pilot_usefulness = st.selectbox(
+                "Wie nützlich ist das fertige Reel? (1 = nicht, 5 = sehr)",
+                ["Bitte bewerten", 1, 2, 3, 4, 5],
+                key=f"velocut_pilot_usefulness_{pilot_key}",
+            )
+            pilot_scene_quality = st.selectbox(
+                "Wie gut wurden die Szenen ausgewählt? (1–5)",
+                ["Bitte bewerten", 1, 2, 3, 4, 5],
+                key=f"velocut_pilot_scenes_{pilot_key}",
+            )
+            pilot_simplicity = st.selectbox(
+                "Wie einfach war die Bedienung? (1–5)",
+                ["Bitte bewerten", 1, 2, 3, 4, 5],
+                key=f"velocut_pilot_simplicity_{pilot_key}",
+            )
+            pilot_paid_trial = st.selectbox(
+                "Würdest du einen kostenpflichtigen VeloCut-Test erwägen?",
+                ["Bitte auswählen", *PAID_TRIAL_CHOICES],
+                key=f"velocut_pilot_paid_{pilot_key}",
+                help="Eine Antwort hier ist noch keine tatsächliche Kaufzusage.",
+            )
+            pilot_price = st.selectbox(
+                "Was wäre ein denkbarer Monatspreis? (freiwillige Selbsteinschätzung)",
+                PRICE_BANDS,
+                key=f"velocut_pilot_price_{pilot_key}",
+            )
+            pilot_note = st.text_area(
+                "Was hat gefehlt oder gestört? (optional, max. 400 Zeichen)",
+                max_chars=400,
+                key=f"velocut_pilot_note_{pilot_key}",
+            )
+            pilot_complete = (
+                pilot_group in PILOT_GROUPS
+                and pilot_completion in USABILITY_RESULTS
+                and type(pilot_usefulness) is int
+                and type(pilot_scene_quality) is int
+                and type(pilot_simplicity) is int
+                and pilot_paid_trial in PAID_TRIAL_CHOICES
+            )
+            if pilot_complete:
+                pilot_data = build_pilot_feedback(
+                    group=pilot_group,
+                    completion=pilot_completion,
+                    usefulness=pilot_usefulness,
+                    scene_quality=pilot_scene_quality,
+                    simplicity=pilot_simplicity,
+                    paid_trial=pilot_paid_trial,
+                    monthly_price=pilot_price,
+                    note=pilot_note,
+                )
+                feedback_json = json.dumps(
+                    pilot_data, ensure_ascii=False, indent=2,
+                ).encode("utf-8")
+            else:
+                feedback_json = b""
+                st.caption("Bitte die sechs Pflichtfragen beantworten.")
+            st.download_button(
+                "⬇️ Testfeedback als JSON herunterladen",
+                data=feedback_json,
+                file_name="velocut_pilot_feedback.json",
+                mime="application/json",
+                disabled=not pilot_complete,
+                key=f"velocut_pilot_download_{pilot_key}",
+            )
