@@ -83,7 +83,9 @@ class PilotStagingSafetyTests(unittest.TestCase):
         self.assertIn('STAGING_ACCESS_PASSWORD', code)
         self.assertIn('STAGING_PILOT_PASSWORD_', code)
         self.assertIn('st.session_state.clear()\n    access_role = None', code)
-        self.assertNotIn('velocut_lab_authenticated', code)
+        self.assertNotIn('st.session_state.get("velocut_lab_authenticated"', code)
+        self.assertIn('elif access_role is None and "velocut_lab_authenticated" in st.session_state:', code)
+        self.assertIn("if access_role is not None and (", code)
         self.assertIn('authorize_access(entered, access_password, pilot_passwords)', code)
         self.assertIn('auth_fingerprint(', code)
 
