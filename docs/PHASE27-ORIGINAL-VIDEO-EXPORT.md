@@ -97,3 +97,66 @@ erfolgreich geprüft:
 Die konkrete Streamlit-Browser-Sitzung und das reale Nutzer-Originalvideo
 sind noch nicht mit dieser Änderung getestet. Keine Freigabe
 für den öffentlichen Verkauf oder eine Garantie für perfekte Schnitte.
+
+
+## Echter Nutzer-Praxistest des Originalexports (18.12.2026)
+
+**Ergebnis: Technischer und visueller Originalvideo-Exporttest bestanden.**
+Der Nutzer hat nach Umstellung auf `Originalvideos (mehr Bilddetails, Test)`
+und `Hochauflösend (1080 × 1920, Test)` die Datei
+`velocut_test_reel_9x16_blur_mute_cut_text_brand_modern_social_1080p_original.mp4`
+im Chat bereitgestellt. Die tatsächliche MP4 wurde lokal mit FFprobe,
+FFmpeg und Einzelbildern geprüft. Die Datei bzw. Kameradaten wurden
+**nicht** ins GitHub-Repository hochgeladen.
+
+| Prüfung | Bisheriges Full-HD aus Vorschau | Neues Full-HD aus Original |
+|---|---:|---:|
+| Codec | H.264 | H.264 |
+| Auflösung | 1080 × 1920 | 1080 × 1920 |
+| Framerate | 24 fps | 24 fps |
+| Dauer / Videoframes | 6,000000 s / 144 | 6,000000 s / 144 |
+| Pixel format | yuv420p | yuv420p |
+| Audiospur | Keine | Keine |
+| Dateigröße | 1.373.885 Byte | 1.633.253 Byte |
+| Vollständige Dekodierung (`ffmpeg -v error -xerror`) | Fehlerfrei | Fehlerfrei |
+
+Die Datei aus dem Original ist ca. **18,88 % größer**. Die beiden
+Szenen (Bergstraße und Bergtal) sind in den geprüften Frames
+bei **0,5 / 1,3 / 2,4 / 3,5 / 4,7 / 5,5 Sekunden** vorhanden.
+
+**Sichtbare Bilddetails:** Das Original-Render zeigt an entsprechenden
+Bildstellen feinere Strukturen in Bergen, Straße und Vegetation.
+Als objektive *Indikator*-Stichprobe wurde im scharfen Bild
+(Koordinaten `x=230..850, y=820..1030`) die Laplacian-Varianz
+berechnet. Bei `t=0,5s`: Vorschau **112,9**, Original **243,2**
+(ca. **2,15×**). Bei `t=3,5s`: Vorschau **141,8**, Original
+**340,2** (ca. **2,40×**). Diese Kantenenergie ist kein alleiniger
+Beweis subjektiver Qualität oder Quellauflösung; der visuelle
+Vergleich unterstützt aber einen echten Detailgewinn gegenüber
+dem hochskalierten Vorschau-Export.
+
+**Text-/Social-Layout:** Neuer Anfangstitel **„Sehr cool“**
+und Schlusszeile **„noch besser“** sind in Weiß auf
+dunkelblauer Fläche sichtbar. Die Social-Textflächen liegen
+links im scharfen Mittelbild und sind nicht abgeschnitten.
+Detektierte blaue Flächen bei 0,5 s: ca.
+`x=124..437, y=690..770`; bei 5,5 s:
+`x=124..519, y=1128..1209`. Der scharfe Mittelbildbereich
+bei diesem 16:9-Quellmaterial liegt ungefähr von `y=656..1264`.
+Kein überprüfbarer App-Player-Safe-Area-Nachweis für alle Geräte.
+
+**Wichtig: Kein streng identischer Text-/Dateigrößen-A/B-Test:**
+Das ältere Full-HD hatte den Titel **„Tolles Bild“** und die
+Schlusszeile **„Coole Bilder“**. Der neue Originalvideo-Export
+enthält andere Texte. Auch die Dateigrößenzunahme darf daher nicht
+nur der Quellschärfe zugeschrieben werden. Die Szenenmotive und
+die Exporteinstellungen (1080 × 1920, blur, mute, cut, brand,
+modern, social) sind vergleichbar.
+
+**Noch offen:** Laufzeit und Serverressourcen beim Rendern wurden
+nicht gemessen; tatsächlicher TikTok-/Instagram-Player-Check und
+Praxistests mit stark abweichenden Seitenverhältnissen fehlen.
+Dass eine MP4 mit `_original` über die Staging-App erzeugt wurde,
+belegt den funktionierenden Nutzerworkflow in diesem Fall; der
+vollständige Produktionspfad und App-Sicherheit benötigen weiterhin
+separate Tests. Keine neue OpenAI-Analyse für den Export nötig.
