@@ -1,0 +1,123 @@
+# Phase 29 – Begrenzter Pilotzugang ohne KI-API-Kosten
+
+**Datum:** 18.12.2026  
+**Status:** Implementierung im geschützten Entwicklungsbranch; **noch kein
+tatsächlicher externer Zugriff freigeschaltet**.
+
+## Ziel
+
+Die ersten drei **unabhängigen Testpersonen** dürfen die Reel-Bearbeitung,
+den Export aus Originalvideos und den freiwilligen Feedbackbogen prüfen,
+**ohne das Entwicklerpasswort zu erfahren** oder weitere kostenpflichtige
+OpenAI-Auswertungen auszulösen. Kein öffentlicher Produktlaunch und
+keine Änderungen an `main`, Stripe oder Kundendaten.
+
+## Zugangstrennung
+
+- Bestehendes Entwickler-Secret: `STAGING_ACCESS_PASSWORD` (mind. 16 Zeichen).
+  Entwickler kann die bisherige Analyse und alle Testwerkzeuge weiter nutzen.
+- Optional bis zu drei voneinander getrennte Streamlit-Server-Secrets:
+  `STAGING_PILOT_PASSWORD_1`, `STAGING_PILOT_PASSWORD_2`,
+  `STAGING_PILOT_PASSWORD_3`.
+- Jedes Pilotpasswort: **mindestens 20 zufällige Zeichen** und
+  **verschieden** von Entwicklerpasswort und den anderen Pilotpasswörtern.
+  Zu kurze, doppelte, fehlende oder mit dem Entwicklerpasswort identische
+  Geheimnisse aktivieren **keinen** entsprechenden Testzugang.
+  Das Repository enthält **keine realen Passwörter oder Default-Zugänge**.
+- Serverauthentifizierung liefert Rolle `developer` oder `pilot:1..3`.
+  Der Login zeigt keine getrennte Entwicklerpasswort-Eingabe.
+- Bei Rollenwechsel, abgelaufenem bzw. rotiertem Server-Secret
+  werden die bisherigen Streamlit-Sitzungsdaten inkl. Clips/Reports
+  gelöscht; Logout entfernt dieselben Daten. Bestehende
+  `velocut_lab_authenticated`-Sessions können die neue Authentifizierung
+  nicht umgehen.
+- Die drei Passwortplätze lassen sich **einzeln durch Entfernen/Rotieren
+  der zugehörigen Secrets sperren**. Änderungen der Secrets und
+  erneuter App-Start sind Deployment-/Betreiberaufgaben, keine GitHub-Commits.
+
+## Fähigkeiten und Begrenzung im Pilotmodus
+
+**Erlaubt:**
+- Zusammenpassendes eigenes Video plus **bereits vorbereitetes**
+  VeloCut-Analyse-JSON hochladen.
+- Vorschau, Szenenauswahl, lokale Schnittbearbeitung, Firmenfarben,
+  Textdesign, Social-Schutz und 540p-/1080p-Export.
+- Feedback als JSON ausdrücklich herunterladen (keine automatische
+  Weitergabe). Pro Person eigene Sitzung.
+
+**Nicht erlaubt:**
+- `Inhalt und Wunsch analysieren` (UI nicht vorhanden und
+  serverseitiger API-Pfad durch Rolle ausgeschlossen).
+- Zugriff auf den Entwicklerzugang über das Pilotpasswort.
+- Freier Zugriff ohne gültiges Secret.
+
+Der Entwicklerzugang benötigt weiterhin den `OPENAI_API_KEY`; der
+Pilotzugang kann **ohne konfigurierten API-Key** arbeiten. Der
+Pilot-Workflow verwendet FFmpeg und vorhandene Analyseergebnisse,
+**keinen neuen OpenAI-Aufruf**.
+
+**Wesentliche Validierungsgrenze:** Da der Testende ein vorbereitetes
+Analyseergebnis benötigt, misst der erste Pilot **nicht** das vollständige
+selbstständige Erlebnis inklusive erstmaliger KI-Szenenerkennung.
+Die Resultate sind ehrlich als *Export-/Bedienbarkeits-Pilot mit
+vorbereiteten Szenen* zu kennzeichnen. Für einen späteren selbständigen
+End-to-End-Test wäre gesonderte Budgetkontrolle und sichere KI-Freigabe
+notwendig; eine Session-Quote wäre **keine** verlässliche API-Kostengrenze.
+
+## Betreibereinrichtung (manuell; keine Passwörter im Chat/GitHub)
+
+1. In der **separaten geschützten Streamlit-Test-App** unter Secrets
+   individuell generierte starke Passwörter für die gewünschten
+   `STAGING_PILOT_PASSWORD_1..3` setzen. Entwicklerpasswort und API-Key
+   unverändert lassen. **Keine** Testpasswörter in Repository,
+   Issue, Quellcode, Screenshots oder öffentliches Dokument schreiben.
+2. App neu starten; Version
+   `Pilotzugang 1 | 2026-12-18` bestätigen.
+3. Zuerst selbst mit einem Pilotpasswort in einem privaten Browserfenster
+   anmelden und kontrollieren: Kein Analysebutton; Upload +
+   bereits passende JSON-Auswertung -> 2 Szenen -> Reel -> Feedback
+   funktionieren. Teste auch einen ungültigen Zugang und Logout.
+4. Zum Betatest nur einen **individuellen** Testzugang pro Person vergeben.
+   Einen mit Einwilligung vorbereiteten, zugehörigen JSON-Bericht
+   und ein passendes freigegebenes Video pro Pilot bereitstellen.
+   Nie das Entwicklerpasswort weitergeben.
+5. Nach jedem Test den betroffenen Passwortslot rotieren oder entfernen.
+   Die drei ersten Tests sollten beaufsichtigt bzw. eng begrenzt
+   durchgeführt werden, nicht öffentlich beworben.
+
+## Datenschutz / noch offene Risiken
+
+- Videos und JSON können vertrauliche Informationen enthalten. Für die
+  erste Runde ausschließlich eigenes oder ausdrücklich freigegebenes
+  Material und passende JSON-Auswertungen verwenden; keine Aufnahmen
+  mit erkennbaren Gästen oder sensiblen personenbezogenen Daten.
+- Die Streamlit-App hält Uploads und Vorschauen während einer Sitzung
+  teilweise im RAM; temporäre lokale Dateien werden bei normalem
+  Verlassen der Verarbeitung entfernt. Dies ist **keine formale
+  DSGVO-/Security-Zertifizierung** und kein Beweis, dass Hosting/Logs
+  keine Daten verarbeiten.
+- Passwortschutz ist **keine globale Brute-Force-Abwehr**, keine
+  belastbare Mandantentrennung und kein vollwertiges Kundenkonto.
+  Vor breiter Öffnung: Hosting-Kontrollen/Rate-Limiting, Nutzungsbedingungen,
+  Datenschutzhinweise, Speicher-/Löschkonzept und Kostenkontrolle prüfen.
+- Der alte Bericht-Import verlässt sich zusätzlich auf die Bestätigung
+  „dieselben Originalvideos“; ein JSON ist keine kryptografische
+  Attestierung. Darum **vorbereitete Paare** bereitstellen.
+- Für jetzt **keine** direkte Benutzerregistrierung, kein
+  öffentliche Werbung, keine automatischen Einladungen und keine
+  Änderung an bezahlten Plänen.
+
+## Qualitätskriterien vor Weitergabe eines Pilotpassworts
+
+- GitHub CI für Pilotzugangs-Commit erfolgreich; Auth-Unit-Tests,
+  KI-Button-Rollensperre und Regression bestehender Exporttests.
+- Browser-Test mit **echtem Pilotpasswort**, eigenem Testmaterial,
+  altem JSON, vollständigem Export und Feedback-Download.
+- Separater Negativtest: Pilot sieht keinen kostenpflichtigen
+  Analysebutton; Entwickler-Login und Logout weiterhin korrekt.
+- Erst nach bestandener manueller Abnahme drei Personen einladen.
+  Diese Tests zählen **nicht** als Beleg für unbegleitete Nutzung
+  der vollständigen KI-Pipeline.
+
+**Status bei Implementierung:** Keine Secrets durch ChatGPT gesetzt,
+keine Pilotpasswörter ausgegeben, keine externen Tester eingeladen.

@@ -1,14 +1,14 @@
 """Separate, passwortgeschützte VeloCut-2.0-Testoberfläche.
 
 NICHT die produktive app.py; kein Stripe-Login und keine öffentliche Paywall.
-Die Anwendung muss separat bereitgestellt werden. Ohne konfigurierte
-STAGING_ACCESS_PASSWORD und OPENAI_API_KEY startet kein Testzugang.
+Die Anwendung muss separat bereitgestellt werden. Entwickler benötigen
+STAGING_ACCESS_PASSWORD und OPENAI_API_KEY. Optionale Pilot-Zugänge
+benötigen nur eigens konfigurierte separate Testpasswörter.
 """
 
 from __future__ import annotations
 
 import hashlib
-import hmac
 import json
 import tempfile
 from pathlib import Path
@@ -35,13 +35,14 @@ from reel_export import (
     normalize_brand_color, normalize_logo_png, render_test_reel,
 )
 from staging_preflight import VideoPreflightError, inspect_videos
+from pilot_access import allowed_pilot_passwords, authorize_access, auth_fingerprint
 from pilot_feedback import (
     PILOT_GROUPS, USABILITY_RESULTS, PAID_TRIAL_CHOICES, PRICE_BANDS,
     build_pilot_feedback,
 )
 
 
-LAB_BUILD = "Marktpilot 1 | 2026-12-18"
+LAB_BUILD = "Pilotzugang 1 | 2026-12-18"
 
 
 st.set_page_config(
@@ -60,20 +61,16 @@ def _secret(key: str) -> str:
     return value if isinstance(value, str) else ""
 
 
-def _authenticated(password: str, expected: str) -> bool:
-    """Timing-robuster Vergleich, ohne Klartextkennwort irgendwo zu loggen."""
-    return hmac.compare_digest(
-        hashlib.sha256(password.encode("utf-8")).digest(),
-        hashlib.sha256(expected.encode("utf-8")).digest(),
-    )
-
-
 st.title("🎬 VeloCut 2.0 – KI-Labor")
-st.caption("Separater Testbereich für echte Video-Inhaltsanalyse und Nutzerwünsche.")
+st.caption("Geschützter Entwicklungsbereich und begrenzte Pilotzugänge.")
 st.caption(f"Testversion: {LAB_BUILD}")
 
 access_password = _secret("STAGING_ACCESS_PASSWORD")
 api_key = _secret("OPENAI_API_KEY")
+pilot_passwords = allowed_pilot_passwords(
+    access_password,
+    tuple(_secret(f"STAGING_PILOT_PASSWORD_{n}") for n in range(1, 4)),
+)
 
 if len(access_password) < 16:
     st.error(
@@ -82,12 +79,29 @@ if len(access_password) < 16:
     )
     st.stop()
 
-if not st.session_state.get("velocut_lab_authenticated", False):
-    st.info("Dieser Entwicklungsbereich ist passwortgeschützt und nicht öffentlich freigeschaltet.")
-    entered = st.text_input("Entwickler-Zugangspasswort", type="password")
+# Ein Login ist nur solange gültig, wie der zugehörige Server-Secret
+# unverändert besteht. So wird Passwortrotation unmittelbar wirksam.
+access_role = st.session_state.get("velocut_access_role")
+stored_fingerprint = st.session_state.get("velocut_access_fingerprint")
+expected_fingerprint = auth_fingerprint(
+    access_role, access_password, pilot_passwords,
+)
+if not expected_fingerprint or stored_fingerprint != expected_fingerprint:
+    # Entfernt auch alte Clips/Analysen vor einem Rollenwechsel oder
+    # nach Passwortrotation. Keine Sessiondaten zwischen Rollen weitergeben.
+    st.session_state.clear()
+    access_role = None
+
+if access_role is None:
+    st.info("Nur für eingeladene Testpersonen oder Entwickler. Keine öffentliche Freigabe.")
+    entered = st.text_input("Zugangspasswort", type="password")
     if st.button("Testbereich öffnen"):
-        if _authenticated(entered, access_password):
-            st.session_state["velocut_lab_authenticated"] = True
+        identified_role = authorize_access(entered, access_password, pilot_passwords)
+        if identified_role is not None:
+            st.session_state["velocut_access_role"] = identified_role
+            st.session_state["velocut_access_fingerprint"] = auth_fingerprint(
+                identified_role, access_password, pilot_passwords,
+            )
             st.rerun()
         else:
             st.error("Zugang verweigert.")
@@ -97,30 +111,42 @@ if st.sidebar.button("Abmelden"):
     st.session_state.clear()
     st.rerun()
 
-if not api_key:
-    st.error("OPENAI_API_KEY ist für diese Testinstanz noch nicht konfiguriert.")
+is_pilot = access_role.startswith("pilot:")
+if not is_pilot and not api_key:
+    st.error("OPENAI_API_KEY ist für den Entwicklerzugang noch nicht konfiguriert.")
     st.stop()
 
-st.info(
-    "Entwicklungsversion: Es werden derzeit nur Einzelbilder, keine durchgehenden "
-    "Bewegungen oder Tonspuren analysiert. Zeitfenster sind noch keine exakten Schnitte."
-)
-st.warning(
-    "Nur Videos verwenden, deren Verarbeitung durch den externen KI-Anbieter "
-    "erlaubt ist. Beim Start werden verkleinerte Bilder an die OpenAI-API gesendet. "
-    "Jede Auswertung verursacht möglicherweise API-Kosten."
-)
+if is_pilot:
+    st.info(
+        "Eingeladener Pilotmodus ohne KI-Kosten: Lade das zu deinem "
+        "Originalvideo passende, bereits vorbereitete VeloCut-Analyseergebnis "
+        "(.json) im Bereich 'Szenen-Vorschau ohne neue KI-Analyse' hoch. "
+        "Du kannst Clips auswählen, das Reel exportieren und Feedback geben. "
+        "Neue KI-Auswertungen sind in diesem Zugang gesperrt."
+    )
+    st.caption(
+        "Nur eigene oder ausdrücklich freigegebene Aufnahmen verwenden. "
+        "Bitte keine vertraulichen Personen-, Gäste- oder Kundendaten hochladen. "
+        "Die Pilotversion ist kein öffentliches oder fertiges Produkt."
+    )
+else:
+    st.info(
+        "Entwicklungsversion: Es werden derzeit nur Einzelbilder, keine durchgehenden "
+        "Bewegungen oder Tonspuren analysiert. Zeitfenster sind noch keine exakten Schnitte."
+    )
+    st.warning(
+        "Nur Videos verwenden, deren Verarbeitung durch den externen KI-Anbieter "
+        "erlaubt ist. Beim Start werden verkleinerte Bilder an die OpenAI-API gesendet. "
+        "Jede Auswertung verursacht möglicherweise API-Kosten."
+    )
 
 uploads = st.file_uploader(
     "1 bis 3 Testvideos hochladen (je maximal 60 Sekunden)",
     type=["mp4", "mov", "m4v", "avi"],
     accept_multiple_files=True,
 )
-instruction = st.text_area(
-    "Was soll das Reel zeigen?",
-    value="Zeige die spannendsten Momente",
-    help="Beispiele: Zeig die besten Kurven; Zeig schöne Bergpanoramen",
-)
+# Diese Formularfelder gehören nur zur (potenziell kostenpflichtigen)
+# KI-Analyse des Entwicklerzugangs, niemals zur Pilotoberfläche.
 options = {
     "Automatisch bestimmen": None,
     "Motorrad / Action": "motorcycle_action",
@@ -128,16 +154,26 @@ options = {
     "Reise / Outdoor": "travel_outdoor",
     "Allgemein": "general",
 }
-category_label = st.selectbox(
-    "Erkannte Kategorie bei Bedarf überschreiben", list(options)
-)
-refine = st.checkbox("Interessante Stellen genauer untersuchen", value=True)
-preview_after_analysis = st.checkbox(
-    "Abspielbare Vorschau nach der Analyse erstellen",
-    value=True,
-    help="Kurze MP4-Vorschauen werden lokal erstellt. Dafür fallen keine "
-         "zusätzlichen KI-API-Aufrufe an.",
-)
+instruction = ""
+category_label = "Automatisch bestimmen"
+refine = False
+preview_after_analysis = False
+if not is_pilot:
+    instruction = st.text_area(
+        "Was soll das Reel zeigen?",
+        value="Zeige die spannendsten Momente",
+        help="Beispiele: Zeig die besten Kurven; Zeig schöne Bergpanoramen",
+    )
+    category_label = st.selectbox(
+        "Erkannte Kategorie bei Bedarf überschreiben", list(options)
+    )
+    refine = st.checkbox("Interessante Stellen genauer untersuchen", value=True)
+    preview_after_analysis = st.checkbox(
+        "Abspielbare Vorschau nach der Analyse erstellen",
+        value=True,
+        help="Kurze MP4-Vorschauen werden lokal erstellt. Dafür fallen keine "
+             "zusätzlichen KI-API-Aufrufe an.",
+    )
 
 
 def _write_uploaded_videos(uploaded, directory: str) -> list[Path]:
@@ -307,7 +343,7 @@ def _display(report: dict, *, show_refined: bool, download_key: str) -> None:
     )
 
 
-if st.button("🤖 Inhalt und Wunsch analysieren", type="primary"):
+if not is_pilot and st.button("🤖 Inhalt und Wunsch analysieren", type="primary"):
     if not uploads or len(uploads) > 3:
         st.error("Bitte 1 bis 3 Videos hochladen.")
     elif len(instruction) > 1000:
