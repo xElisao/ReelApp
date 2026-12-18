@@ -106,3 +106,31 @@ geprüft:
   `Marktpilot 1 | 2026-12-18` nach Reboot sichtbar, mit bereits
   gespeicherter JSON-Auswertung ein Reel exportieren und den
   freiwilligen Feedback-Download prüfen.
+
+## Manueller UI-Sichttest (18.12.2026)
+
+Nach dem Neustart der geschützten Staging-Test-App hat der Nutzer
+einen Screenshot des aufgeklappten Bereichs
+**„Freiwilliger Markttest (ca. 2 Minuten)“** übermittelt.
+
+**Visuell bestätigt:**
+- Aufklappbereich und Hinweise zu freiwilliger Rückmeldung,
+  JSON-Download und nicht automatischer Weitergabe werden angezeigt.
+- Die fünf im Screenshot sichtbaren Dropdown-Fragen sind gerendert:
+  Nutzergruppe, Abschluss ohne Hilfe, Nützlichkeit des Reels,
+  Szenenqualität und Einfachheit der Bedienung.
+- Die initialen Platzhalter „Bitte auswählen“ bzw.
+  „Bitte bewerten“ erscheinen wie erwartet.
+
+**Noch nicht anhand des Screenshots bestätigt:**
+- Die darunterliegenden Fragen, das vollständige Pflichtfeld-
+  Verhalten und der Download-Button liegen außerhalb des Bildausschnitts.
+- Ein tatsächlicher JSON-Download sowie dessen Inhalt wurden noch
+  nicht durch einen manuellen Praxistest bestätigt.
+- Es liegt keine Rückmeldung eines unabhängigen Pilotkunden vor;
+  Entwickler-/Eigentümer-Tests dürfen nicht in die Marktvalidierung
+  eingerechnet werden.
+
+**Nächster Test:** Formulardaten nur als technische Testeingaben ausfüllen,
+`velocut_pilot_feedback.json` herunterladen und JSON-Struktur
+gegen `pilot_feedback.py` prüfen; keine erneute KI-Analyse erforderlich.
