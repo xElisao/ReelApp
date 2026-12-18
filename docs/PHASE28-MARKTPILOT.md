@@ -134,3 +134,40 @@ einen Screenshot des aufgeklappten Bereichs
 **Nächster Test:** Formulardaten nur als technische Testeingaben ausfüllen,
 `velocut_pilot_feedback.json` herunterladen und JSON-Struktur
 gegen `pilot_feedback.py` prüfen; keine erneute KI-Analyse erforderlich.
+
+## Manueller JSON-Downloadtest (18.12.2026)
+
+Nach dem im Screenshot bestätigten Formular-Sichttest wurde eine
+tatsächlich über die geschützte Staging-Test-App heruntergeladene
+Datei `velocut_pilot_feedback.json` vom Eigentümer im Chat bereitgestellt.
+
+**Ergebnis: Manueller Feedback-Download technisch bestanden.**
+
+- JSON-Datei erfolgreich dekodiert und als Objekt erkannt.
+- `schema_version=1` und `product="VeloCut 2.0"` korrekt.
+- Alle vorgesehenen Pflichtfelder vorhanden, keine zusätzlichen
+  äußeren Schlüssel.
+- `ratings_1_to_5`: genau die drei vorgesehenen Kategorien;
+  alle Werte sind ganze Zahlen zwischen 1 und 5.
+- Nutzergruppe, Abschlussstatus, Testkauf-Antwort und Preisband
+  entsprechen den erlaubten `pilot_feedback.py`-Auswahlwerten.
+- Freitext innerhalb des 400-Zeichen-Limits; Hinweis zur
+  Interpretation als unverbindliche Selbstauskunft vorhanden.
+- Keine Kontakt-, Video-, Datei-Hash- oder Sessionkennungen
+  unter den JSON-Schlüsseln.
+- **10/10 lokale Prüfkriterien bestanden.**
+- Die individuelle JSON-Datei und Rohantworten wurden aus
+  Gründen der Datenminimierung **nicht** in GitHub gespeichert.
+
+**Produktfeedback (nur als interne qualitative Lernchance):**
+Bei der begleitenden Nutzung fällt die Qualität der automatischen
+Szenenauswahl als weiteres Verbesserungsthema auf.
+Die Antworten stammen von einem begleiteten Eigentümer-Test und
+werden **nicht** als unabhängige Kundendaten, Marktakzeptanz,
+Zahlungsbereitschaft oder Pilotumsatz gezählt.
+
+**Status:** Fragebogen-Sichttest und tatsächlicher JSON-Download
+abgeschlossen. Offene Schritte: selbstständiger Test durch
+10–20 unabhängige Personen aus der Pilotzielgruppe, Erfassung
+der benötigten Hilfestellung und reale Kauf- bzw.
+Pilotvereinbarungen. Es wurde noch niemand kontaktiert.
