@@ -84,3 +84,25 @@ Preisband und max. 400 Zeichen Kommentar sind optional.
 
 Es wurden **noch keine** echten Pilotkunden rekrutiert und keine
 Zahlungen oder Marktakzeptanz nachgewiesen.
+
+## CI-Abnahme – 18.12.2026
+
+Der implementierende Commit
+[`68692d2d`](https://github.com/xElisao/ReelApp/commit/68692d2d54ffeb62c17e7dd48e97a143013ec5df)
+wurde in
+[GitHub Actions `50272356134`](https://github.com/xElisao/ReelApp/actions/runs/50272356134)
+geprüft:
+
+- **209 / 209 automatisierte Tests erfolgreich** (zuvor 204).
+- Zusätzlich ausgeführte Tests sichern JSON-Struktur, Wertebereiche,
+  leere/unzulässige Antworten, Freitextlänge und freiwilligen
+  Feedbackbereich **nur nach erfolgreichem Videoexport** ab.
+- Die neue UI ruft keine weitere KI-Analyse auf.
+- Staging-Abhängigkeitsprüfungen unter **Python 3.12 und 3.13 erfolgreich**.
+- Die Tests beweisen noch nicht, dass die Fragen von echten
+  Testpersonen verstanden werden oder dass jemand für VeloCut
+  bezahlen wird. Es wurden noch keine Pilotkunden kontaktiert.
+- Nächste manuelle Abnahme:
+  `Marktpilot 1 | 2026-12-18` nach Reboot sichtbar, mit bereits
+  gespeicherter JSON-Auswertung ein Reel exportieren und den
+  freiwilligen Feedback-Download prüfen.
