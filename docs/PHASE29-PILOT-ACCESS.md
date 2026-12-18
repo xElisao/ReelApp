@@ -121,3 +121,35 @@ notwendig; eine Session-Quote wäre **keine** verlässliche API-Kostengrenze.
 
 **Status bei Implementierung:** Keine Secrets durch ChatGPT gesetzt,
 keine Pilotpasswörter ausgegeben, keine externen Tester eingeladen.
+
+## Bestätigter CI-Teststand – 18.12.2026
+
+Nach einer kleinen Korrektur der Sitzungsbereinigung wurde der
+Pilotzugang im Commit
+[`b3bbc7ed`](https://github.com/xElisao/ReelApp/commit/b3bbc7ed3e98ff83761b9e41e388caecee4480b5)
+durch GitHub Actions
+[`50274915169`](https://github.com/xElisao/ReelApp/actions/runs/50274915169)
+vollständig überprüft:
+
+- **217/217 Unit-/Regressions- und echte FFmpeg-Videotests erfolgreich**.
+- Staging-Abhängigkeitsprüfungen **Python 3.12 und 3.13 erfolgreich**.
+- Neue Tests: Entwicklerrolle, nur gültige getrennte Pilotpasswörter,
+  keine Default-Credentials, doppelte/schwache Secrets abgewiesen,
+  Passwortrotation mit sofort ungültiger Session-Fingerprint-Prüfung,
+  statische Sperre des OpenAI-Analysebuttons im Pilotmodus.
+- Behebung im Code: Unangemeldete Sitzungen behalten das
+  Login-Feld; veraltete oder ungültige angemeldete Sitzungen verlieren
+  gespeicherte Analysen und Clips.
+- Erste CI nach der Sitzungskorrektur schlug nur wegen einer zu
+  breiten Testbehauptung zum alten Login-Schlüssel fehl;
+  der Test prüft nun korrekt, dass der alte Login **nicht
+  zur Authentifizierung** dient, sondern nur sicher entsorgt wird.
+- **Nicht als erledigt markieren:** echte Server-Secrets konfigurieren,
+  Test in einem separaten Browserfenster mit Pilotpasswort, Offline-Reel
+  und Feedback-Download, falsches Passwort, Logout und
+  Passwortrotation. Noch keine Einladung an Dritte.
+
+**Freigabestatus:** Codebereit für geschützte manuelle Abnahme,
+**noch nicht** öffentlich freigegeben oder für unabhängige Tester
+aktiviert. Das Setzen realer Streamlit-Secrets ist ausdrücklich
+eine Handlung des App-Betreibers, nicht über GitHub oder diesen Chat.
