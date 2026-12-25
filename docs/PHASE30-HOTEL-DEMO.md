@@ -268,3 +268,61 @@ Nutzern planen. Vor einem öffentlichen Werbebeispiel
 sollten zumindest Bildvielfalt und Text/CTA verbessert
 werden. Kein Originalvideo und kein fertiger Reel-Export
 im GitHub-Repository gespeichert.
+
+
+## Zweite reale MP4-Abnahme: Modern-Texte (25.12.2026)
+
+Der Betreiber hat nach Aktivieren der optionalen Texteinblendungen
+und der Designvorlage **„Modern (linksbündig)“** eine zweite
+fertige MP4 direkt im Chat bereitgestellt:
+`velocut_test_reel_9x16_blur_mute_cut_text_modern_social_1080p_original.mp4`.
+
+**Datei technisch unabhängig geprüft:**
+- MP4 / H.264, `yuv420p`, **1080×1920** (9:16).
+- **134 Frames**, **24 fps**, **5,5833 s**, **625.312 Bytes**.
+- **Keine Audiospur**; gewünschte Stummschaltung erfolgreich.
+- Vollständige Dekodierung mit FFmpeg: ohne Fehlermeldung.
+- SHA-256: `1c9779a6e1d2a6095de78c6fe4948a76eb4e2a46daab2648fc8e5233276039d7`.
+- Diese User-MP4 bleibt **außerhalb** des GitHub-Repositories.
+
+**Visuelle Einzelbildprüfung** bei 0,25 / 0,75 / 1,35 /
+1,95 / 2,50 / 2,85 / 3,55 / 4,35 / 5,15 s
+sowie Einzelbildansicht in Originalgröße:
+- Einstiegstitel **„Ein Ort zum Abschalten“** ist gut lesbar
+  auf dunklem Hintergrund, zweizeilig und linksbündig im
+  oberen Bereich des sichtbaren Zimmerbildes platziert.
+  Er ist vollständig im Bild, nicht am Rand abgeschnitten.
+- Schlusszeile **„Jetzt entdecken“** erscheint gegen Ende,
+  ebenfalls weiß auf dunkler Fläche, linksbündig und
+  gut lesbar. Keine abgeschnittenen Zeichen.
+- Blur-Hintergrund oben und unten, querformatiges Zimmerbild
+  mittig. Keine erkennbaren schwarzen Leerränder.
+- Der Titel liegt teilweise über dem auffälligen Wandbild;
+  die Schlusszeile über dem Bett. Das überdeckt etwas
+  Motivfläche, ist aber für die technische Demo kein
+  Fehler. Eine alternative Positionierung wäre eine
+  mögliche spätere Designoptimierung.
+- **Social-App-Overlays nicht live überprüft:** Die Texte
+  haben augenscheinlich gute Ränderabstände, aber eine
+  plattformspezifische Darstellung auf Instagram/TikTok
+  ist ohne echten Upload/Screenshot nicht bestätigt.
+- **Originalquellen-Modus** ist gemäß Bedienanweisung
+  aktiviert worden, wird von den Medienmetadaten allein
+  jedoch nicht unabhängig belegt.
+- Es ist eine **manuell definierte** Zwei-Ausschnitt-Demo
+  derselben 9,13-Sekunden-Zimmerkamerafahrt. Kein
+  Beleg für KI-Szenerkennung oder Kundeninteresse.
+
+**Fazit:** Zweiter 1080p-Reel-Export mit modernem Titel und
+Schlusszeile ist **technisch bestanden und visuell für
+eine interne Demo geeignet**. Keine zusätzlichen
+OpenAI-API-Kosten erforderlich.
+
+**Nächste Schritte:** freiwilligen Marktpilot-Feedbackdownload
+für exakt diese Demo im Browser testen; danach
+Einladung von einzelnen unabhängigen Nutzern erst nach
+Prüfung von Hosting/Datenverarbeitung und mit neuem
+individuellem Passwort (der frühere Pilot-Secret-Slot
+ist durch den Widerrufstest deaktiviert). Einen echten
+Hotel-Nutzertest mit eigenem 20–60-Sekunden-Material
+kann dieses kurze Pexels-Muster nicht ersetzen.
