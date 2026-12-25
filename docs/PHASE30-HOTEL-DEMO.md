@@ -173,3 +173,20 @@ individuelle Pilot-Passwortnummer ist nach dem
 Widerrufstest weiterhin deaktiviert; für die interne
 Browserprüfung kann der Entwicklerzugang genutzt werden,
 ohne neue KI-Analyse auszulösen.
+
+
+## Streamlit-Browserprüfung: zwei Hotel-Vorschauen (Betreiberbestätigung)
+
+Der Betreiber hat die geprüfte Pexels-MP4 und das aktualisierte Demo-JSON
+im Entwicklerzugang des geschützten VeloCut-Staging-Bereichs hochgeladen.
+Auf die Anweisung, zu prüfen, ob zwei manuell vorbereitete Hotel-Szenen
+sichtbar sind, antwortete er mit **„ja“**. Dies gilt als
+**nutzerbestätigter Browser-Smoke-Test für den Demo-Vorschauimport**.
+Keine unabhängige Browser-/Serverprüfung, Screenshots oder
+Fehlerprotokolle liegen hierzu vor.
+
+Die **manuelle** Herkunft der beiden Demo-Zeitfenster bleibt
+gekennzeichnet. Ein 9:16-Reel-Export und der anschließende
+Feedback-Download aus dieser konkreten Datei stehen noch aus.
+Der Betreiber wurde ausdrücklich angewiesen, die kostenpflichtige
+KI-Analyse nicht zu starten.
