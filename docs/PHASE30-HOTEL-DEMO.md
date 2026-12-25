@@ -143,3 +143,33 @@ geschützten Streamlit-Browser mit der neu erstellten JSON,
 9:16-Reel-Export inklusive Text/Design und Feedback-Download
 mit exakt dieser Quelle. Danach begrenzte unabhängige
 Nutzerprüfung; keine neuen API-Kosten für diese Demo.
+
+
+## CI nach echter Video-Prüfung – 25.12.2026
+
+Der Codecommit
+[`6f7b315c`](https://github.com/xElisao/ReelApp/commit/6f7b315c056cdeec086752bdc53db43f021b4340)
+wurde im GitHub-Actions-Lauf
+[`51831174542`](https://github.com/xElisao/ReelApp/actions/runs/51831174542)
+erfolgreich geprüft:
+
+- **223 von 223 Tests erfolgreich**.
+- Staging-Abhängigkeitschecks Python 3.12 und 3.13 erfolgreich.
+- Neue Tests: reale Videometadaten im Demo-JSON, SHA-256-
+  Quellenkontrolle für manuelle Demos, Ablehnung unpassender
+  Originaldateien vor dem Preview-Rendern und unveränderte
+  Kompatibilität gewöhnlicher KI-Berichte.
+- Ein anfänglicher Fehlalarm im neuen statischen Test bezog sich
+  auf den falschen (früheren) Vorschauaufruf des Entwicklerpfads.
+  Der Test wurde auf den Demo-Import eingegrenzt;
+  der anschließende vollständige CI-Lauf ist grün.
+- **Kein OpenAI-API-Aufruf erforderlich**. Die große
+  Pexels-MP4 bleibt ausschließlich außerhalb von GitHub.
+
+**Noch offen:** Browser-Abnahme mit
+`Hoteldemo 2 | 2026-12-25`, genau der hochgeladenen
+Pexels-MP4 und der aktualisierten Demo-JSON. Die erste
+individuelle Pilot-Passwortnummer ist nach dem
+Widerrufstest weiterhin deaktiviert; für die interne
+Browserprüfung kann der Entwicklerzugang genutzt werden,
+ohne neue KI-Analyse auszulösen.
