@@ -98,10 +98,16 @@ class HotelDemoReportTests(unittest.TestCase):
 
     def test_staging_verifies_manual_source_before_preview(self):
         source = STAGING.read_text(encoding="utf-8")
-        self.assertIn("validate_hotel_demo_video(report, uploads)", source)
+        # In der App gibt es zwei Aufrufe der Vorschaufunktion:
+        # einen beim Entwickler-Analysepfad und einen beim JSON-Import.
+        # Für die Pilot-Quelle zählt ausschließlich der Importzweig.
+        import_flow = source.split(
+            'if st.button("🎞️ Vorschau aus gespeichertem Ergebnis erstellen"', 1
+        )[1].split('clips_to_show = st.session_state.get(', 1)[0]
+        self.assertIn("validate_hotel_demo_video(report, uploads)", import_flow)
         self.assertLess(
-            source.index("validate_hotel_demo_video(report, uploads)"),
-            source.index("clips = render_report_previews(paths, report)"),
+            import_flow.index("validate_hotel_demo_video(report, uploads)"),
+            import_flow.index("clips = render_report_previews(paths, report)"),
         )
 
 
