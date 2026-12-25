@@ -153,3 +153,27 @@ vollständig überprüft:
 **noch nicht** öffentlich freigegeben oder für unabhängige Tester
 aktiviert. Das Setzen realer Streamlit-Secrets ist ausdrücklich
 eine Handlung des App-Betreibers, nicht über GitHub oder diesen Chat.
+
+
+## Manueller Pilot-Login-Test (25.12.2026)
+
+Der Betreiber hat in der geschützten Streamlit-Test-App einen separaten
+Pilotzugang über `STAGING_PILOT_PASSWORD_1` in den App-Secrets
+konfiguriert. Anschließend wurde der Login im privaten Browserfenster
+mit dem Pilotpasswort **vom Betreiber als funktionierend bestätigt**.
+Der Test wurde nicht per Browserautomation oder Serverlog von uns
+unabhängig beobachtet. Keine Passwörter, Hashes oder Screenshots der
+Secrets im Repository.
+
+Nach der Rückmeldung zum zuvor angefragten Check gelten folgende
+Punkte als **vom Betreiber gemeldet**:
+- Login mit dem individuellen Pilotpasswort funktioniert.
+- Der eingeschränkte Pilotmodus ist erreichbar; die KI-Analysefunktion
+  sollte dort ausgeblendet sein. Der einzelne UI-Zustand wurde nicht
+  zusätzlich durch einen Screenshot nachgewiesen.
+
+**Offen:** falsches Passwort, Logout, Passwortrotation und vollständig
+lokaler Pilot-Workflow (Originalvideo + passendes gespeichertes
+Analyse-JSON → Szenenvorschau → Reel-MP4 → freiwilliger Feedback-Download)
+im gleichen Pilot-Browserfenster. Bis zur manuellen Abnahme keine
+unabhängigen Testpersonen einladen. Keine neuen OpenAI-Aufrufe nötig.
