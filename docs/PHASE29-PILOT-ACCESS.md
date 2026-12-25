@@ -249,3 +249,23 @@ Als nächste Sicherheitschecks sind das Abweisen eines falschen
 Passworts und der Widerruf eines Pilotzugangs durch Rotation
 oder Entfernung des Streamlit-Secrets offen. Vor externen
 Testeinladungen auch Hosting und Datenschutz prüfen.
+
+
+## Manueller Negativtest: falsches Pilotpasswort (25.12.2026)
+
+Der Betreiber hat im privaten Browserfenster auf der Anmeldeseite
+absichtlich ein **falsches Passwort** eingegeben und die Reaktion
+auf die vorherige Testanleitung mit **„passt auch“** bestätigt.
+Dies wird als nutzerbestätigter Negativtest gewertet: der Zugang
+wurde verweigert und die Anwendung nicht geöffnet. Keine Passwörter
+wurden im Repository gespeichert. Der Test wurde nicht über einen
+unabhängigen Browser oder Serverlog beobachtet.
+
+**Manueller Stand:** separater Pilot-Login, Vorschau, Original-HD-Reel,
+Feedback-JSON, Abmeldung einschließlich Reload und Abweisung eines
+falschen Passworts wurden vom Betreiber bestätigt. Die verbleibende
+Zugangsprüfung ist die **serverseitige Widerrufbarkeit eines bereits
+angemeldeten Pilotkontos** durch Entfernen/Rotieren des Secrets
+`STAGING_PILOT_PASSWORD_1`, gefolgt von einem Reboot und Reload
+der zuvor angemeldeten Sitzung. Vor externer Freigabe müssen außerdem
+Hosting-/Datenschutzrahmen und Nutzungsrechte der Testvideos geklärt sein.
