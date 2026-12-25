@@ -269,3 +269,39 @@ angemeldeten Pilotkontos** durch Entfernen/Rotieren des Secrets
 `STAGING_PILOT_PASSWORD_1`, gefolgt von einem Reboot und Reload
 der zuvor angemeldeten Sitzung. Vor externer Freigabe müssen außerdem
 Hosting-/Datenschutzrahmen und Nutzungsrechte der Testvideos geklärt sein.
+
+
+## Manueller Widerrufstest: Pilotpasswort entfernt (25.12.2026)
+
+**Ergebnis: Widerruf nach Betreiberangaben bestanden.** Der Betreiber
+hat sich im privaten Browserfenster mit dem gültigen Pilotpasswort
+angemeldet, anschließend im normalen Browserfenster das Secret
+`STAGING_PILOT_PASSWORD_1` aus den Streamlit-Secrets entfernt
+und gespeichert sowie die Test-App neu gestartet. Beim Neuladen
+des zuvor angemeldeten privaten Browserfensters erschien nach
+der Rückmeldung **„gesperrt“** wieder die Anmeldeseite und
+der bisherige Pilotzugang erhielt keinen Zugriff mehr.
+
+Dies ist ein **manueller, vom Betreiber bestätigter Sicherheitstest**,
+kein unabhängiger Zugriff auf Serverlogs. Keine Passwörter oder
+sonstigen Geheimnisse wurden hier dokumentiert. Die automatische
+Testsuite hatte bereits **217/217** bestanden.
+
+**Gesamtstand der bisherigen manuellen Abnahme (Betreiberbestätigung):**
+Pilotlogin, vorbereitete Szenenvorschau, Originalvideo-Reel-Export,
+Feedback-JSON-Download, Logout inkl. Reload, Abweisung eines falschen
+Passworts und Widerruf nach Entfernen des Secrets inkl. Reboot/Reload.
+Die teure KI-Analysefunktion bleibt im Pilotmodus laut Code gesperrt.
+
+**Aktueller Zugangszustand:** Durch das Entfernen von
+`STAGING_PILOT_PASSWORD_1` ist **dieser Pilotplatz derzeit deaktiviert**.
+Der erfolgreiche Widerruf ist kein Anlass, das alte Passwort
+erneut zu verwenden. Für einen ersten externen Tester müsste
+ein **neues, individuelles Pilotpasswort** als Secret eingerichtet werden.
+
+**Vor einer tatsächlichen externen Einladung noch offen:**
+Hosting-/Datenschutzrahmen und Nutzungsrechte für verwendete
+Originalvideos/Analyse-JSON prüfen; Tester verständlich über
+Pilotstatus, Datenverarbeitung und Grenzen informieren;
+Pilotzugang nur an eine gezielt eingeladene Person weitergeben.
+Ein externer Nutzertest wurde **noch nicht** durchgeführt.
