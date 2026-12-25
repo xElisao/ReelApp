@@ -326,3 +326,50 @@ individuellem Passwort (der frühere Pilot-Secret-Slot
 ist durch den Widerrufstest deaktiviert). Einen echten
 Hotel-Nutzertest mit eigenem 20–60-Sekunden-Material
 kann dieses kurze Pexels-Muster nicht ersetzen.
+
+
+## Hotel-Demo-Feedback-JSON-Abnahme (25.12.2026)
+
+Nach dem visuell und technisch geprüften Reel mit Modern-Texten
+hat der Betreiber im geschützten Streamlit-Entwicklerzugang den
+freiwilligen Markttest-Fragebogen ausgefüllt, eine Feedback-JSON
+heruntergeladen und im Chat übermittelt.
+
+**Technisches Prüfergebnis: 13/13 Schema-Prüfungen bestanden.**
+Geprüft wurden: JSON-Objekttyp, exakt erlaubte äußere Schlüssel,
+Versionsnummer, Produktbezeichnung, gültige Pilotgruppe,
+erlaubter Abschlussstatus, drei exakt erwartete Rating-Schlüssel,
+Ganzzahligkeit der Ratings, Ratings im Bereich 1–5, erlaubte
+Antwort auf Testkauf-Frage, gültiges Preisband, Länge/Typ des
+optionalen Freitexts sowie der feste Interpretationshinweis.
+Die empfangene JSON-Datei war **492 Bytes** groß.
+Keine Rohantworten oder Videos wurden ins GitHub-Repository
+übernommen. Es fand keine zusätzliche KI-Analyse statt.
+
+**Gesamtstand Hoteldemo:** upload einer tatsächlich geprüften
+9,13-Sekunden-Pexels-MP4 → manuell definiertes,
+passend geprüftes Demo-JSON → zwei Vorschauen → stummer
+1080×1920-Reel-Export ohne Text → zweiter, unabhängig visuell
+kontrollierter Reel-Export mit Modern-Titel und CTA →
+freiwilliger Feedback-JSON-Download **technisch bestanden**.
+
+**Einschränkungen für die Marktvalidierung:**
+- Nur interner Betreiber-Funktionstest, **kein unabhängiger Kunde**.
+- Die Szenen wurden **manuell** ausgewählt; Ratings zur
+  Szenenauswahl sind **keine KI-Leistungsbewertung**.
+- Rückmeldungen zu Kaufabsicht und Preisspanne sind reine
+  Testeingaben, keine Bezahlung oder bestätigte Nachfrage.
+- Auch der getrennte Pilotmodus erlaubt derzeit nur
+  Video + **bereits gespeichertes JSON**, nicht die eigentliche
+  KI-Analyse. Bei realen Testern müssen Bedienungsbeurteilung
+  und KI-Qualität strikt getrennt erhoben werden.
+- Ein neunsekündiger Stock-Clip mit einer Kamerafahrt ist
+  **keine repräsentative reale Unterkunftsaufnahme**.
+- Der vorherige Pilotpasswort-Slot 1 bleibt deaktiviert.
+  Datenschutz-/Hostingprüfung und neues individuelles
+  Pilotpasswort sind vor externer Einladung notwendig.
+
+**Nächster inhaltlicher Meilenstein:** Erstes freiwilliges,
+unabhängiges Bedienungsfeedback mit klarer Kennzeichnung
+„Demo ohne KI-Analyse“; später reale Hotel-Aufnahmen
+und die echte automatische Szenenauswahl getrennt testen.
