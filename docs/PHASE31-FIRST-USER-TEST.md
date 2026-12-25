@@ -1,0 +1,142 @@
+# Phase 31 – Erster unabhängiger Bedienungstest (1 Person)
+
+**Stand:** 25.12.2026 · Plan, noch keine externe Einladung erfolgt
+**Branch:** `feature/velocut-2-video-analysis`; `main` / Stripe bleiben unberührt.
+
+## Ziel und Geltungsbereich
+
+Ein freiwilliger Test mit einer Person, die VeloCut noch nie genutzt
+hat, dient **nur** der Prüfung von Verständlichkeit, Bedienbarkeit und
+Reel-Export ohne Anleitung. Verwandte oder Bekannte sind dafür geeignet,
+sofern die Beziehung offengelegt und mögliche Höflichkeitsantworten
+kritisch betrachtet werden.
+
+**Nicht untersucht** werden in diesem Test:
+- Die Qualität der automatischen KI-Szenenerkennung
+  (die Zeitfenster der Hoteldemo wurden manuell festgelegt).
+- Nachfrage oder Zahlungsbereitschaft realer Hotelkunden.
+- Der vollständige Ablauf „eigenes Hotelvideo hochladen →
+  selbstständig von der KI analysieren lassen“.
+- Die Eignung von VeloCut für Produktionsbetrieb oder öffentliche Freigabe.
+
+## Vorbereitung vor jeder Einladung
+
+**Noch offen, nicht stillschweigend als erledigt behandeln:**
+
+1. Hosting-/Datenschutzrahmen der geschützten Streamlit-App prüfen
+   (wo Videodaten technisch verarbeitet werden, Aufbewahrung,
+   Zugriff, Informationspflichten). Keine echten Personen-/Kundenvideos,
+   vertraulichen Betriebsdaten oder anderen sensitiven Daten verwenden.
+2. Prüfen, wie die Pexels-Lizenz auf die konkrete begrenzte
+   Testverwendung anzuwenden ist. Originalseite:
+   https://www.pexels.com/video/view-of-a-hotel-room-5498751/
+   Lizenz: https://www.pexels.com/license/
+   Kein suggeriertes Endorsement durch abgebildetes Hotel/Marken.
+3. Ein **neues** individuelles starkes Secret
+   `STAGING_PILOT_PASSWORD_1` (mind. 20 Zeichen)
+   ausschließlich über Streamlit Secrets setzen; nie ins Repo,
+   nie in Screenshots oder an uns senden. Der frühere Pilotplatz
+   wurde nach erfolgreichem Widerruf deaktiviert. Getrennter
+   Entwicklerzugang `STAGING_ACCESS_PASSWORD` bleibt privat.
+4. App auf `feature/velocut-2-video-analysis` bereitstellen;
+   am besten vor externer Einladung im privaten Fenster nochmals
+   die Demo-Anmeldung/Vorschau prüfen. Kein Analysebutton im
+   Pilotmodus, kein OpenAI-Aufruf.
+5. Die **exakt geprüfte** MP4 (SHA-256:
+   `a7b1f97bae4860f00aca5c1472bf19b9f2eec3b37e7cd0a1f96abd81ff9c37cb`)
+   und `demo/hotel_pexels_5498751.json` privat für die
+   Testperson bereitstellen. Die Hash-Prüfung akzeptiert
+   **nicht** beliebige Pexels-Auflösungen. Keine großen
+   Medien in GitHub Issues/Commits.
+6. Die Person vorab freiwillig informieren: unfertige
+   Testsoftware, manuell vorbereitete Hotel-Szenen,
+   keine automatische KI-Analyse, Art und Zweck der
+   temporären Videoverarbeitung, freiwillige Rückmeldung,
+   Abbruch jederzeit möglich. Keine automatische Speicherung
+   des Feedbacks durch VeloCut; Datei wird nur durch
+   bewusstes Herunterladen weitergegeben.
+7. Testperson soll die Daten und das Passwort **nicht**
+   weitergeben; nach dem Test Secret entfernen,
+   App rebooten und aktive Sitzung per Reload sperren.
+
+## Kurze Einladung (erst nach Freigabe der Vorbereitung)
+
+> Ich entwickle eine kleine Testversion für das Erstellen von
+> Hochkant-Videos. Könntest du sie einmal 10 Minuten **freiwillig**
+> ausprobieren? Es geht nur darum, ob die Bedienung verständlich ist.
+> Die zwei Hotel-Ausschnitte sind bereits **manuell** ausgewählt;
+> eine automatische KI-Analyse wird hier nicht getestet.
+> Du kannst jederzeit abbrechen. Ich würde dich danach nur um
+> ehrliches Feedback bitten. Du musst nichts bezahlen und
+> keine eigenen Videos hochladen.
+
+Den geschützten Link und das individuelle Passwort **getrennt**
+an genau die eingeladene Person geben, erst nachdem alles
+oben geprüft ist. Kein öffentliches Posten von Zugangsdaten.
+
+## Testskript – 10 Minuten, möglichst ohne Hilfestellung
+
+**Vor dem Start (1 Minute):** Unverbindlich erklären:
+„Wir testen die Oberfläche, nicht dich; es gibt keine falschen
+Antworten. Bitte sag laut, wenn etwas unklar ist. Du kannst abbrechen.“
+Eingabe desselben vorbereiteten Pexels-Videos und Demo-JSON
+ist Aufgabe des Tests; beide Dateien werden der Person
+vorab bereitgestellt.
+
+**Eigentliche Aufgabe (6–7 Minuten):**
+
+> Verwende die bereitgestellte Hotelaufnahme und die
+> zugehörige Demo-JSON. Stelle daraus ein kurzes
+> Hochkantvideo mit zwei Ausschnitten her.
+> Versuche eine Full-HD-Version (1080×1920), ohne Ton,
+> mit einem kurzen Titel am Anfang und einer
+> Schlusszeile am Ende zu erstellen. Lade das fertige
+> Reel herunter. Es ist kein echter Hotel-Werbeauftrag.
+
+Die Testperson soll Menü-/Schaltflächennamen selbst suchen.
+Der Moderator darf erklären, **was** gewünscht ist, aber
+nicht automatisch **wo** geklickt werden muss.
+Bei festgefahrenen Schritten minimal helfen und notieren,
+dass Hilfe nötig war. Auf keinen Fall auf den KI-Analysebutton
+hinweisen oder mit dem privaten Entwicklerpasswort anmelden.
+
+**Abschluss (2 Minuten):** Freiwilligen Markttest öffnen;
+der Nutzer darf Fragen ehrlich beantworten und die JSON
+freiwillig an den Betreiber übergeben. Die Bewertung
+„Szenenauswahl“ ist **nicht** als KI-Leistungsbewertung
+auszuwerten. Zusätzlich kurz fragen:
+„Was war am schwierigsten?“, „Was hätte gefehlt?“,
+„Würdest du so etwas selbst nutzen, falls du Videos
+für einen Betrieb erstellen müsstest – warum?“
+Keine Antworten vorgeben.
+
+## Minimaler Ergebnisbericht (nur intern, datensparsam)
+
+Ohne Namen, Kontaktdaten, Originalvideos oder Zugangsdaten
+erfassen:
+
+- Datum und Testtyp „bekannter Freiwilliger/Bedienung“.
+- Aufgabe: abgeschlossen ohne Hilfe / mit Hilfe /
+  nicht abgeschlossen.
+- Benötigte Minuten (grobe Zeit).
+- Wo war Hilfe erforderlich? (max. 2–3 Stichworte).
+- Download der fertigen MP4: ja/nein.
+- Verständlichkeit von Video- und JSON-Upload: ja/nein;
+  von Exportoptionen: ja/nein.
+- 1–3 konkrete Verbesserungswünsche.
+- Feedback-JSON optional, nur mit bewusster Weitergabe.
+- Antworten zu Zahlungsbereitschaft und Zielgruppe
+  **nicht** in reale Hotellergebnisse umdeuten.
+
+## Erfolgskriterium für diesen Test
+
+Ein einzelner Test ist **kein Beweis für Marktfit**.
+Nützliches Ergebnis ist bereits erreicht, wenn sichtbar wird,
+ob jemand ohne unmittelbare Hilfe zur MP4 kommt
+und welche zwei Bedienhürden zuerst entfernt werden sollten.
+Erst danach gezielt mit echten Unterkunftsbetreibern und
+deren eigenem, freigegebenem 20–60-Sekunden-Material
+die **KI-Szenenauswahl** und den geschäftlichen Nutzen testen.
+
+**Status:** Anleitung vorbereitet, keine Testperson eingeladen,
+kein neues Secret gesetzt, keine Kosten ausgelöst.
