@@ -212,3 +212,59 @@ keine KI-Qualitätsbewertung.
 hochladen lassen, Medienmetadaten und Bildinhalte kontrollieren,
 dann nach erfolgreicher Abnahme den Feedback-Download
 für die Hoteldemo prüfen. Kein neuer OpenAI-Aufruf nötig.
+
+
+## Echte Reel-MP4-Abnahme (25.12.2026)
+
+Der Betreiber hat nach dem erfolgreichen Export die fertige Datei
+`velocut_test_reel_9x16_blur_mute_cut_social_1080p_original.mp4`
+im Chat hochgeladen. Die Datei wurde daraufhin **unabhängig von der
+Streamlit-Browsermeldung** mit FFprobe, FFmpeg-Dekodierung und
+visueller Stichprobenprüfung an 8 Zeitpunkten untersucht.
+
+### Medienparameter
+- Container MP4, 613.947 Bytes (ca. 600 KiB).
+- Ein H.264-Videostream, `yuv420p`, **1080×1920** (9:16).
+- **24 fps**, **134 Bilder**, **5,5833 Sekunden**.
+- **Keine Audiospur** vorhanden (gewünschter stummer Export).
+- Vollständige FFmpeg-Dekodierung ohne Fehler.
+- Überblendung/Blur-Ränder oben und unten, querformatiges
+  Zimmerbild mittig. Keine schwarzen Leerränder erkennbar.
+
+### Visuelle Prüfung
+
+Einzelbilder bei 0,20 / 0,90 / 1,75 / 2,55 /
+2,90 / 3,70 / 4,80 / 5,25 s inspiziert:
+- Im ersten Ausschnitt Bett hinter Eingangsbereich;
+  danach Blick auf Bett und Fenster mit dem auffälligen Wandbild.
+- Die geplanten zwei **manuell gewählten Zeitabschnitte**
+  sind in der Enddatei visuell erkennbar. Schnitt zwischen
+  zwei Abschnitten derselben Kamerafahrt, kein
+  Szenenwechsel zwischen verschiedenen Räumen.
+- Bild stabil, Raum zu erkennen; der hohe Anteil unscharfer
+  Flächen ist eine bewusste Folge des 9:16-Blur-Layouts.
+- **Keine sichtbaren Titel, CTA oder Logos** in den
+  geprüften Standbildern. Deshalb können Textabstände
+  und Branding anhand dieses Exports nicht abgenommen
+  werden. Der Export mit aktivierten Texteinblendungen
+  wäre ein separater Test.
+- Der User bestätigte 1080p, Originalquellen-Modus und
+  stumm vor dem Export. Die Dateiprüfung bestätigt die
+  Ausgabeparameter, beweist aber **nicht unabhängig**
+  die interne Verarbeitungspipeline (Originalquelle
+  statt Upscaling); dies bleibt eine Code-/UI-Aussage.
+- Technisch geeigneter **Funktions-Smoke-Test**;
+  **kein fertiges Hotel-Marketingbeispiel** und keinerlei
+  unabhängiger Nachweis für die Qualität der
+  automatischen KI-Szenenerkennung.
+
+**Status:** Hotel-Demo-Import mit realer Pexels-MP4,
+Vorschau, stummer 9:16-Reel-Export und Dateiprüfung
+technisch bestanden. Keine OpenAI-Analyse erforderlich.
+**Noch offen:** Freiwilligen Feedback-Download mit dieser
+konkreten Hoteldemo im Browser prüfen und erst danach
+begrenzten, datenschutzbewussten Test mit unabhängigen
+Nutzern planen. Vor einem öffentlichen Werbebeispiel
+sollten zumindest Bildvielfalt und Text/CTA verbessert
+werden. Kein Originalvideo und kein fertiger Reel-Export
+im GitHub-Repository gespeichert.
