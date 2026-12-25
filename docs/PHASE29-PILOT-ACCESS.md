@@ -177,3 +177,27 @@ lokaler Pilot-Workflow (Originalvideo + passendes gespeichertes
 Analyse-JSON → Szenenvorschau → Reel-MP4 → freiwilliger Feedback-Download)
 im gleichen Pilot-Browserfenster. Bis zur manuellen Abnahme keine
 unabhängigen Testpersonen einladen. Keine neuen OpenAI-Aufrufe nötig.
+
+## Manueller Pilot-Reel-Export (25.12.2026)
+
+Der Betreiber hat nach dem erfolgreichen Login mit dem separaten
+Pilotpasswort im privaten Browserfenster den nächsten Praxisschritt
+als **„geht“** bestätigt. Der ausgeführte Test laut Anleitung umfasste
+die Auswahl zweier vorhandener Vorschau-Szenen sowie
+`Hochauflösend (1080 × 1920, Test)`,
+`Originalvideos (mehr Bilddetails, Test)` und
+`Ausgewählte Clips zu einem Reel verbinden`.
+
+**Ergebnis: Reel-Erstellung/Anzeige im Pilotmodus vom Betreiber
+bestätigt.** Dies ist eine manuelle Nutzerbestätigung, kein
+unabhängiger Blick in Browser/Logs und keine zusätzlich
+hochgeladene MP4 zur technischen Nachanalyse.
+
+Es wurde für diesen Test keine neue KI-Analyse angefordert.
+Die Anwendung sperrt den Analysepfad für Pilotrollen
+serverseitig. Noch nicht abgeschlossen sind:
+- freiwilliger Feedback-JSON-Download **innerhalb der Pilot-Sitzung**,
+- Negativtest mit falschem Passwort, Logout und Passwortrotation,
+- vollständige Freigabeprüfung vor Einladung unabhängiger Dritter.
+
+**Es wurden weiterhin keine externen Tester eingeladen.**
