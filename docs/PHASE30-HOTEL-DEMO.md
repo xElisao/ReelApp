@@ -75,3 +75,23 @@ den freiwilligen Fragebogen nur als technische Rückmeldung
 nutzen. Keine weitere OpenAI-Analyse starten.
 
 **Keine unabhängigen Hotelbetreiber bisher getestet.**
+
+
+## CI-Status – 25.12.2026
+
+Der Implementierungscommit
+[`f99189a6`](https://github.com/xElisao/ReelApp/commit/f99189a63ce939f7daa10045c9fd5117d6c75228)
+wurde in
+[GitHub Actions `51830248192`](https://github.com/xElisao/ReelApp/actions/runs/51830248192)
+erfolgreich geprüft:
+
+- **220 von 220 Tests bestanden** (gegenüber vorher 217).
+- Demo-JSON: zwei gültige, nicht überlappende Zeitfenster;
+  VeloCut-Vorschau-Engine akzeptiert den Bericht ohne OpenAI-API.
+- Staging-Testoberfläche markiert manuell gewählte Demo-Szenen
+  ausdrücklich als solche und lässt KI-Ergebnisse unberührt.
+- Die Abhängigkeitschecks für **Python 3.12 und 3.13** sind grün.
+- **Unverändert offen:** Prüfung der tatsächlich von Pexels
+  heruntergeladenen MP4 auf Laufzeit, harte Schnitte,
+  Vorschau- und Reel-Qualität. Bis dahin kein unabhängiger
+  Kundentest mit diesem konkreten Material.
