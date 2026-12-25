@@ -42,7 +42,7 @@ from pilot_feedback import (
 )
 
 
-LAB_BUILD = "Pilotzugang 1 | 2026-12-18"
+LAB_BUILD = "Hoteldemo 1 | 2026-12-25"
 
 
 st.set_page_config(
@@ -241,7 +241,9 @@ def _scene_cut_changed(preview_key: str) -> None:
     expire_scene_preview(st.session_state, preview_key)
 
 
-def _remember_previews(clips, report_bytes: bytes, uploaded) -> None:
+def _remember_previews(
+    clips, report_bytes: bytes, uploaded, *, manual_demo: bool = False,
+) -> None:
     """Nur komprimierte Clips und Upload-Hashwerte, niemals Originaldateien sichern."""
     source_hashes = tuple(
         hashlib.sha256(item.getbuffer()).hexdigest() for item in uploaded
@@ -250,6 +252,7 @@ def _remember_previews(clips, report_bytes: bytes, uploaded) -> None:
         report_bytes + ("|".join(source_hashes)).encode("ascii")
     ).hexdigest()[:16]
     st.session_state["velocut_preview_id"] = identifier
+    st.session_state["velocut_preview_manual_demo"] = manual_demo
     st.session_state["velocut_preview_source_hashes"] = source_hashes
     # Alte Filmstreifen zu anderen Uploads nicht unnötig im Speicher halten.
     for key in list(st.session_state):
@@ -501,17 +504,17 @@ if history:
 st.divider()
 st.subheader("🎞️ Szenen-Vorschau ohne neue KI-Analyse")
 st.caption(
-    "Du hast schon eine JSON-Auswertung? Lade dasselbe Originalvideo oben "
-    "noch einmal hoch und wähle hier die gespeicherte JSON-Datei. "
+    "Du hast schon eine Analyse- oder Demo-JSON? Lade das passende Originalvideo oben "
+    "hoch und wähle hier die zugehörige JSON-Datei. "
     "Die Vorschau verwendet ausschließlich FFmpeg, keine OpenAI-API."
 )
 saved_report = st.file_uploader(
-    "Vorhandenes Analyseergebnis hochladen (.json oder .txt)",
+    "Vorhandenes Analyse- oder Demoergebnis hochladen (.json oder .txt)",
     type=["json", "txt"],
     key="velocut_import_report",
 )
 same_video_confirmed = st.checkbox(
-    "Ich verwende genau dieselben Originalvideos wie bei der Analyse "
+    "Die hochgeladenen Originalvideos passen zu den Zeitfenstern im JSON "
     "(bei mehreren Dateien in derselben Reihenfolge).",
     key="velocut_same_video_confirmed",
 )
@@ -531,7 +534,7 @@ if st.button("🎞️ Vorschau aus gespeichertem Ergebnis erstellen", type="seco
                 report_bytes = saved_report.getvalue()
                 report = json.loads(report_bytes.decode("utf-8-sig"))
                 if not isinstance(report, dict) or not report.get("mode"):
-                    raise PreviewError("Dies ist kein VeloCut-Analysebericht.")
+                    raise PreviewError("Dies ist kein VeloCut-Analyse- oder Demobericht.")
                 with tempfile.TemporaryDirectory(prefix="velocut_preview_") as directory:
                     paths = _write_uploaded_videos(uploads, directory)
                     clips = render_report_previews(paths, report)
@@ -542,7 +545,10 @@ if st.button("🎞️ Vorschau aus gespeichertem Ergebnis erstellen", type="seco
                         "harter Bildwechsel mitten im Clip ausgelassen. "
                         "Dafür wird keine neue KI-Analyse benötigt."
                     )
-                _remember_previews(clips, report_bytes, uploads)
+                _remember_previews(
+                    clips, report_bytes, uploads,
+                    manual_demo=(report.get("mode") == "manual_demo_time_windows_no_ai"),
+                )
                 if clips:
                     st.success(
                         f"{len(clips)} Vorschauclip(s) erstellt. "
@@ -563,7 +569,17 @@ if st.button("🎞️ Vorschau aus gespeichertem Ergebnis erstellen", type="seco
 clips_to_show = st.session_state.get("velocut_preview_clips", [])
 preview_identifier = st.session_state.get("velocut_preview_id", "")
 if clips_to_show:
-    st.subheader("Deine abspielbaren Highlight-Vorschläge")
+    manual_demo = st.session_state.get("velocut_preview_manual_demo", False)
+    st.subheader(
+        "Deine manuell vorbereiteten Demo-Ausschnitte" if manual_demo
+        else "Deine abspielbaren Highlight-Vorschläge"
+    )
+    if manual_demo:
+        st.info(
+            "Diese zwei Demo-Szenen wurden manuell für die Bedienprüfung "
+            "festgelegt – nicht von der KI erkannt oder bewertet. "
+            "Bitte daraus keine Aussagen über die KI-Szenenauswahl ableiten."
+        )
     st.caption(
         "Die Vorschau zeigt genau die ausgewählten Zeitfenster, noch "
         "keine finalen Schnitte. Bewertungen bleiben in dieser Sitzung."
@@ -578,7 +594,8 @@ if clips_to_show:
             f"{clip['start_seconds']:.2f}–{clip['end_seconds']:.2f}s)"
         )
         st.caption(
-            f"Original-KI-Vorschau · Szene {index} · "
+            f"{'Manuelle Demo-Vorschau' if manual_demo else 'Original-KI-Vorschau'} "
+            f"· Szene {index} · "
             f"{clip['end_seconds'] - clip['start_seconds']:.2f} Sekunden "
             "(bleibt unverändert)"
         )
@@ -608,11 +625,13 @@ if clips_to_show:
                 f"velocut_scene_cut_preview_{preview_identifier}_{index}"
             )
             st.caption(
-                f"KI-Vorschlag: {clip['start_seconds']:.2f}–"
+                f"{'Demo-Zeitfenster' if manual_demo else 'KI-Vorschlag'}: "
+                f"{clip['start_seconds']:.2f}–"
                 f"{clip['end_seconds']:.2f} Sekunden. "
                 "Wähle Start und Ende per Schieberegler (0,01 s Schritte). "
                 "Vorschaubilder zeigen den Bereich um die vorgeschlagene Szene. "
-                "Die Vorschau oben zeigt den ursprünglichen KI-Ausschnitt. "
+                f"Die Vorschau oben zeigt den ursprünglichen "
+                f"{'Demo-' if manual_demo else 'KI-'}Ausschnitt. "
                 "Darunter kannst du deinen veränderten Ausschnitt einzeln "
                 "abspielen, bevor du das Reel exportierst."
             )
@@ -766,7 +785,8 @@ if clips_to_show:
                     "Die vorherige bearbeitete Schnittvorschau ist nicht "
                     "mehr aktuell und wurde entfernt. Der Videoplayer "
                     "OBERHALB dieses ✂️-Editors zeigt weiterhin den "
-                    "ursprünglichen KI-Ausschnitt. Klicke unten auf "
+                    f"ursprünglichen {'Demo-' if manual_demo else 'KI-'}Ausschnitt. "
+                    "Klicke unten auf "
                     "„Bearbeitete Szene als Vorschau erstellen“, um "
                     "den neuen Ausschnitt zu sehen."
                 )
