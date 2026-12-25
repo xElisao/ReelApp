@@ -201,3 +201,34 @@ serverseitig. Noch nicht abgeschlossen sind:
 - vollständige Freigabeprüfung vor Einladung unabhängiger Dritter.
 
 **Es wurden weiterhin keine externen Tester eingeladen.**
+
+
+## Manueller Feedback-Download aus Pilotrolle (25.12.2026)
+
+Nach dem vom Betreiber bestätigten Pilot-Login und Reel-Export wurde
+die Datei `velocut_pilot_feedback(1).json` direkt aus dem
+eingeschränkten Pilotmodus im Chat zur technischen Prüfung bereitgestellt.
+
+**Ergebnis: 12/12 lokale JSON-Validierungsprüfungen erfolgreich:**
+gültiges JSON-Objekt, exaktes Schema und Feldset, Version,
+Produktkennzeichnung, erlaubte Zielgruppe und Abschlussstatus,
+genau drei Notenfelder mit Ganzzahlen von 1–5, zulässige Antworten
+zu Testkauf und Preisband, Freitext-Limit und Interpretationshinweis.
+Die Datei hatte 498 Bytes; sie enthielt keine zusätzlichen
+äußeren Felder. Es wurde keine neue OpenAI-Analyse gestartet.
+
+Die übermittelten Antworten dienen **ausschließlich** der
+technischen Prüfung durch den Betreiber. Insbesondere zählt die
+Test-Auswahl „Ferienunterkunft / kleines Hotel“ nicht als Aussage
+eines tatsächlich befragten Hotelbetriebs; auch „ohne Hilfe“
+und die Antwort „Ja“ auf die Kaufabsicht sind keine unabhängigen
+Marktdaten, keine reale Zahlung und kein Nachweis unbeaufsichtigter
+End-to-End-Nutzung. Individuelle Rohantworten und das JSON
+werden **nicht in GitHub** abgelegt.
+
+**Status:** Pilotrolle → vorbereitete Vorschau → Original-HD-Reel →
+Feedback-Download ist nach Betreiberangaben manuell durchlaufen.
+Für eine Freigabe an externe Personen sind noch
+**Negativtest mit falschem Passwort, Logout und Passwortrotation**
+sowie eine Prüfung des Hosting-/Datenschutzrahmens erforderlich.
+Keine fremden Testpersonen eingeladen.
