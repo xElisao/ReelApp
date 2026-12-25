@@ -36,13 +36,14 @@ from reel_export import (
 )
 from staging_preflight import VideoPreflightError, inspect_videos
 from pilot_access import allowed_pilot_passwords, authorize_access, auth_fingerprint
+from hotel_demo import validate_hotel_demo_video
 from pilot_feedback import (
     PILOT_GROUPS, USABILITY_RESULTS, PAID_TRIAL_CHOICES, PRICE_BANDS,
     build_pilot_feedback,
 )
 
 
-LAB_BUILD = "Hoteldemo 1 | 2026-12-25"
+LAB_BUILD = "Hoteldemo 2 | 2026-12-25"
 
 
 st.set_page_config(
@@ -535,6 +536,7 @@ if st.button("🎞️ Vorschau aus gespeichertem Ergebnis erstellen", type="seco
                 report = json.loads(report_bytes.decode("utf-8-sig"))
                 if not isinstance(report, dict) or not report.get("mode"):
                     raise PreviewError("Dies ist kein VeloCut-Analyse- oder Demobericht.")
+                validate_hotel_demo_video(report, uploads)
                 with tempfile.TemporaryDirectory(prefix="velocut_preview_") as directory:
                     paths = _write_uploaded_videos(uploads, directory)
                     clips = render_report_previews(paths, report)

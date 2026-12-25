@@ -1,6 +1,6 @@
 # Phase 30 – Hotel-Demo mit manuell vorbereiteten Zeitfenstern
 
-**Stand:** 25.12.2026 · ausschließlich geschützter Entwicklungsbranch
+**Stand:** 25.12.2026 · Original-MP4 inzwischen real geprüft · ausschließlich geschützter Entwicklungsbranch
 `feature/velocut-2-video-analysis`; keine Veränderungen an `main`, Stripe oder der KI-API.
 
 ## Quelle und Lizenz
@@ -30,7 +30,7 @@ Zeitfenster wurden manuell nur für die Bedienungsprobe definiert:
 | Hotelzimmer-Ausschnitt 1 | 0,30–3,10 s | 2,80 s |
 | Hotelzimmer-Ausschnitt 2 | 4,80–7,60 s | 2,80 s |
 
-Diese generischen Namen behaupten keine individuellen Bildinhalte.
+Die Szenenbezeichnungen wurden nach Sichtprüfung der echten MP4 präzisiert: Szene 1 zeigt den Blick durch den Eingang auf das Bett; Szene 2 zeigt Bett und Fenster im Kameraschwenk.
 Es wurden weder KI-Bewertungen noch Szenenqualitäts-Scores erfunden.
 Die Szenen können ähnlich aussehen – bei einem einzigen
 neunsekündigen Kameraclip wäre das erwartbar.
@@ -52,13 +52,8 @@ Andere bereits vorhandene Analyseberichte bleiben unverändert.
   erzeugt und vollständig dekodiert.
 - Regressionstests prüfen Schema/Modus, FFmpeg-Vorschau-
   Funktionsaufruf mit simulierter Quelle sowie
-  Streamlit-Beschriftung. Die tatsächliche Pexels-MP4
-  konnte noch nicht dekodiert oder auf harte Schnitte geprüft werden.
-- **Echte Quellprüfung offen:** Der Betreiber lädt die Pexels-MP4
-  von der Website herunter und stellt sie für eine kontrollierte
-  technische Prüfung bereit. Vor dem externen Pilottest
-  müssen Laufzeit, tatsächliche Motive, Vorschauen und Export
-  mit genau dieser Datei abgenommen werden.
+  Streamlit-Beschriftung. Das waren die Tests vor Erhalt der echten Original-MP4; der vollständige Quelltest ist unten dokumentiert.
+- **Echte Quellprüfung danach erfolgreich:** Die vom Betreiber bereitgestellte Original-MP4 wurde auf Laufzeit, Bildinhalte, harte Schnitte und zwei fehlerfrei abspielbare FFmpeg-Vorschauen geprüft. Der vollständige MP4-Reel-Export in der Streamlit-Browser-Sitzung bleibt separat offen.
 - Eine manuell ausgewählte Szene darf nicht als Leistung
   der KI-Funktion vermarktet oder als unabhängige
   Szenenauswahl-Kundenzufriedenheit gewertet werden.
@@ -91,7 +86,60 @@ erfolgreich geprüft:
 - Staging-Testoberfläche markiert manuell gewählte Demo-Szenen
   ausdrücklich als solche und lässt KI-Ergebnisse unberührt.
 - Die Abhängigkeitschecks für **Python 3.12 und 3.13** sind grün.
-- **Unverändert offen:** Prüfung der tatsächlich von Pexels
-  heruntergeladenen MP4 auf Laufzeit, harte Schnitte,
-  Vorschau- und Reel-Qualität. Bis dahin kein unabhängiger
-  Kundentest mit diesem konkreten Material.
+- **Zum Zeitpunkt dieses CI-Laufs noch offen:** echte Quellprüfung; diese ist im folgenden Abschnitt dokumentiert. Ein unabhängiger Kundentest wurde weiterhin nicht durchgeführt.
+
+
+## Echte Pexels-Quellprüfung – 25.12.2026
+
+Der Betreiber hat die Originaldatei
+`5498751-uhd_3840_2160_25fps.mp4` im Chat bereitgestellt.
+Es wurde **kein Video** ins GitHub-Repository hochgeladen.
+
+**Tatsächlich per FFprobe ermittelt:**
+- MP4, 13.549.438 Bytes, Formatdauer **9,130 s**
+  (Videostream 9,120 s).
+- H.264 High Profile, `yuv420p`, **2560×1440 Pixel**
+  (abweichend vom Dateinamen mit `3840_2160`),
+  **25 fps**, **228 Video-Frames**.
+- Enthält AAC-Audiospur.
+- SHA-256 der geprüften MP4:
+  `a7b1f97bae4860f00aca5c1472bf19b9f2eec3b37e7cd0a1f96abd81ff9c37cb`.
+
+**Visuelle Einzelbildprüfung** bei 0,35 / 1,4 / 2,5 /
+3,4 / 4,6 / 5,5 / 6,7 / 7,5 / 8,5 s:
+- Durchgehender horizontaler Kameraschwenk vom Eingang über
+  das Bett mit auffälligem Wandbild zum Fenster und schließlich TV.
+- Es gibt **keine zwei voneinander unabhängigen Kameraszenen**.
+  Die zwei Testzeitfenster zeigen denselben Raum aus
+  unterschiedlichen Blickrichtungen.
+- Mit der VeloCut-Heuristik `scale=320:-2,
+  select='gt(scene,0.18)',showinfo` wurden
+  **keine harten Szenenschnitte erkannt**.
+
+**Echter FFmpeg-Vorschaudurchlauf** mit denselben Parametern
+wie in `preview_clips._render_mp4` (`-ss`, `-t`,
+`scale=720:720:force_original_aspect_ratio=decrease:force_divisible_by=2`,
+24 fps, `libx264`, `crf=29`, `aac`):
+- **0,30–3,10 s** → 720×406, 24 fps,
+  2,833 s Containerdauer, 67.659 Bytes, AAC; vollständig dekodierbar.
+- **4,80–7,60 s** → 720×406, 24 fps,
+  2,833 s Containerdauer, 103.895 Bytes, AAC; vollständig dekodierbar.
+- Unterschied zu 2,80 s Soll je Ausschnitt ist
+  bedingt durch Frame-/Audio-Timestamp-Rundung.
+- Die MP4 wurde manuell nicht als KI-Ergebnis bewertet.
+
+**Qualitätssicherung aktualisiert:**
+Die JSON-Datei dokumentiert die nachweislich geprüften Metadaten,
+den SHA-256-Fingerabdruck und zutreffendere Szenentitel.
+Der Demo-Import prüft den Upload-Hash **vor** der
+FFmpeg-Verarbeitung. Das schützt vor versehentlich falschen
+Pexels-Versionen oder Videodateien; für den Pilotversuch
+muss genau diese MP4 verwendet werden. Andere echte
+KI-Berichte bleiben davon unberührt.
+`LAB_BUILD = "Hoteldemo 2 | 2026-12-25"`.
+
+**Noch offen:** einmaliger Download/Upload-Test im echten
+geschützten Streamlit-Browser mit der neu erstellten JSON,
+9:16-Reel-Export inklusive Text/Design und Feedback-Download
+mit exakt dieser Quelle. Danach begrenzte unabhängige
+Nutzerprüfung; keine neuen API-Kosten für diese Demo.

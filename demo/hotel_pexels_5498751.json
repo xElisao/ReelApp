@@ -6,23 +6,28 @@
     "provider": "Pexels",
     "video_id": "5498751",
     "page_url": "https://www.pexels.com/video/view-of-a-hotel-room-5498751/",
-    "duration_approx_seconds": 9
+    "duration_approx_seconds": 9,
+    "verified_duration_seconds": 9.13,
+    "verified_width": 2560,
+    "verified_height": 1440,
+    "verified_fps": 25,
+    "sha256": "a7b1f97bae4860f00aca5c1472bf19b9f2eec3b37e7cd0a1f96abd81ff9c37cb"
   },
   "detected_categories": [],
-  "notice": "MANUELLE TESTSZENEN – keine KI-Szenenerkennung, keine Qualitätsbewertung. Nur für die 9 Sekunden lange Pexels-Aufnahme 5498751. Zeitfenster nach Download im echten Video prüfen.",
+  "notice": "MANUELLE TESTSZENEN (KEINE KI): Original-MP4 5498751 am 25.12.2026 geprüft. Es handelt sich um eine zusammenhängende Kamerafahrt durch EIN Hotelzimmer; die zwei Ausschnitte sind keine unabhängigen Motive.",
   "recommendations": [
     {
       "source_id": "video-1",
       "start_seconds": 0.3,
       "end_seconds": 3.1,
-      "summary": "Hotelzimmer – erster Bildausschnitt (manuell)",
+      "summary": "Hotelzimmer: Bett durch den Eingang (manuell)",
       "reason": "Manuell gewähltes Zeitfenster zum Testen der Bedienung; nicht KI-bewertet."
     },
     {
       "source_id": "video-1",
       "start_seconds": 4.8,
       "end_seconds": 7.6,
-      "summary": "Hotelzimmer – zweiter Bildausschnitt (manuell)",
+      "summary": "Hotelzimmer: Bett und Fenster (manuell)",
       "reason": "Manuell gewähltes Zeitfenster zum Testen der Bedienung; nicht KI-bewertet."
     }
   ]
