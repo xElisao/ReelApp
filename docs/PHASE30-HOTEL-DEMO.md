@@ -190,3 +190,25 @@ gekennzeichnet. Ein 9:16-Reel-Export und der anschließende
 Feedback-Download aus dieser konkreten Datei stehen noch aus.
 Der Betreiber wurde ausdrücklich angewiesen, die kostenpflichtige
 KI-Analyse nicht zu starten.
+
+
+## Streamlit-Browserprüfung: Hotel-Reel-Export (Betreiberbestätigung)
+
+Nach dem nutzerbestätigten Vorschauimport wurde der Betreiber gebeten,
+beide Demo-Ausschnitte auszuwählen, 9:16 / 1080×1920,
+Export direkt aus dem Original und stummen Ton einzustellen
+sowie den Reel-Export im geschützten Entwicklerzugang zu starten.
+Darauf meldete er **„fertig“**.
+
+**Status:** Der Streamlit-Reel-Export ist **laut Betreiber abgeschlossen**.
+Die tatsächliche Ausgabe-Datei wurde noch nicht an dieser Stelle
+übermittelt oder unabhängig geprüft. Insbesondere werden
+Auflösung, Dauer, ausgewählte Ausschnitte, Text-Sicherheitsabstände,
+Tonspur und visuelle Exportqualität erst nach Einsicht in die
+fertige MP4 verifiziert. Die zwei manuellen Demo-Ausschnitte bleiben
+keine KI-Qualitätsbewertung.
+
+**Nächster Schritt:** Fertige Reel-MP4 vom Betreiber in den Chat
+hochladen lassen, Medienmetadaten und Bildinhalte kontrollieren,
+dann nach erfolgreicher Abnahme den Feedback-Download
+für die Hoteldemo prüfen. Kein neuer OpenAI-Aufruf nötig.
