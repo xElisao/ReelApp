@@ -232,3 +232,20 @@ Für eine Freigabe an externe Personen sind noch
 **Negativtest mit falschem Passwort, Logout und Passwortrotation**
 sowie eine Prüfung des Hosting-/Datenschutzrahmens erforderlich.
 Keine fremden Testpersonen eingeladen.
+
+
+## Manueller Logout-Test im Pilotmodus (25.12.2026)
+
+Der Betreiber hat den geführten Logout-Test im privaten Browserfenster
+mit aktivem Pilotzugang durchgeführt und mit **„geht“** bestätigt.
+Gemäß unmittelbar vorher gestellter Testanleitung wurde
+**„Abmelden“** betätigt, die Passwort-Eingabeseite wieder angezeigt
+und die Seite neu geladen. Nach Betreiberangaben blieb die Sitzung
+auch nach dem Neuladen abgemeldet.
+
+**Status:** manueller Logout inkl. Reload nach Betreiberangaben
+bestanden. Das ist keine unabhängige Browser-/Serverprüfung.
+Als nächste Sicherheitschecks sind das Abweisen eines falschen
+Passworts und der Widerruf eines Pilotzugangs durch Rotation
+oder Entfernung des Streamlit-Secrets offen. Vor externen
+Testeinladungen auch Hosting und Datenschutz prüfen.
