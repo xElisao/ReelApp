@@ -504,3 +504,34 @@ bis dieser erste Viewer-Zugriff bestätigt ist.
 Die Testdateien und den transparenten Hinweis zur
 externen Verarbeitung erst anschließend bereitstellen.
 Die tatsächliche Testaufgabe wurde noch nicht begonnen.
+
+
+## Externer Viewer: erster Handy-Zugriff blockiert (26.12.2026)
+
+Die erste eingeladene Testperson (Bruder des Betreibers)
+meldete beim Öffnen der privaten Streamlit-Test-App
+**„No access“** auf dem Smartphone. Dies ist ein
+**offener Zugriffsfehler**, **kein** erfolgreicher
+Viewer-Test. Die vorgeschaltete Plattform-Zugriffskontrolle
+verweigert den Zugriff noch vor dem VeloCut-Pilotpasswort.
+Die Anwendung wird **nicht öffentlich geschaltet**,
+das separate Pilotpasswort wurde bislang nicht für
+den Test freigegeben.
+
+**Erste gezielte Diagnose:** Die Testperson soll bei
+Streamlit Community Cloud auf ihrem Smartphone mit
+**genau derselben E-Mail-Adresse** angemeldet sein,
+die der Betreiber in die Viewer-Liste aufgenommen hat.
+Dann die App aus der Einladung erneut öffnen.
+Ggf. in einem Browser mit mehreren Google-Konten
+das korrekte Konto auswählen oder mit einem
+einmaligen E-Mail-Code anmelden. Die E-Mail-Adresse
+weder in GitHub noch in Chat übertragen.
+
+Dokumentationsgrundlage, abgerufen am 26.12.2026:
+https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app
+https://docs.streamlit.io/deploy/streamlit-community-cloud/get-started/create-your-account
+
+Bis der Viewer die **separate VeloCut-Passwortseite**
+erreichen kann, **keine Zugangsdaten/Dateien versenden
+und keinen Usability-Test beginnen**.
