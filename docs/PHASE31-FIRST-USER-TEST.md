@@ -336,3 +336,40 @@ Offizielle technische Grundlagen (Abruf 26.12.2026):
 **Status:** Hostinganbieter identifiziert,
 **Cloud-Freigabemodus noch offen**; keine Einladung
 an den Bekannten versendet.
+
+
+## Streamlit-Freigabemodus – öffentlich bestätigt (26.12.2026)
+
+Auf die konkrete Frage in **Settings → Sharing →
+Who can view this app** gab der Betreiber den aktiven
+Wert **„This app is public and searchable“** an.
+Damit ist die Community-Cloud-Deployment-URL
+**auf Plattformebene öffentlich erreichbar und
+grundsätzlich für Suchmaschinen auffindbar**.
+Die separate VeloCut-Passwortabfrage wurde zwar
+zuvor als funktionsfähig getestet, ersetzt aber
+nicht die Streamlit-Plattformfreigabe.
+
+**Entscheidungsvorschlag für eine einzelne bekannte
+Testperson:** Umstellung auf
+**„Only specific people can view this app“**,
+sofern im Workspace möglich. Streamlit erlaubt
+nach Dokumentation nur **eine private App je Workspace**.
+Erst danach gezielte Einladung der vorgesehenen
+Person als **Viewer** (nicht GitHub-Entwickler),
+inklusive Anmeldung via Google/Einmallink und
+danach dem separaten Pilotpasswort.
+
+Offizielle Dokumentation, 26.12.2026 geprüft:
+- https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app
+- https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app/indexability
+- https://docs.streamlit.io/deploy/streamlit-community-cloud/get-started/trust-and-security
+
+**Noch kein Wechsel bestätigt und keine Einladung
+verschickt.** Zusätzlich vor der Einladung prüfen,
+ob die Plattform-Viewer Zugriff auf Analytics
+erhalten (insbesondere Analytics öffentlicher Apps
+im selben Workspace), und die Datenschutzhinweise
+zur vorübergehenden externen Verarbeitung des
+Pexels-Testvideos fertigstellen. Es wurden
+keine Passwörter oder E-Mail-Adressen eingecheckt.
