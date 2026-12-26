@@ -535,3 +535,28 @@ https://docs.streamlit.io/deploy/streamlit-community-cloud/get-started/create-yo
 Bis der Viewer die **separate VeloCut-Passwortseite**
 erreichen kann, **keine Zugangsdaten/Dateien versenden
 und keinen Usability-Test beginnen**.
+
+
+## Externer Viewer: VeloCut-Passwortseite erreicht (26.12.2026)
+
+Nach der anfänglichen Meldung „No access“ konnte die eingeladene
+Testperson über die Streamlit-Community-Cloud-Anmeldung die
+private VeloCut-App öffnen. Der Betreiber meldete schließlich
+„PW muss er nun eingeben“; damit wurde die **separate
+VeloCut-Passwortseite auf dem Handy** erreicht.
+
+**Status:** Streamlit-Viewer-Freigabe und Plattform-Login
+durch Rückmeldung des Betreibers bestätigt. Das eigentliche
+individuelle VeloCut-Pilotpasswort wurde bislang noch nicht
+als erfolgreich getestet oder dokumentiert; es darf nur
+direkt und privat an die eingeladene Person gehen.
+Das Entwicklerpasswort darf keinesfalls geteilt werden.
+Es wurden keine E-Mail-Adressen oder Zugangsdaten
+im Repository gespeichert.
+
+**Nächster Schritt:** Testperson erhält direkt vom Betreiber
+nur das neue `STAGING_PILOT_PASSWORD_1`, meldet sich an,
+bestätigt die Pilotansicht ohne KI-Analysefunktion und
+bekommt das geprüfte Pexels-Video sowie die dazu
+passende manuelle Demo-JSON. Noch keine unabhängige
+Testdurchführung als abgeschlossen werten.
