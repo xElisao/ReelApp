@@ -432,3 +432,49 @@ Server-Verarbeitung des bereitgestellten Pexels-Clips
 informiert werden. Kein Entwicklerpasswort weitergeben.
 Nach dem Pilotversuch Viewer-Zugriff und
 Pilotpasswort wieder entziehen.
+
+
+## Erste freiwillige Testperson hat zugesagt (26.12.2026)
+
+Der Betreiber hat seinen **Bruder** mit der informellen,
+freiwilligen 10-Minuten-Testanfrage kontaktiert. Nach der
+Rückmeldung **„ok danke hab ich er macht es“** gilt
+eine **informelle Zusage** für einen reinen
+Bedienungstest als vom Betreiber berichtet.
+Dies ist **keine Durchführung** des Tests und
+kein Einverständnis zu weitergehender Datenverarbeitung.
+
+Die versendete Einladung beschreibt bereits:
+- unfertige VeloCut-Testsoftware, ca. 10 Minuten;
+- bereitgestelltes Hotelvideo, **manuell**
+  vorbereitete Ausschnitte statt echter KI-Auswahl;
+- geschützte Website mit Verarbeitung auf externem
+  Streamlit-Server;
+- keine eigenen Videos, Zahlungen oder
+  Social-Media-Konten nötig;
+- freiwillige Teilnahme und ehrliche Kritik.
+
+**Nächster Schritt:** Nur für diese Person als
+**Viewer** in den Einstellungen der bereits
+auf „Only specific people can view this app“
+gesetzten Streamlit-App eine E-Mail-Freigabe
+erteilen. Die E-Mail-Adresse gehört **ausschließlich
+in die Streamlit-Verwaltung**, nicht in den
+GitHub-Verlauf und nicht in den Chat.
+Streamlit schickt dem Viewer eine Einladungs-E-Mail;
+der Viewer erhält dadurch Zugriff auf App-Analytics
+dieser privaten App und auf Analytics öffentlicher
+Apps im selben Workspace (laut Streamlit-Dokumentation).
+Das separate VeloCut-Pilotpasswort danach nur
+an diese Person weitergeben und für keine weiteren
+Personen wiederverwenden.
+
+Quellen zum aktuellen Freigabeablauf (26.12.2026):
+https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app
+
+**Noch offen:** Viewer-Einladung tatsächlich ausführen,
+Viewer-Login testen, bereitgestellte Hotel-MP4 und
+passendes Demo-JSON privat übermitteln, echte
+Testdurchführung und anschließende Entfernung des
+Viewers sowie Widerruf des Pilotpassworts.
+Keine Namen/E-Mails/Passwörter/Videos ins Repo.
