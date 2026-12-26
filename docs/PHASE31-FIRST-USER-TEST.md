@@ -178,3 +178,31 @@ die Datenschutz-/Hostingfreigabe. Die Testperson hat bislang
 keinen Link und keine Zugangsdaten erhalten.
 
 Es wurde kein Passwort oder anderes Secret in GitHub gespeichert.
+
+
+## Neue Pilotrolle: manuelle Rechteprüfung am 26.12.2026
+
+Nach dem erfolgreichen Login mit dem neu gesetzten individuellen
+Pilottestpasswort wurde der Betreiber ausdrücklich gebeten,
+im privaten Browserfenster den Hinweis
+**„Eingeladener Pilotmodus ohne KI-Kosten“** und die
+**Abwesenheit** der Schaltfläche **„🤖 Inhalt und Wunsch analysieren“**
+zu kontrollieren. Die Rückmeldung lautete **„passt“**.
+
+**Ergebnis:** Manuelle, vom Betreiber bestätigte Rollenprüfung
+bestanden: Hinweis auf den eingeschränkten Pilotmodus sichtbar,
+kostenpflichtige KI-Analyse-Schaltfläche nicht sichtbar.
+Keine unabhängige Browser-/Serverprüfung; Passwörter/Secrets
+wurden nicht eingesehen und werden nicht gespeichert.
+
+**Vor einer Einladung weiter offen:**
+- mit **genau diesem neu eingerichteten Pilotzugang** den Import
+  der verifizierten Pexels-MP4 und der manuellen Hoteldemo-JSON
+  und den Download des fertigen Reels stichprobenartig prüfen;
+- Hosting, datensparsame Nutzung und freiwillige Information der
+  Person vorab absichern;
+- nur die geprüfte Pexels-Demo verwenden, keine vertraulichen
+  oder personenbezogenen Originalvideos hochladen;
+- Tester ausdrücklich darauf hinweisen, dass die beiden
+  Szenen **manuell**, nicht durch KI, ausgewählt wurden.
+Noch keine externe Person eingeladen.
