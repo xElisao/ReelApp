@@ -232,3 +232,38 @@ starten und überprüfen, ob eine abspielbare MP4 erzeugt
 wird. Vor externer Einladung bleiben Hosting-/
 Datenschutzprüfung und verständliche Testinformationen
 offen. Noch keine Testperson eingeladen.
+
+
+## Pilotrolle: Reel-Export am 26.12.2026
+
+Nach erfolgreicher Anmeldung im neu eingerichteten Pilotzugang,
+manueller Kontrolle der fehlenden KI-Analysefunktion und
+bestätigter Anzeige beider Hotel-Demo-Vorschauen wurde der
+Betreiber aufgefordert, beide Ausschnitte als **stummes
+1080×1920-Reel (9:16) direkt aus der Originaldatei**
+zu exportieren. Seine Rückmeldung war **„fertig“**.
+
+**Status:** Reel-Erstellung mit der neuen Pilotrolle
+**durch den Betreiber bestätigt**. Die ausgegebene MP4 wurde
+aus dieser neuen Pilot-Sitzung **nicht zusätzlich
+zur unabhängigen Dateiprüfung hochgeladen**.
+Die gleichen Exportfunktionen waren in der internen
+Hotel-Demo mit tatsächlich untersuchten MP4-Dateien
+bereits geprüft (siehe `docs/PHASE30-HOTEL-DEMO.md`).
+Daraus folgt aber kein unabhängiger Nachweis für die
+Datei aus der neuen Pilot-Sitzung.
+
+**Abnahme bisher (neuer Pilotplatz):** Login,
+ausgeblendeter kostenpflichtiger Analysebutton,
+Import der geprüften Hotelaufnahme plus manueller
+Demo-JSON, zwei sichtbare Vorschauen, Reel-Export:
+alle vom Betreiber bestätigt.
+
+**Noch nicht freigegeben:** Einladung einer
+externen Testperson. Vorher ist mindestens der
+Hosting-/Datenschutzrahmen der Videoverarbeitung
+zu klären und der freiwillige Testhinweis
+verständlich weiterzugeben. Keine Namen,
+Testpasswörter, Rohvideos oder Feedback-Dateien
+in GitHub speichern; kein realer Kundentest
+durchgeführt.
