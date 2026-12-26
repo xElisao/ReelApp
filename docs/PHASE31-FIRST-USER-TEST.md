@@ -592,3 +592,24 @@ als echten Usability-Befund notieren statt die
 Aufgabe vollständig vorzuführen. Vorläufig
 weder weitere Personen noch reale Kundenaufnahmen
 einbeziehen; keine KI-Kosten auslösen.
+
+
+## Testpaket beim Tester angekommen (26.12.2026)
+
+Nach erfolgreichem Viewer- und Pilotlogin sowie Vorbereitung eines
+privaten ZIP-Pakets mit der geprüften Hotel-MP4 und der manuellen
+Demo-JSON meldete der Betreiber mit **„hat er“**, dass die erste
+Testperson die zwei Dateien auf ihrem Smartphone hat.
+
+**Status:** Bereitstellung durch Betreiber bestätigt, aber weder
+Dateiintegrität noch Entpacken, Video-/JSON-Import, Reel-Export oder
+Bearbeitungsdauer auf dem Smartphone unabhängig geprüft.
+
+**Nächster Schritt:** dem Tester nur eine ergebnisorientierte
+10-Minuten-Aufgabe stellen: mit bereitgestelltem Video und JSON
+selbstständig zwei Szenen als 9:16-Reel (optional 1080p, stumm)
+mit kurzem Titel und Schlusszeile exportieren. Keine
+Klick-für-Klick-Anleitung geben. Bei Hürden nur minimale
+Hilfe und nötige Hilfestellung notieren. **Keine KI-Analyse**;
+die Szenen sind manuell vorbereitet. Kein Testfeedback oder
+Kontaktinformationen im Repository speichern.
