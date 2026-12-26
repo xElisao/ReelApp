@@ -478,3 +478,29 @@ passendes Demo-JSON privat übermitteln, echte
 Testdurchführung und anschließende Entfernung des
 Viewers sowie Widerruf des Pilotpassworts.
 Keine Namen/E-Mails/Passwörter/Videos ins Repo.
+
+
+## Streamlit-Viewer-Einladung bestätigt (26.12.2026)
+
+Nach der Anleitung, die E-Mail-Adresse der ersten freiwilligen
+Testperson ausschließlich über **Settings → Sharing → Viewers**
+der privaten Streamlit-Community-Cloud-App freizugeben,
+bestätigte der Betreiber mit **„eingeladen“**,
+dass die Viewer-Einladung eingerichtet wurde.
+
+**Status:** Streamlit-Viewer-Freigabe **durch Betreiber bestätigt**,
+nicht unabhängig anhand der Streamlit-Verwaltung oder des
+Posteingangs des Viewers geprüft. Kein Kontakt, keine
+E-Mail-Adresse, kein Passwort und kein Rohvideo im
+Repository dokumentiert.
+
+**Nächste Prüfung:** Die eingeladene Person öffnet den
+App-Link über ihren eigenen Browser/Streamlit-Zugang
+und prüft ausschließlich, ob sie durch die
+**Streamlit-Plattform-Zugriffskontrolle** bis zur
+separaten VeloCut-Passwortseite gelangt.
+Das **individuelle Pilotpasswort noch nicht weitergeben**,
+bis dieser erste Viewer-Zugriff bestätigt ist.
+Die Testdateien und den transparenten Hinweis zur
+externen Verarbeitung erst anschließend bereitstellen.
+Die tatsächliche Testaufgabe wurde noch nicht begonnen.
