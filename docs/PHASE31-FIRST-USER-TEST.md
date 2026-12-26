@@ -401,3 +401,34 @@ darf er lediglich das individuelle Pilotpasswort
 erhalten, nie das Entwicklerpasswort.
 Datenschutzhinweise und Nutzungsrechte sind
 weiterhin vor Weitergabe des Links zu klären.
+
+
+## Anonyme Zugriffssperre: „No access“ (26.12.2026)
+
+Nach Umstellung der Streamlit-Community-Cloud-App auf
+**„Only specific people can view this app“** wurde der
+Betreiber aufgefordert, die VeloCut-App in einem neuen privaten
+Browserfenster **ohne Anmeldung** aufzurufen. Er meldete
+**„ja er schreibt: no access“**.
+
+**Ergebnis:** Die vorgelagerte **Streamlit-Plattform-
+Zugriffssperre** wurde damit in einer nicht angemeldeten
+Browsersitzung **vom Betreiber praktisch bestätigt**.
+Der Nutzer landete demnach nicht unmittelbar auf der
+VeloCut-internen Passwortseite. Das ist ein manueller
+Einzeltest, keine unabhängige Prüfung sämtlicher möglicher
+Zugriffspfade. Das separate Pilotpasswort und die
+ausgeblendete KI-Funktion waren bereits in einer vorherigen
+berechtigten Sitzung getestet.
+
+**Freigabestand:** Test-App laut Betreiber privat;
+anonymer Zugriff durch Streamlit gesperrt. **Noch keine
+Testperson freigegeben oder eingeladen.** Vor der
+gezielten Streamlit-Viewer-Einladung müssen Kontaktdaten
+nur direkt in Streamlit eingetragen und die Testperson
+über Freiwilligkeit, den unfertigen Demo-Status,
+manuell vorbereitete Szenen und die externe
+Server-Verarbeitung des bereitgestellten Pexels-Clips
+informiert werden. Kein Entwicklerpasswort weitergeben.
+Nach dem Pilotversuch Viewer-Zugriff und
+Pilotpasswort wieder entziehen.
