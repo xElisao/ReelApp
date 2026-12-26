@@ -267,3 +267,72 @@ verständlich weiterzugeben. Keine Namen,
 Testpasswörter, Rohvideos oder Feedback-Dateien
 in GitHub speichern; kein realer Kundentest
 durchgeführt.
+
+
+## Hostingprüfung – Streamlit Community Cloud (26.12.2026)
+
+Der Betreiber hat auf die explizite Frage, ob die
+geschützte VeloCut-Test-App auf **Streamlit Community Cloud**
+mit `.streamlit.app`-Adresse läuft, mit **„ja“**
+geantwortet. Der Hostinganbieter ist damit laut Betreiber
+**Streamlit Community Cloud (Snowflake)**; der konkrete
+physische Serverstandort, die tatsächlichen
+Streamlit-Freigabeeinstellungen und das
+Datenschutz-/Löschkonzept sind **noch nicht bestätigt**.
+
+Offizielle technische Grundlagen (Abruf 26.12.2026):
+- Streamlit: „Share your app“:
+  https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app
+  – eine App kann **öffentlich und auffindbar** oder **privat
+  nur für bestimmte Personen** sein; Privatsphäre wird separat
+  unter App Settings → Sharing → „Who can view this app“ verwaltet.
+  Das ist eine eigene Zugriffsschicht neben dem
+  VeloCut-internen Pilotpasswort.
+- Streamlit: „Trust and security“:
+  https://docs.streamlit.io/deploy/streamlit-community-cloud/get-started/trust-and-security
+  – HTTPS/TLS, Plattform-Sicherheitsmaßnahmen; Sicherheit wird
+  als **gemeinsame Verantwortung** beschrieben.
+- Streamlit: „Client-server architecture“:
+  https://docs.streamlit.io/develop/concepts/architecture/architecture
+  – hochgeladene Videos werden vom Server verarbeitet,
+  nicht ausschließlich auf dem Gerät der Testperson.
+- Snowflake/Streamlit-Datenschutzhinweise:
+  https://discuss.streamlit.io/privacy
+- Lizenz des ausschließlich verwendeten Testvideos:
+  https://www.pexels.com/de-de/license/
+
+### Vor einer externen Einladung: offene Punkte
+
+1. **Jetzt prüfen:** App Settings → Sharing →
+   „Who can view this app“; der Betreiber soll
+   „**Only specific people can view this app**“
+   oder „**This app is public and searchable**“
+   ablesen. Ein App-eigenes Passwort macht die
+   zugrundeliegende App nicht automatisch privat.
+   Bei privater Cloud-Freigabe benötigt die eingeladene
+   Person zusätzlich eine Streamlit-Einladung und ggf.
+   einen eigenen Streamlit-/Google-Login oder E-Mail-Link.
+2. Keine sensiblen oder personenbezogenen Originalvideos.
+   Nur die bereits lizenzgeprüfte Pexels-MP4 verwenden.
+3. Die Testperson **vorher informieren**, dass die MP4
+   vorübergehend auf einem externen Streamlit-Server
+   verarbeitet wird, dass kein automatischer
+   kostenpflichtiger OpenAI-Analyseschritt verfügbar ist,
+   dass die beiden Zeitfenster manuell gewählt sind,
+   dass die freiwilligen Testantworten lokal als
+   JSON heruntergeladen werden können und nicht
+   ohne bewusstes Weitergeben an den Betreiber gelangen.
+   Keine pauschale Löschfrist oder EU-Datenresidenz
+   zusichern, solange nicht bestätigt.
+4. Informierende Hinweise zu Verantwortlichem/Kontakt
+   und Plattform-Datenschutzhinweisen vor einer
+   tatsächlichen Einladung vervollständigen. Es handelt
+   sich um eine schmale Funktionsprüfung, **keine
+   formale rechtliche Freigabe**.
+5. Nach Testabschluss individuelles Pilotsecret
+   widerrufen und Streamlit-Viewerberechtigungen
+   ggf. zurücknehmen.
+
+**Status:** Hostinganbieter identifiziert,
+**Cloud-Freigabemodus noch offen**; keine Einladung
+an den Bekannten versendet.
