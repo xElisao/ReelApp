@@ -560,3 +560,35 @@ bestätigt die Pilotansicht ohne KI-Analysefunktion und
 bekommt das geprüfte Pexels-Video sowie die dazu
 passende manuelle Demo-JSON. Noch keine unabhängige
 Testdurchführung als abgeschlossen werten.
+
+
+## Externer Pilot-Login auf Smartphone bestätigt (26.12.2026)
+
+Nach erfolgreicher Viewer-Freigabe auf Streamlit Community Cloud
+und Erreichen der VeloCut-eigenen Passwortseite meldete der Betreiber
+**„er is drin“**. Dies gilt als **vom Betreiber bestätigter Login
+des ersten eingeladenen freiwilligen Bedienungstesters im
+eingeschränkten VeloCut-Pilotmodus** auf dem Smartphone.
+
+**Abgrenzung:** Es ist noch **kein abgeschlossener Bedienungstest**
+und noch kein Nachweis, dass Video- und JSON-Upload oder
+der Reel-Export auf diesem Smartphone funktionieren. Der
+Betreiber hat keine Screenshots, Zugangsdaten oder
+personenbezogenen Testinformationen in GitHub hinterlegt.
+
+Für den nächsten Schritt wurde das bereits unabhängig geprüfte
+Originalvideo (Pexels 5498751; SHA-256
+`a7b1f97bae4860f00aca5c1472bf19b9f2eec3b37e7cd0a1f96abd81ff9c37cb`)
+mit der dazugehörigen manuellen JSON-Datei als ZIP mit genau
+**zwei Dateien** zum privaten Weitergeben zusammengestellt.
+Das Paket bleibt **außerhalb** des Repositories. Eine
+abweichende MP4-Version kann wegen der Quellhashprüfung
+nicht mit dem Demo-JSON importiert werden.
+
+**Nächster Usability-Schritt:** Die Testperson erhält nur
+diese beiden Beispieldateien und soll sie am Smartphone
+selbst herunterladen und entpacken; Hindernisse dabei
+als echten Usability-Befund notieren statt die
+Aufgabe vollständig vorzuführen. Vorläufig
+weder weitere Personen noch reale Kundenaufnahmen
+einbeziehen; keine KI-Kosten auslösen.
