@@ -373,3 +373,31 @@ im selben Workspace), und die Datenschutzhinweise
 zur vorübergehenden externen Verarbeitung des
 Pexels-Testvideos fertigstellen. Es wurden
 keine Passwörter oder E-Mail-Adressen eingecheckt.
+
+
+## Streamlit-Cloud-Privatschaltung – Betreiber bestätigt (26.12.2026)
+
+Der Betreiber hat nach der konkreten Anleitung, die Einstellung
+**Settings → Sharing → Who can view this app** von
+**„This app is public and searchable“** auf
+**„Only specific people can view this app“** zu ändern,
+mit **„privat“** geantwortet.
+
+**Status:** Plattform-Privatschaltung **durch Betreiber bestätigt**,
+nicht unabhängig anhand der Streamlit-Verwaltung oder eines
+nicht autorisierten Browserzugriffs verifiziert. Die
+VeloCut-interne Pilotpasswortabfrage ist eine **zweite,
+getrennte Zugriffsschicht**.
+
+**Nächste Abnahme:** In einem frischen, nicht bei Streamlit
+angemeldeten privaten Browserfenster die Test-App-URL
+öffnen. Vor Eingabe des VeloCut-Pilotpassworts sollte
+die Streamlit-Viewer-Freigabe eine Anmeldung oder
+Zugriffssperre verlangen. Keine Secret-Werte
+oder Zugriffstokens in GitHub dokumentieren.
+Vor Einladung eines externen Bekannten muss dieser
+als Viewer in Streamlit berechtigt werden; danach
+darf er lediglich das individuelle Pilotpasswort
+erhalten, nie das Entwicklerpasswort.
+Datenschutzhinweise und Nutzungsrechte sind
+weiterhin vor Weitergabe des Links zu klären.
