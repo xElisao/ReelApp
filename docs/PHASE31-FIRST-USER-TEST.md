@@ -613,3 +613,62 @@ Klick-für-Klick-Anleitung geben. Bei Hürden nur minimale
 Hilfe und nötige Hilfestellung notieren. **Keine KI-Analyse**;
 die Szenen sind manuell vorbereitet. Kein Testfeedback oder
 Kontaktinformationen im Repository speichern.
+
+
+## Erster unabhängiger Smartphone-Test: Videohash passt nicht (26.12.2026)
+
+Die erste eingeladene Testperson erreichte auf einem
+**iPhone in Safari** die geschützte VeloCut-Test-App,
+wählte eine Demo-JSON aus und bestätigte die
+Zuordnung zum Originalvideo. Beim Versuch,
+`🎞️ Vorschau aus gespeichertem Ergebnis erstellen`
+auszuführen, erschien jedoch:
+
+> Vorschau nicht möglich: Video und Demo-JSON passen
+> nicht zusammen. Bitte exakt die bereits geprüfte
+> Pexels-MP4 5498751 verwenden.
+
+**Befund:** Der VeloCut-Demo-Import führt die
+beabsichtigte SHA-256-Quellprüfung aus und weist
+ein nicht passendes Video ab. **Ein technischer
+Schutzmechanismus funktioniert; gleichzeitig ist dies
+eine echte Bedienungshürde beim ersten unabhängigen
+mobilen Test.** Die korrekte Videoauswahl aus dem
+iOS-Dateisystem ist offenbar noch nicht sichergestellt.
+Über die Ursache (z. B. WhatsApp-Komprimierung,
+Fotoimport-Transkodierung, falsche Videoversion
+oder Verwechslung beim Dateiupload) ist
+**noch keine Entscheidung möglich**.
+
+**Kontrollprüfung des vom Assistenten gelieferten
+ZIP-Bündels am 26.12.2026:** Das ZIP enthält genau
+zwei Dateien, nicht komprimiert und bytegenau passend:
+- `5498751-uhd_3840_2160_25fps.mp4`,
+  **13.549.438 Bytes**, SHA-256
+  `a7b1f97bae4860f00aca5c1472bf19b9f2eec3b37e7cd0a1f96abd81ff9c37cb`;
+- `velocut_hotel_demo_pexels_5498751.json`,
+  **1.309 Bytes**, SHA-256
+  `00678e09e41bed0d1ef97be836a9cd963d91d3dce61e67231f3012f19f94f358`.
+Somit liegt **kein Verpackungs-/Zuordnungsfehler**
+im bereitgestellten Testpaket vor.
+
+**Nächster Versuch:** auf dem iPhone die ZIP-Datei
+in der **Dateien-App** entpacken; bei der Videoauswahl
+in Safari ausdrücklich **„Datei auswählen“ bzw.
+„Durchsuchen“** und die MP4 aus dem entpackten
+Ordner unter „Dateien“ wählen, **nicht** aus
+„Fotomediathek“ und **nicht** eine separat als
+Video über WhatsApp verschickte Variante.
+Bisheriges Video im Streamlit-Uploader entfernen.
+Original-JSON kann aus demselben Ordner bleiben.
+Bei erneutem Fehler die genaue Videodateigröße
+am iPhone prüfen oder den Fehler screenshotten,
+aber kein Geheimnis und kein neues Originalvideo
+im GitHub-Repository ablegen. Keine KI-Kosten.
+
+**Status:** erster unabhängiger Bedienungstest
+läuft; **nicht als abgeschlossen werten**.
+Gerade diese Hürde zeigt möglichen Verbesserungsbedarf
+bei iPhone-Dateiimport und Fehlermeldung. Das
+technische Produkt muss später eine robustere
+Dateiübernahme ohne stillen Quellwechsel bieten.
