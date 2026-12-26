@@ -206,3 +206,29 @@ wurden nicht eingesehen und werden nicht gespeichert.
 - Tester ausdrücklich darauf hinweisen, dass die beiden
   Szenen **manuell**, nicht durch KI, ausgewählt wurden.
 Noch keine externe Person eingeladen.
+
+
+## Pilotrolle: Hotel-Demo-Import am 26.12.2026
+
+Im **neu eingerichteten, eingeschränkten Pilotzugang** wurde
+nach bestätigtem Login und bestandener manueller Rechteprüfung
+die zuvor verifizierte Pexels-MP4 hochgeladen. Auf die
+Anweisung, das zugehörige `hotel_pexels_5498751.json`
+auszuwählen, die Quellzuordnung zu bestätigen und die
+Vorschau zu erstellen, antwortete der Betreiber mit
+**„sichtbar“**. Dies gilt als **nutzerbestätigter
+Browser-Smoke-Test für den JSON-Import und die Anzeige
+der zwei manuell vorbereiteten Vorschau-Szenen**.
+
+Dies ist noch keine unabhängige Browser- oder Serverprüfung.
+Die Ausschnitte sind ausdrücklich **keine KI-Auswahl**,
+und es wurde nicht zur Nutzung des Analysebuttons
+aufgefordert. Ein erfolgreicher Reel-Export mit dieser
+**neuen Pilotrolle** ist noch zu prüfen.
+
+**Nächster Test:** beide Szenen aufnehmen, stummen
+9:16-Full-HD-Export direkt aus der Originaldatei
+starten und überprüfen, ob eine abspielbare MP4 erzeugt
+wird. Vor externer Einladung bleiben Hosting-/
+Datenschutzprüfung und verständliche Testinformationen
+offen. Noch keine Testperson eingeladen.
