@@ -140,3 +140,21 @@ die **KI-Szenenauswahl** und den geschäftlichen Nutzen testen.
 
 **Status:** Anleitung vorbereitet, keine Testperson eingeladen,
 kein neues Secret gesetzt, keine Kosten ausgelöst.
+
+
+## Vorbereitung am 26.12.2026 – Pilotpasswort
+
+Der Betreiber meldete nach der Anleitung zur Streamlit-Secret-Konfiguration
+mit **„hab ihc“**, dass ein neues individuelles Secret
+`STAGING_PILOT_PASSWORD_1` eingetragen und gespeichert wurde.
+
+**Status:** Einrichtung **nur durch Betreiber bestätigt**, noch nicht
+in der laufenden App verifiziert; weder Wert noch Passwortlänge oder
+Unterschied zum Entwicklerpasswort wurden durch uns ausgelesen.
+Keine Zugangsdaten ins Repository übernommen.
+
+Nächste Abnahme: geschützte Staging-App neu starten und im privaten
+Browserfenster mit dem neu gesetzten Pilotpasswort anmelden.
+Vor Einladung: prüfen, dass Entwickler-KI-Analyse nicht zugänglich ist,
+Video+Demo-JSON korrekt funktionieren und Datenschutz-/Hostinghinweise
+für die Testperson bereitliegen. Noch keine Einladung versendet.
