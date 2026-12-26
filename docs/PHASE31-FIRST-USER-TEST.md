@@ -158,3 +158,23 @@ Browserfenster mit dem neu gesetzten Pilotpasswort anmelden.
 Vor Einladung: prüfen, dass Entwickler-KI-Analyse nicht zugänglich ist,
 Video+Demo-JSON korrekt funktionieren und Datenschutz-/Hostinghinweise
 für die Testperson bereitliegen. Noch keine Einladung versendet.
+
+
+## Pilot-Login-Abnahme am 26.12.2026
+
+Nach Setzen des neuen `STAGING_PILOT_PASSWORD_1`-Secrets und
+dem Neustart der geschützten Streamlit-Test-App hat sich der Betreiber
+im privaten Browserfenster mit dem neuen Pilotpasswort angemeldet
+und mit **„eingeloggt“** den erfolgreichen Zugriff bestätigt.
+
+**Status:** neuer Pilot-Login durch Betreiber bestätigt, aber
+**noch keine vollständige Rechteprüfung des neuen Zugangs**:
+Es muss im selben privaten Fenster ausdrücklich kontrolliert werden,
+dass die kostenpflichtige Schaltfläche
+`🤖 Inhalt und Wunsch analysieren` **nicht sichtbar**
+ist und die Oberfläche nur den eingeschränkten Pilotmodus bietet.
+Im Anschluss folgen gegebenenfalls weitere Abnahmechecks und
+die Datenschutz-/Hostingfreigabe. Die Testperson hat bislang
+keinen Link und keine Zugangsdaten erhalten.
+
+Es wurde kein Passwort oder anderes Secret in GitHub gespeichert.
