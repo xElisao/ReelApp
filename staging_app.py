@@ -43,7 +43,7 @@ from pilot_feedback import (
 )
 
 
-LAB_BUILD = "Hoteldemo 2 | 2026-12-25"
+LAB_BUILD = "Handyhilfe 1 | 2026-12-27"
 
 
 st.set_page_config(
@@ -146,6 +146,58 @@ else:
         "erlaubt ist. Beim Start werden verkleinerte Bilder an die OpenAI-API gesendet. "
         "Jede Auswertung verursacht möglicherweise API-Kosten."
     )
+
+# Kleiner, direkt sichtbarer Einstieg für die erste mobile Nutzung.
+# Im Pilotmodus standardmäßig offen, für Entwickler nur optional.
+# Die Anleitung nutzt keine API, keine zusätzlichen Bibliotheken und
+# verändert weder Authentifizierung noch den bestehenden Exportablauf.
+with st.expander(
+    "📱 Erste Schritte am Handy – Hotel-Demo (ca. 10 Minuten)",
+    expanded=is_pilot,
+):
+    st.markdown(
+        "Die Hotel-Demo enthält **zwei manuell gewählte Ausschnitte**. "
+        "Hier wird **keine KI-Szenenerkennung** getestet. "
+        "Das Hochladen verarbeitet die Datei auf dem Testserver."
+    )
+    st.markdown(
+        "**1. Dateien vorbereiten:** Das ZIP auf dem iPhone über "
+        "**Teilen → In Dateien sichern** ablegen. Die Apple-App "
+        "**Dateien** öffnen und das ZIP **einmal antippen**, "
+        "damit ein Ordner mit MP4 und JSON entsteht. "
+        "Auf Android das ZIP im Dateimanager entpacken."
+    )
+    st.markdown(
+        "**2. Originalvideo und JSON hochladen:** Oben die **MP4** "
+        "aus **Dateien / Durchsuchen** wählen – **nicht aus Fotos** "
+        "und nicht ein separat über WhatsApp gesendetes Video. "
+        "Danach unten im Abschnitt **Szenen-Vorschau ohne neue KI-Analyse** "
+        "die **JSON-Datei aus demselben entpackten Ordner** wählen, "
+        "die passende Video-Zuordnung bestätigen und "
+        "**Vorschau aus gespeichertem Ergebnis erstellen** antippen."
+    )
+    st.markdown(
+        "**3. Reel erstellen:** Die zwei Vorschauen prüfen, "
+        "beide Szenen auswählen und bei **Test-Reel als MP4 erstellen** "
+        "Hochformat **9:16**, auf Wunsch **1080 × 1920**, "
+        "**Direkt aus Originalvideo** und **Ohne Ton** wählen. "
+        "Optional Titel und Schlusszeile einschalten. "
+        "Fertiges Reel herunterladen."
+    )
+    st.markdown(
+        "**4. Feedback (freiwillig):** Den Bereich "
+        "**Freiwilliger Markttest** nach dem Export öffnen und "
+        "die Antworten bei Bedarf als JSON herunterladen."
+    )
+    st.caption(
+        "Wenn Video und Demo-JSON nicht zusammenpassen, "
+        "die bisherige Videodatei oben entfernen und **exakt die MP4 "
+        "aus dem entpackten ZIP-Ordner** erneut auswählen. "
+        "Das Video nicht vorher in der Foto-App speichern oder "
+        "per WhatsApp als Video weiterleiten. "
+        "Für diese Demo fallen keine OpenAI-API-Kosten an."
+    )
+
 
 uploads = st.file_uploader(
     "1 bis 3 Testvideos hochladen (je maximal 60 Sekunden)",
@@ -562,6 +614,18 @@ if st.button("🎞️ Vorschau aus gespeichertem Ergebnis erstellen", type="seco
                 st.error(
                     f"Vorschau nicht möglich: {exc}"
                 )
+                if (
+                    isinstance(exc, PreviewError)
+                    and "Video und Demo-JSON passen nicht zusammen" in str(exc)
+                ):
+                    st.info(
+                        "📱 Handy-Tipp: Oben die bisherige MP4 entfernen. "
+                        "Das Test-ZIP in der Dateien-App entpacken und "
+                        "die Original-MP4 über „Dateien / Durchsuchen“ "
+                        "aus dem entpackten Ordner neu hochladen – "
+                        "nicht über die Fotomediathek oder als WhatsApp-Video. "
+                        "Die JSON-Datei muss aus demselben Paket stammen."
+                    )
             except Exception as exc:
                 st.error(
                     "Die Vorschau konnte nicht erstellt werden "

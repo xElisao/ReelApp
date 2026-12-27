@@ -843,3 +843,30 @@ früheren Pilotpasswort scheitern bzw. eine bestehende
 Pilotsitzung nach Reload zur Passwortseite zurückkehren.
 Das Entwicklerpasswort bleibt unverändert. Keine Secrets
 im GitHub-Repository gespeichert.
+
+
+## Abschließende Zugangssperre manuell bestätigt (27.12.2026)
+
+Nach Entfernung der Streamlit-Viewer-Freigabe, Entfernung
+des Pilottest-Secrets `STAGING_PILOT_PASSWORD_1`
+und Reboot der Staging-App hat der Betreiber die
+zwei Zugangstypen im Browser erneut geprüft.
+
+Seine ausdrückliche Rückmeldung:
+**„Entwicklerzugang funktioniert, altes pw nicht“**.
+Damit ist der **Widerruf des bisherigen Pilotpassworts
+durch Betreiberprüfung bestätigt**, während der
+eigene Entwicklerzugang weiter zugänglich bleibt.
+Dies ist kein unabhängiger Infrastruktur-Audit
+und keine Bestätigung der Sperre aller bestehenden
+Sessions auf allen Geräten. Die eingeladene
+Testperson wurde bereits aus den Streamlit-Viewers
+entfernt; der zweistufige Zugang ist damit
+nach Betreiberangaben wirksam entzogen.
+Es wurden keine Passwörter oder E-Mail-Adressen
+im GitHub-Repository gespeichert.
+
+Aus dem ersten realen Bedienungstest wird als
+**erste Entwicklungskorrektur** die
+Smartphone-Kurzanleitung in `staging_app.py`
+umgesetzt (siehe `docs/PHASE32-MOBILE-QUICKSTART.md`).
