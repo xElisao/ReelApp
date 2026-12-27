@@ -783,3 +783,21 @@ Viewer-Freigabe und individuelles
 `STAGING_PILOT_PASSWORD_1` wieder entfernen.
 Ein bestätigter Widerruf liegt für diesen
 neuen Testzugang **noch nicht** vor.
+
+
+## Viewer-Zugriff nach erstem Test entzogen (27.12.2026)
+
+Nach Abschluss des ersten iPhone-Bedienungstests wurde der Betreiber
+aufgefordert, die eingeladene Testperson unter **Streamlit → Settings →
+Sharing → Viewers** zu entfernen. Er bestätigte den Schritt mit
+**„entfernt“**. Dies dokumentiert einen **vom Betreiber gemeldeten
+Widerruf der Streamlit-Plattformfreigabe**; eine unabhängige
+Zugriffskontrolle durch die Testperson liegt noch nicht vor.
+
+**Noch ausstehend:** das neue individuelle Secret
+`STAGING_PILOT_PASSWORD_1` in den Streamlit-Secrets entfernen,
+die Test-App neu starten und eine zuvor angemeldete Pilotsitzung
+neu laden, um die wirksame Sperre zu bestätigen. Das Entwicklersecret
+`STAGING_ACCESS_PASSWORD` und `OPENAI_API_KEY` unverändert lassen.
+
+Keine E-Mail-Adressen oder Passwörter in GitHub gespeichert.
