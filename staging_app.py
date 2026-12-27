@@ -37,13 +37,14 @@ from reel_export import (
 from staging_preflight import VideoPreflightError, inspect_videos
 from pilot_access import allowed_pilot_passwords, authorize_access, auth_fingerprint
 from hotel_demo import validate_hotel_demo_video
+from ai_trial_guard import AITrialLimitError, ProcessLocalTrialGate, validate_trial_inputs
 from pilot_feedback import (
     PILOT_GROUPS, USABILITY_RESULTS, PAID_TRIAL_CHOICES, PRICE_BANDS,
     build_pilot_feedback,
 )
 
 
-LAB_BUILD = "Handyhilfe 1 | 2026-12-27"
+LAB_BUILD = "KI-Kostenschutz 1 | 2026-12-27"
 
 
 st.set_page_config(
@@ -60,6 +61,20 @@ def _secret(key: str) -> str:
     except (KeyError, FileNotFoundError):
         return ""
     return value if isinstance(value, str) else ""
+
+
+def _bool_secret(key: str) -> bool:
+    """Nur ein bewusst gesetztes boolesches true aus Secrets schaltet frei."""
+    try:
+        return st.secrets.get(key, False) is True
+    except (KeyError, FileNotFoundError):
+        return False
+
+
+@st.cache_resource
+def _get_ai_trial_gate() -> ProcessLocalTrialGate:
+    # Prozesslokale Einmal-Sicherung, KEIN hartes/ausfallsicheres API-Budget.
+    return ProcessLocalTrialGate()
 
 
 st.title("🎬 VeloCut 2.0 – KI-Labor")
@@ -199,6 +214,36 @@ with st.expander(
     )
 
 
+# Geschuetzter Entwicklertest: ohne bewusstes Secret keine bezahlte Analyse.
+# Die Projekt-/Key-Ausgabengrenze muss EXTERN auf der API-Plattform
+# durchgesetzt sein. Diese Checkbox allein hat KEINE Budgetwirkung.
+ai_smoke_unlocked = False
+ai_spend_limit_confirmed = False
+if not is_pilot:
+    ai_smoke_unlocked = _bool_secret("STAGING_AI_SMOKE_TEST_ENABLED")
+    st.caption(
+        "Echter KI-Smoketest: maximal 1 Video bis 30 Sekunden / 30 MB, "
+        "keine zusaetzliche Detailanalyse, ein Startversuch pro laufendem "
+        "Serverprozess. Ein Neustart setzt den Zaehler zurueck. "
+        "API-Kosten sind moeglich."
+    )
+    if not ai_smoke_unlocked:
+        st.warning(
+            "Kostenpflichtige KI-Analyse derzeit deaktiviert. "
+            "Zuerst einen separaten OpenAI-API-Key mit erzwungenem "
+            "Ausgabenlimit einrichten. Danach kann der Betreiber "
+            "STAGING_AI_SMOKE_TEST_ENABLED = true in den "
+            "Streamlit-Secrets setzen. Bitte keinen Schluessel hier eingeben."
+        )
+    else:
+        ai_spend_limit_confirmed = st.checkbox(
+            "Ich bestaetige: Der aktive API-Key hat ein erzwungenes "
+            "Ausgabenlimit, und ich moechte genau einen kostenpflichtigen "
+            "KI-Test starten.",
+            value=False,
+            key="velocut_ai_test_spend_confirmed",
+        )
+
 uploads = st.file_uploader(
     "1 bis 3 Testvideos hochladen (je maximal 60 Sekunden)",
     type=["mp4", "mov", "m4v", "avi"],
@@ -226,7 +271,7 @@ if not is_pilot:
     category_label = st.selectbox(
         "Erkannte Kategorie bei Bedarf überschreiben", list(options)
     )
-    refine = st.checkbox("Interessante Stellen genauer untersuchen", value=True)
+    refine = st.checkbox("Interessante Stellen genauer untersuchen", value=False, help="Fuer den einmaligen KI-Smoketest ausgeschaltet lassen; mehr API-Aufrufe moeglich.")
     preview_after_analysis = st.checkbox(
         "Abspielbare Vorschau nach der Analyse erstellen",
         value=True,
@@ -406,8 +451,14 @@ def _display(report: dict, *, show_refined: bool, download_key: str) -> None:
 
 
 if not is_pilot and st.button("🤖 Inhalt und Wunsch analysieren", type="primary"):
-    if not uploads or len(uploads) > 3:
-        st.error("Bitte 1 bis 3 Videos hochladen.")
+    if not ai_smoke_unlocked:
+        st.error("Der kostenpflichtige KI-Test ist serverseitig gesperrt.")
+    elif not ai_spend_limit_confirmed:
+        st.error("Bitte erst den erzwungenen API-Key-Ausgabenschutz bestaetigen.")
+    elif not uploads or len(uploads) != 1:
+        st.error("Fuer den ersten KI-Test bitte genau ein Video hochladen.")
+    elif refine:
+        st.error("Fuer den KI-Kostentest bitte die zusaetzliche Detailanalyse deaktivieren.")
     elif len(instruction) > 1000:
         st.error("Nutzerwunsch ist zu lang (max. 1000 Zeichen).")
     elif any(item.size > 80 * 1024 * 1024 for item in uploads) or sum(item.size for item in uploads) > 160 * 1024 * 1024:
@@ -429,6 +480,12 @@ if not is_pilot and st.button("🤖 Inhalt und Wunsch analysieren", type="primar
                     # Die technischen Grenzen müssen VOR den OpenAI-Aufrufen
                     # überprüft werden, damit keine vermeidbaren Kosten entstehen.
                     infos = inspect_videos(paths)
+                    validate_trial_inputs(
+                        video_sizes=[item.size for item in uploads],
+                        duration_seconds=infos[0].duration_seconds,
+                        instruction=instruction,
+                        refine=refine,
+                    )
                     st.caption(
                         "Technisch geprüft: " +
                         ", ".join(
@@ -437,13 +494,22 @@ if not is_pilot and st.button("🤖 Inhalt und Wunsch analysieren", type="primar
                         )
                     )
 
+                    # Einmalig je laufendem Prozess (Neustart setzt zurueck).
+                    # Vor dem Aufruf reservieren, auch wenn API danach scheitert.
+                    if not _get_ai_trial_gate().reserve():
+                        raise AITrialLimitError(
+                            "Der einmalige KI-Test wurde auf dieser "
+                            "Serverinstanz bereits gestartet. Bitte keine "
+                            "erneute Analyse ausloesen; den gespeicherten "
+                            "JSON-Bericht verwenden."
+                        )
                     state["api_started"] = True
                     report = analyze_files(
-                        OpenAI(api_key=api_key, timeout=60.0, max_retries=1),
+                        OpenAI(api_key=api_key, timeout=60.0, max_retries=0),
                         paths,
                         instruction=instruction,
                         category_override=options[category_label],
-                        refine=refine,
+                        refine=False,
                         progress=record_stage,
                     )
                     # Den bereits kostenpflichtig erstellten Report unbedingt
@@ -496,6 +562,10 @@ if not is_pilot and st.button("🤖 Inhalt und Wunsch analysieren", type="primar
             except VideoPreflightError as exc:
                 st.error("Video-Prüfung: " + str(exc))
                 st.info("Es wurden keine OpenAI-Anfragen gestartet.")
+            except AITrialLimitError as exc:
+                st.error(str(exc))
+                if not state["api_started"]:
+                    st.info("Dieser Versuch hat keine neuen OpenAI-Anfragen gestartet.")
             except ValueError as exc:
                 reason = str(exc)
                 # Nur bekannte, selbst formulierte Limits sicher anzeigen.

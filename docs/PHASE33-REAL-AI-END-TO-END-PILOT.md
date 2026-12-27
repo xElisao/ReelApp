@@ -146,3 +146,102 @@ technischer Pfad geprüft. **Weder öffentliches
 KI-Pilotrecht aktiviert noch eine API-Anfrage ausgeführt.**
 Vor Implementierung: sichere Nutzungsgrenze und konkrete
 Kostenfreigabe des Betreibers.
+
+
+## Implementierter Entwickler-Kostenschutz (27.12.2026)
+
+**Nur geschützter Entwicklerzugang, nicht für fremde Personen.
+Standardzustand: gesperrt.** In `staging_app.py` und dem neuen
+`ai_trial_guard.py` wurde für den allerersten echten KI-Smoketest
+ein zusätzlicher, absichtlich eng gefasster Betriebsmodus angelegt.
+
+- Serverseitiges Streamlit-TOML-Secret
+  `STAGING_AI_SMOKE_TEST_ENABLED = true` **fehlt
+  standardmäßig**; dann läuft aus der Entwickleroberfläche
+  **kein bezahlter KI-Aufruf**. Der Schalter darf erst nach
+  geprüfter API-Kostensicherung bewusst gesetzt werden.
+- Einmalige, ausdrücklich anzuklickende Bestätigung des
+  Betreibers zu einer aktivierten, **durchgesetzten API-Ausgabengrenze**.
+  Die Checkbox selbst ist **keine Kostenkontrolle**.
+- Maximal **ein** Video, höchstens **30 Sekunden** und **30 MB**,
+  eigener Wunsch maximal **240 Zeichen**.
+- Optionale KI-Detailanalyse ist deaktiviert
+  (in der UI standardmäßig abgewählt und serverseitig
+  abgewiesen). Die Pipeline verwendet weiterhin
+  `gpt-4o-mini` und einzelne Standbilder.
+- Das SDK wird mit `max_retries=0` initialisiert:
+  keine automatischen Retry-Versuche des SDKs
+  bei HTTP-Fehlern. Dies schränkt keine verborgenen
+  providerseitigen Abrechnungsrisiken ein.
+- Eine mit Thread-Lock geschützte, pro Python-Prozess
+  geteilte `ProcessLocalTrialGate` erlaubt **nur einen
+  Analyseversuch je laufendem Prozess**, auch bei zwei
+  gleichzeitigen Klicks. Die Sperre wird unmittelbar
+  vor dem bezahlten Analysepfad gesetzt und **nicht**
+  bei Fehlern aufgehoben.
+- **Grenze:** Ein Prozessneustart, eine neue Instanz
+  oder der Austausch der App setzt diese Sperre
+  zurück. Streamlit-Cloud-Daten sind nicht dauerhaft.
+  Deshalb ist dies **kein revisionssicheres
+  Nutzungs-/Ausgabenlimit** und der KI-Pilot
+  bleibt für externe Tester **gesperrt**.
+- Die bestehende Pilotrolle hat weiterhin
+  **keinen KI-Analyse-Button** und keinen API-Zugang.
+  Keine Änderungen an produktivem `main`, Stripe
+  oder Kundenmedien; keine API-Anfragen beim
+  Implementieren und Testen.
+
+### Erforderliche manuelle Einrichtung VOR dem ersten kostenpflichtigen Test
+
+1. Im OpenAI-API-Dashboard ein **separates Testprojekt**
+   bzw. einen separaten API-Key erstellen; keine
+   Schlüssel in Chat, GitHub oder Testvideos senden.
+2. Für den speziell dafür vorgesehenen Key eine
+   **durchgesetzte Ausgabengrenze unterhalb des
+   geplanten 5-€-Testbudgets** aktivieren
+   (beispielsweise USD 4 als vorsichtigerer
+   nominaler Schwellenwert; dies ist keine
+   Währungsumrechnung oder harte Euro-Garantie).
+   Falls diese Funktion im API-Account **nicht**
+   angeboten wird, **Test noch nicht freischalten**.
+   Eine reine Budgetbenachrichtigung reicht nicht.
+3. Der betreffende Key muss als serverseitiges
+   `OPENAI_API_KEY`-Secret der Staging-App hinterlegt
+   werden, ohne ihn in Chats/Issues zu kopieren;
+   außerdem `STAGING_AI_SMOKE_TEST_ENABLED = true`
+   als **TOML-Boolean**. Bestehende Entwickler- und
+   Pilotpasswörter nicht ändern.
+4. App neu starten, als Entwickler anmelden,
+   Buildkennung **„KI-Kostenschutz 1 | 2026-12-27“**
+   prüfen, ein kurzes eigenes Video hochladen,
+   **keinen JSON-Demo-Import** verwenden,
+   die Checkbox zur echten Analyse aktivieren,
+   genau einmal auf die KI-Schaltfläche klicken.
+5. Resultat-JSON downloaden, ab dann nur noch
+   kostenfreie Vorschauen/Renderwege verwenden.
+   Rechnungs-/Usage-Dashboard prüfen und Testschalter
+   danach sofort wieder deaktivieren.
+
+**Keine absolute Kostenobergrenze:** Auch ein
+durchgesetztes OpenAI-Limit greift nach
+Dokumentation möglicherweise verzögert.
+Ausgabenlimits sind in USD und können
+bereits durch andere Nutzung des gleichen Keys
+bzw. dessen Projekts beeinflusst werden.
+Eine öffentlich zugängliche Testrolle mit
+unbegrenzter KI-Analyse wird hierdurch nicht
+automatisch sicher.
+
+OpenAI-Quellen:
+https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform
+und https://help.openai.com/en/articles/6614457-troubleshooting-api-usage-and-spend-limits
+
+### Testabdeckung
+
+`tests/test_ai_trial_guard.py` prueft gültige und
+ungültige Video-/Anweisungsgrenzen, parallele
+Einmalverwendung, Prozessreset und die
+Entwickler-/Pilot-Trennung.
+**Ein offline bestandener Test beweist noch
+keine tatsächliche API-Abrechnung und keine
+unabhängige Reel-Erstellung.**
