@@ -123,3 +123,23 @@ die vollständige Lesbarkeit der Anleitung am Smartphone,
 die Fehlerhilfe bei falscher MP4 oder ein
 weiterer unabhängiger Pilotdurchlauf.
 Das Ergebnis ist keine vollständige Browser-/Usability-Abnahme.
+
+
+## Anleitung vom Betreiber geöffnet und als lesbar bestätigt (27.12.2026)
+
+Nach der zuvor bestätigten Sichtbarkeit des neuen Builds wurde der
+Betreiber gebeten, die aufklappbare Anleitung
+**„📱 Erste Schritte am Handy – Hotel-Demo“** zu öffnen und zu
+prüfen, ob alle vier Schritte bis zum Feedback vollständig lesbar
+sind. Seine Rückmeldung war **„lesbar“**.
+
+**Status:** Manuelle **Lesbarkeitsprüfung durch den Betreiber**
+in der geschützten Staging-App bestanden. Dies ist **keine
+unabhängige Smartphone-Usability-Validierung**; insbesondere
+bleiben ein erneuter mobiler Dateiupload und die tatsächliche
+Fehlerbehebung mit einem weiteren Testnutzer ungetestet.
+Die Pilotpasswörter bleiben nach Abschluss des ersten Tests
+deaktiviert. **Nächster sinnvoller Schritt:** vor erneuter
+Einladung einen unabhängigen Betreiber einer kleinen Unterkunft
+für späteren freiwilligen Produkttest finden; keinen Zugang
+vorzeitig öffnen, keine kostenpflichtige KI-Analyse auslösen.
