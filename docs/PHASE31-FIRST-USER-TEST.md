@@ -801,3 +801,26 @@ neu laden, um die wirksame Sperre zu bestätigen. Das Entwicklersecret
 `STAGING_ACCESS_PASSWORD` und `OPENAI_API_KEY` unverändert lassen.
 
 Keine E-Mail-Adressen oder Passwörter in GitHub gespeichert.
+
+
+## Pilot-Secret nach erstem Test entfernt (27.12.2026)
+
+Nach dem nutzerbestätigten Entfernen der Streamlit-Viewer-Freigabe
+für den ersten freiwilligen Tester wurde der Betreiber angewiesen,
+ausschließlich die Zeile `STAGING_PILOT_PASSWORD_1`
+in **Streamlit → Settings → Secrets** zu entfernen und
+zu speichern. Er bestätigte den Schritt mit **„gespeichert“**.
+
+**Status:** Entfernung des Pilot-Secrets **vom Betreiber gemeldet**.
+Die Änderung ist erst nach erneuter Initialisierung der
+Staging-App und Reload einer zuvor angemeldeten Sitzung
+als wirksam bestätigt. Keine Secrets eingesehen, gespeichert
+oder im Repository abgelegt. Das Entwicklerpasswort
+`STAGING_ACCESS_PASSWORD` und der `OPENAI_API_KEY`
+sollen unverändert bleiben.
+
+**Nächster Schritt:** Streamlit-Reboot; anschließend prüfen,
+ob eine bestehende Pilot-Sitzung nach Reload
+die Passwortseite zeigt und nicht mehr in den
+Testbereich gelangt. **Erst nach dieser Prüfung**
+den Widerruf als technisch bestätigt werten.
