@@ -80,3 +80,28 @@ und **vor dem Video-Upload**, erscheint eine Streamlit-
    unabhängiger Smartphone-Test zeigt, ob die Hilfe
    ausreicht oder der ZIP-/JSON-Import grundsätzlich
    vereinfacht werden muss.
+
+
+## CI-Ergebnis – 27.12.2026
+
+Nach Implementierung, Versionswechsel und Korrektur
+einer historischen Build-Namen-Prüfung wurde der vollständige
+Staging-Testlauf
+[`52094781212`](https://github.com/xElisao/ReelApp/actions/runs/52094781212)
+auf Commit
+[`e6eb64c2`](https://github.com/xElisao/ReelApp/commit/e6eb64c2b76281301f02ffbd0f214ee2a9021255)
+**erfolgreich abgeschlossen**:
+
+- **228 von 228 Unit-Tests bestanden.**
+- Staging-Abhängigkeitschecks Python **3.12 und 3.13**
+  jeweils erfolgreich.
+- Fünf neue Tests prüfen Syntax, Position/Öffnungszustand der
+  Handy-Kurzanleitung nach Authentifizierung, Inhalt zur
+  MP4-/JSON-Dateiauswahl, spezifische SHA-Mismatch-Hilfe
+  und unveränderte KI-API-/Zugangssperre.
+- Die alte Demo-Testannahme eines dauerhaft festen
+  `LAB_BUILD`-Strings wurde von der Version entkoppelt;
+  die tatsächlichen Demo-Sicherheitsprüfungen bleiben erhalten.
+- **Noch nicht manuell abgenommen:** Darstellung der
+  neuen Anleitung in der tatsächlich bereitgestellten
+  Streamlit-App auf Smartphone und Desktop.
