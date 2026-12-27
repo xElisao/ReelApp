@@ -198,8 +198,8 @@ ein zusätzlicher, absichtlich eng gefasster Betriebsmodus angelegt.
    Schlüssel in Chat, GitHub oder Testvideos senden.
 2. Für den speziell dafür vorgesehenen Key eine
    **durchgesetzte Ausgabengrenze unterhalb des
-   geplanten 5-€-Testbudgets** aktivieren
-   (beispielsweise USD 4 als vorsichtigerer
+   zunächst vorgesehenen Testbudgets** aktivieren
+   (beispielsweise USD 5 als vorsichtigerer
    nominaler Schwellenwert; dies ist keine
    Währungsumrechnung oder harte Euro-Garantie).
    Falls diese Funktion im API-Account **nicht**
@@ -245,3 +245,63 @@ Entwickler-/Pilot-Trennung.
 **Ein offline bestandener Test beweist noch
 keine tatsächliche API-Abrechnung und keine
 unabhängige Reel-Erstellung.**
+
+
+## Erweiterter Kostenrahmen und CI-Abnahme (27.12.2026)
+
+**Budgetentscheidung des Betreibers:** Nach einer anfänglichen
+Orientierung von 5 € hat der Betreiber ausdrücklich erklärt,
+dass bei Bedarf auch **gelegentlich bis ungefähr 20 €**
+für die VeloCut-KI-Entwicklung akzeptabel sind.
+Dies ist **keine Aufforderung, 20 € auszugeben** und
+**keine automatische Freigabe beliebig vieler KI-Aufrufe**.
+Der allererste Smoke-Test bleibt bewusst **eine
+einzige Analyse eines bis zu 30 Sekunden langen Videos**,
+ohne zusätzliche Detailanalyse. Der vorgesehene
+Betrag pro Probe bleibt so niedrig wie möglich.
+Vor einer etwaigen Erhöhung des API-Limits kann
+eine gesonderte Entscheidung getroffen werden.
+
+**Praktischer Startvorschlag:** Separates API-Projekt
+und neuer API-Schlüssel für den VeloCut-Test.
+Falls in der API-Konsole verfügbar, für diesen
+Testschlüssel **ein durchgesetztes monatliches
+Ausgabenlimit von etwa 5 USD** wählen.
+Für das Projekt unter Limits ein eigenes Monatsbudget
+mit ausdrücklich aktivierter Option
+**„Enforce a hard limit“** setzen.
+Ein bloßes **Spend-Alert** reicht nicht.
+Nach der ersten Analyse tatsächliche Usage-Kosten prüfen.
+Erst bei tatsächlichem Bedarf und erneuter Prüfung
+kann der Rahmen schrittweise angehoben werden,
+unter Beachtung der in USD geführten API-Abrechnung
+und des vom Betreiber genannten ungefähr 20-€-Rahmens.
+
+Laut aktueller OpenAI-API-Dokumentation (27.12.2026)
+kann ein monatliches **hartes Schlüssel-Limit**
+nur gesetzt werden, **wenn die Option im Projekt
+verfügbar ist**. Projektlimits müssen über
+**„Enforce a hard limit“** tatsächlich durchgesetzt
+werden. **Die Durchsetzung kann verzögert erfolgen,
+sodass der konfigurierte Dollarbetrag überschritten
+werden kann**. Keiner dieser Mechanismen ist daher
+eine mathematisch garantierte Euro-Kostenobergrenze.
+Quelle:
+https://help.openai.com/de-de/articles/9186755-managing-projects-in-the-api-platform
+
+### Automatisierte Abnahme
+
+Commit `cb8070ff3d507eda5be1d3a5b7f92b432aafa87b`
+wurde in
+[GitHub Actions 52095867243](https://github.com/xElisao/ReelApp/actions/runs/52095867243)
+erfolgreich geprüft:
+- **233/233 Offline-Tests bestanden.**
+- Staging-Abhängigkeitschecks Python 3.12 und 3.13 erfolgreich.
+- Weder GitHub Actions noch dieses Update haben
+  einen kostenpflichtigen OpenAI-API-Aufruf ausgeführt.
+
+**Ausstehend:** Neues Testprojekt und API-Key (nur
+durch Betreiber in dessen privatem API-Dashboard),
+API-Limits, geschützte Streamlit-Secrets,
+manuelle App-Prüfung, danach ausdrücklich
+gestarteter echter KI-Test mit eigener MP4.
