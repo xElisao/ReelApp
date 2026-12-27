@@ -105,3 +105,21 @@ auf Commit
 - **Noch nicht manuell abgenommen:** Darstellung der
   neuen Anleitung in der tatsächlich bereitgestellten
   Streamlit-App auf Smartphone und Desktop.
+
+
+## Manuelle Sichtkontrolle der bereitgestellten App (27.12.2026)
+
+Nach erfolgreicher CI-Prüfung wurde der Betreiber angewiesen,
+die geschützte Staging-App mit dem Entwicklerzugang neu zu laden
+und die Kennzeichnung **„Handyhilfe 1 | 2026-12-27“**
+sowie den aufklappbaren Bereich
+**„📱 Erste Schritte am Handy – Hotel-Demo“** zu suchen.
+Der Betreiber antwortete **„sichtbar“**.
+
+**Status:** Anwesenheit des neuen Builds und des Bereichs in
+der bereitgestellten geschützten App **vom Betreiber bestätigt**.
+Noch **nicht** ausdrücklich verifiziert wurden das Aufklappen,
+die vollständige Lesbarkeit der Anleitung am Smartphone,
+die Fehlerhilfe bei falscher MP4 oder ein
+weiterer unabhängiger Pilotdurchlauf.
+Das Ergebnis ist keine vollständige Browser-/Usability-Abnahme.
