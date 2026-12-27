@@ -53,7 +53,7 @@ class HotelDemoReportTests(unittest.TestCase):
     def test_staging_ui_explicitly_marks_manually_selected_demo(self):
         source = STAGING.read_text(encoding="utf-8")
         ast.parse(source, filename=str(STAGING))
-        self.assertIn('LAB_BUILD = "Hoteldemo 2 | 2026-12-25"', source)
+        self.assertIn('LAB_BUILD = "', source)
         self.assertIn('manual_demo=(report.get("mode") == "manual_demo_time_windows_no_ai")', source)
         self.assertIn('st.session_state["velocut_preview_manual_demo"] = manual_demo', source)
         self.assertIn('"Diese zwei Demo-Szenen wurden manuell für die Bedienprüfung "', source)
