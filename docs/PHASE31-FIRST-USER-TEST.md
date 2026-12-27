@@ -824,3 +824,22 @@ ob eine bestehende Pilot-Sitzung nach Reload
 die Passwortseite zeigt und nicht mehr in den
 Testbereich gelangt. **Erst nach dieser Prüfung**
 den Widerruf als technisch bestätigt werten.
+
+
+## Streamlit-Reboot nach Pilot-Secret-Entfernung (27.12.2026)
+
+Nach Entfernen der Viewer-Freigabe und dem vom Betreiber
+bestätigten Speichern der Streamlit-Secrets ohne
+`STAGING_PILOT_PASSWORD_1` wurde der Betreiber angewiesen,
+die VeloCut-Staging-App neu zu starten. Er bestätigte den
+Reboot mit **„neu gestartet“**.
+
+**Status:** Reboot nach Secret-Entfernung vom Betreiber bestätigt.
+Die tatsächliche Abweisung des alten Pilotpassworts wurde
+**noch nicht** im Browser verifiziert. Bevor der Zugang als
+endgültig widerrufen bewertet wird, muss in einer Streamlit-
+autorisierten Browser-Sitzung die Anmeldung mit dem
+früheren Pilotpasswort scheitern bzw. eine bestehende
+Pilotsitzung nach Reload zur Passwortseite zurückkehren.
+Das Entwicklerpasswort bleibt unverändert. Keine Secrets
+im GitHub-Repository gespeichert.
