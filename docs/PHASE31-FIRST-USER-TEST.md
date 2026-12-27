@@ -672,3 +672,114 @@ Gerade diese Hürde zeigt möglichen Verbesserungsbedarf
 bei iPhone-Dateiimport und Fehlermeldung. Das
 technische Produkt muss später eine robustere
 Dateiübernahme ohne stillen Quellwechsel bieten.
+
+
+## Erster abgeschlossener externer Bedienungstest – 27.12.2026
+
+**Teilnehmer:** eine freiwillig eingeladene, VeloCut-fremde
+Privatperson aus dem persönlichen Umfeld des Betreibers.
+**Gerät:** iPhone/Safari, private Streamlit-Viewer-Freigabe
+plus separates Pilotpasswort. **Testmaterial:** manuell
+vorbereitete Pexels-Hoteldemo (keine KI-Szenenerkennung).
+
+Nach dem zuvor dokumentierten Hash-Konflikt am Smartphone
+wurden eine fertige Reel-MP4 und der über den
+VeloCut-Fragebogen heruntergeladene Feedback-JSON
+tatsächlich im Chat bereitgestellt. Beide
+wurden **unabhängig technisch geprüft**:
+
+### Tatsächlich empfangene Reel-MP4
+
+- MP4, 1.554.815 Bytes, **512 × 910 Pixel**,
+  H.264 High Profile, `yuv420p`, **30 fps**,
+  138 Frames, **4,600 s**; keine Audiospur.
+- Vollständige FFmpeg-Dekodierung ohne Fehler.
+- Im exportierten Film sichtbar: hochkant angeordneter
+  Hotelzimmer-Clip mit weichgezeichnetem Hintergrund,
+  Titel **„Classic Doppelbett“** am Anfang und
+  später Blick auf Bett und Fenster.
+- Keine eindeutige Schlusszeile/CTA in den
+  geprüften Bildern sichtbar.
+- Dies ist **nicht** die technisch erwartete
+  1080 × 1920 / 24 fps-Datei, die bei vorherigen
+  Betreiberexports direkt aus VeloCut vorlag.
+  **Unklar:** Ob die Testperson eine niedrigere
+  Exporteinstellung wählte oder das Teilen
+  (z. B. WhatsApp) das Video erneut komprimierte,
+  neu codierte oder kürzte. Die tatsächliche
+  VeloCut-Exportqualität beim Tester ist **nicht
+  unabhängig nachgewiesen**. Keine kausale
+  Schuldzuweisung an VeloCut oder WhatsApp ohne
+  Originaldatei.
+- Die vom Tester übermittelte Videodatei wurde
+  **nicht in GitHub** gespeichert.
+
+### Empfangenes freiwilliges Feedback
+
+Der vom Tester bereitgestellte JSON-Bericht
+bestand **14/14 technische Schema-Prüfungen**
+(Produkt-/Versionskennung, genaues Feldset,
+Nutzergruppenauswahl, Abschlussstatus,
+drei ganzzahlige Ratings 1–5, erlaubte
+Test-/Preisantwort, Freitext-Länge,
+Interpretationshinweis).
+
+**Nur aggregierte, nicht identifizierende Auswertung:**
+- Der interne Fragebogen weist **eine
+  vollständig durchgeführte Aufgabe** aus.
+- Subjektive Nützlichkeit und Szenenauswahl
+  jeweils sehr positiv; einfache Bedienung
+  positiv, mit erkennbarem Verbesserungsbedarf.
+- Freitextwünsche: **kurze Anleitung**
+  zu Ablauf und Funktionen; **Titelposition
+  und Schriftgröße/-arten ändern**; zusätzlich
+  **Musik, gesprochener Ton/Voiceover und
+  animierte Übergänge**.
+- Die Kaufabsicht ist **unverbindliche Selbstauskunft
+  einer Privatperson aus dem Familienkreis**,
+  kein reales Hotel-Kundensignal und keine Zahlung.
+- Der Fragebogen markierte den Abschluss als
+  **„ohne Hilfe“**, doch der dokumentierte
+  Verlauf enthält **konkrete Hilfestellung**
+  zur Streamlit-Anmeldung, zum ZIP-Entpacken
+  und zur Auswahl der richtigen MP4
+  nach einem Hash-Fehler.
+  Deshalb den ersten Test **nicht** als
+  uneingeschränkt selbstständige Erstnutzung
+  zählen. Es gilt: Ergebnis erreicht,
+  Bedienung mit Anleitung/Hilfe, persönliche
+  Einschätzung weicht vom beobachteten Ablauf ab.
+- Die Szenen waren **manuell** gewählt.
+  Positives Szenenfeedback sagt nichts über
+  die Qualität der automatischen KI-Auswahl.
+- Es wurden weder individuelle Rohantworten
+  noch personenbezogene Angaben in GitHub
+  gespeichert.
+
+### Konsequenzen und Prioritäten
+
+1. **Priorität 1 – Einstieg für Smartphone-Nutzer:**
+   Dateiauswahl, ZIP/Originalbezug, verständliche
+   Fehlermeldung zu nicht passenden Medien,
+   klare 3-Schritte-Kurzanleitung mit sauberem
+   Unterschied zwischen manueller Demo und KI-Modus.
+   Das ist als tatsächliche Hürde belegt.
+2. **Priorität 2 – flexible Textgestaltung:**
+   Titelpositionierung, Schriftgröße und
+   Schriftarten; als konkreten Nutzerwunsch
+   aufnehmen, zunächst kostengünstig und
+   begrenzt priorisieren.
+3. **Später untersuchen, nicht sofort umsetzen:**
+   Musik (Lizenz-/Rechteprüfung), Voiceover
+   (Medienworkflow, ggf. Kosten) und
+   animierte Übergänge (Render-/UX-Aufwand).
+4. **Weiter offen:** Test mit unabhängigen
+   Unterkunftsbetrieben und echtem
+   20–60-Sekunden-Material; erst dort
+   Marktpotenzial und KI-Szenenauswahl messen.
+
+**Sicherheit nach Testabschluss:** Streamlit-
+Viewer-Freigabe und individuelles
+`STAGING_PILOT_PASSWORD_1` wieder entfernen.
+Ein bestätigter Widerruf liegt für diesen
+neuen Testzugang **noch nicht** vor.
