@@ -20,6 +20,10 @@ _VISIBLE_FOCUS_PATTERNS = (
     (r"\blandschaft\w*|\bpanorama\w*|\baussicht\w*", "scenery"),
     (r"\bberge?\b|\bbergpanorama\w*", "mountains"),
     (r"\bsonnenuntergang\w*", "sunset"),
+    (r"\bhotelzimmer\w*|\bschlafzimmer\w*", "bedroom"),
+    (r"\binnenraum\w*|\bzimmer\w*", "interior"),
+    (r"\bbett\w*|\bbetten\w*", "bed"),
+    (r"\bfenster\w*", "window"),
     (r"\bfitness\b|\bworkout\w*|\bgym\b", "fitness"),
     (r"\btrainings?\b|\bübung\w*", "exercise"),
 )
@@ -85,6 +89,36 @@ def _soften_background_requests(
                 if tag not in reduced:
                     reduced.append(tag)
     return tuple(t for t in excluded if t in excluded_set), tuple(reduced)
+
+
+
+
+# Konkrete Ausgabeform statt blossem JSON-Modus: Modell und Anwendung
+# verwenden exakt dieselben erlaubten Tag-/Stilwerte.
+# Keine Re-Analyse und kein zweiter API-Versuch, falls Parsing scheitert.
+def _goal_response_format() -> dict:
+    tag_list = {"type": "array", "items": {"type": "string", "enum": sorted(VISUAL_TAGS)}}
+    fields = {
+        "style": {"type": "string", "enum": sorted(STYLES)},
+        "focus_tags": tag_list,
+        "required_tags": tag_list,
+        "excluded_tags": tag_list,
+        "deemphasized_tags": tag_list,
+        "uncheckable_requests": {"type": "array", "items": {"type": "string"}},
+    }
+    return {
+        "type": "json_schema",
+        "json_schema": {
+            "name": "velocut_editing_goal_v1",
+            "strict": True,
+            "schema": {
+                "type": "object",
+                "properties": fields,
+                "required": list(fields),
+                "additionalProperties": False,
+            },
+        },
+    }
 
 
 class GoalParsingError(RuntimeError):
@@ -157,7 +191,9 @@ def understand_user_goal(
         "nicht im Mittelpunkt stehen sollen), "
         "uncheckable_requests (nicht mit diesem Tagvokabular überprüfbare "
         "inhaltliche Wünsche, als kurze deutsche Strings). "
-        "Nenne bei erkennbaren Motiven immer passende focus_tags; sie "
+        "Hotelzimmer: sichtbare Raummerkmale sind bedroom/interior, "
+        "Bett und Fenster sind bed/window. Ein Bett beweist aber kein Hotel. "
+        "Nenne bei erkennbaren Motiven immer passende focus_tags; sie 
         "beschreiben Nutzerpräferenzen und behaupten NICHT, dass das Video "
         "diese Motive enthält. Ordne normale Wörter und Umschreibungen "
         "passenden sichtbaren Tags zu. "
@@ -196,10 +232,13 @@ def understand_user_goal(
                 )},
                 {"role": "user", "content": prompt},
             ],
-            response_format={"type": "json_object"},
+            response_format=_goal_response_format(),
             temperature=0,
         )
-        payload = json.loads(response.choices[0].message.content)
+        message = response.choices[0].message
+        if getattr(message, "refusal", None):
+            raise ValueError("Keine verwertbare Modellantwort.")
+        payload = json.loads(message.content)
         if not isinstance(payload, dict):
             raise ValueError("Nicht das erwartete JSON-Objekt.")
         wishes = payload["uncheckable_requests"]

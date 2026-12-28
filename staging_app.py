@@ -46,7 +46,7 @@ from pilot_feedback import (
 )
 
 
-LAB_BUILD = "KI-Fehlerdiagnose 1 | 2026-12-28"
+LAB_BUILD = "KI-Zielformat 1 | 2026-12-28"
 
 
 st.set_page_config(
@@ -391,7 +391,9 @@ def _display(report: dict, *, show_refined: bool, download_key: str) -> None:
         "scenery": "Landschaften", "mountains": "Berge",
         "sunset": "Sonnenuntergang", "fitness": "Fitness",
         "exercise": "Übungen", "vehicles": "Fahrzeuge",
-        "wheelie": "Wheelie",
+        "wheelie": "Wheelie", "interior": "Innenräume",
+        "bedroom": "Schlafzimmer", "bed": "Betten",
+        "window": "Fenster",
     }
     focus = goal.get("focus_tags") or []
     if focus:

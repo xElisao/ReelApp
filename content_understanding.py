@@ -22,6 +22,7 @@ VISUAL_TAGS = frozenset({
     "scenery", "mountains", "forest", "water", "sunset", "city",
     "fitness", "exercise", "weights", "people", "gesture", "reaction",
     "food", "product", "animal", "sports", "other",
+    "interior", "bedroom", "bed", "window",
 })
 
 
@@ -147,6 +148,9 @@ def observe_window(
         "Motiven kann eins dominant und das andere Hintergrund sein. "
         "Bei Unsicherheit einzelne prominence-Werte weglassen; niemals "
         "Motivpräsenz mit Bilddominanz gleichsetzen. "
+        "Bei Innenraeumen: interior, bedroom, bed und window nur angeben, "
+        "wenn Bildbelege sichtbar sind. Aus einem Bett allein keine "
+        "Hotelzugehoerigkeit oder Markenbehauptung ableiten. "
         "Bei wenig erkennbarem Inhalt lieber wenige Tags und niedrige Werte."
     )
     content: list[dict] = [{"type": "text", "text": prompt}]

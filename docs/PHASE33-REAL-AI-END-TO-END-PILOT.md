@@ -785,3 +785,96 @@ formulierten Status bzw. die Fehlerkategorie dokumentieren;
 Weiter gilt das vom Betreiber kontrollierte API-Projektlimit
 von 5 USD/Monat, ohne Garantie einer absoluten Kostenobergrenze.
 Keine Passwörter oder API-Schlüssel dokumentieren.
+
+
+## Zweiter echter KI-Versuch: JSON-Zielschema fehlgeschlagen (28.12.2026)
+
+**Tatsächlich übermittelter Screenshot vom zweiten realen Versuch**
+mit der Mixkit-Hotel-MP4 (26,5 s):
+
+> KI-Fehler im Schritt Nutzerwunsch verstehen:
+> KI-Antwort konnte nicht als erwartetes JSON verarbeitet werden.
+> Moeglicherweise fehlen Felder oder erlaubte Tags.
+
+Darunter war die **bereits belegte Einmalversuchssperre** sichtbar.
+Somit gab es **auch beim zweiten echten Versuch keinen
+fertigen KI-Analysebericht und keinen Szenen-/Reel-Export**.
+Anders als beim ersten Versuch klassifiziert die neue
+UI-Diagnose die ursprüngliche Ausnahme als **lokalen
+JSON-/Schema-/Validierungsfehler**, nicht als HTTP-401-/403-/429-Status.
+
+**Wichtig:** Diese Kategorie beweist nicht, ob die
+Modellantwort ungültiges JSON war, ein Feld fehlte
+oder ein Tag/Style außerhalb des erlaubten Vokabulars
+lag. Der Inhalt wurde aus Datenschutzgründen nicht
+geloggt. Auch eine erfolgreiche tatsächliche
+API-Abrechnung wird nicht behauptet, denn es liegen
+noch keine Usage-Zahlen für diesen zweiten Versuch vor.
+Ein falsch verknüpfter API-Schlüssel ist nach diesem
+Befund **nicht die naheliegendste** Erklärung, bleibt
+aber ohne Live-Prüfung theoretisch offen.
+
+### Technische Korrektur – ohne weitere API-Anfragen
+
+Die bisherige Chat-Completions-Integration nutzte
+`response_format={"type":"json_object"}`.
+Laut offizieller OpenAI-Dokumentation stellt
+**JSON mode nur gültiges JSON, aber keine Einhaltung
+eines konkreten Schemas** sicher.
+`gpt-4o-mini` unterstützt dagegen
+`response_format={"type":"json_schema",
+"json_schema":{..."strict":true}}`.
+Quelle:
+https://developers.openai.com/api/docs/guides/structured-outputs
+
+- `user_goals.py`: verbindliches Schema mit
+  genau den sechs erwarteten Schlüsseln
+  (`style`, `focus_tags`, `required_tags`,
+  `excluded_tags`, `deemphasized_tags`,
+  `uncheckable_requests`), verpflichtenden Feldern
+  und Enum für erlaubte Stile und Tags.
+  Danach bleibt die lokale Validierung bestehen;
+  eine unbekannte Modellantwort darf keine
+  Szene erfinden. **Keine Wiederholung** bei
+  ungültiger Antwort.
+- `content_understanding.py`: sichtbare
+  Hotelzimmer-Merkmale `interior`,
+  `bedroom`, `bed`, `window` ergänzt.
+  Diese Worte sind **keine Aussage**, dass
+  eine Aufnahme nachweislich in einem echten
+  Hotel gemacht wurde. Es müssen echte Bilder
+  für die Motive vorliegen.
+- `user_goals.py`: deutsche
+  Hotelzimmer-/Bett-/Fenster-Wünsche lassen
+  sich nun auf diese belegbaren Motive abbilden,
+  falls das Modell sie als Fokus übersieht.
+- `staging_app.py`: verständliche deutsche
+  Motivbezeichnungen und Buildkennung
+  `KI-Zielformat 1 | 2026-12-28`.
+- Neue Offline-Regressionen mit simulierten
+  Hotel-Zielantworten und Bildklassifikation
+  prüfen: exaktes Schema, die vier neuen
+  Tags, echte Szenenbelege, Ablehnung
+  erfundener Tags, keine versteckten
+  API-Retries.
+- **Unverändert:** privater Streamlit-Zugang,
+  kostenpflichtige KI nur im Entwicklerzugang,
+  aktiver Feature-Schalter, einmaliger
+  Analyseversuch je Prozess, 30-s-/30-MB-
+  Grenzen, keine Detailanalyse und
+  `max_retries=0`. Kein Eingriff in
+  öffentliches `main`, Stripe, Kundendaten.
+
+**Noch zu klären:** Die Bestätigung
+`JSON schema` wird erst im nächsten bewusst
+genehmigten echten API-Test nachgewiesen.
+Die zusätzliche Bildbeobachtungs-API
+verwendet derzeit weiterhin den bisherigen
+JSON-Modus und könnte nach einem
+erfolgreichen Nutzerziel eigene
+Validierungsprobleme zeigen; dieser
+erste Fix sollte daher **nicht** als
+vollständig gelöster KI-End-to-End-Export
+dargestellt werden. Vor einem weiteren
+kostenpflichtigen Versuch das Dashboard
+und die Testfreigabe erneut prüfen.
