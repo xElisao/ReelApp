@@ -193,7 +193,7 @@ def understand_user_goal(
         "inhaltliche Wünsche, als kurze deutsche Strings). "
         "Hotelzimmer: sichtbare Raummerkmale sind bedroom/interior, "
         "Bett und Fenster sind bed/window. Ein Bett beweist aber kein Hotel. "
-        "Nenne bei erkennbaren Motiven immer passende focus_tags; sie 
+        "Nenne bei erkennbaren Motiven immer passende focus_tags; sie "
         "beschreiben Nutzerpräferenzen und behaupten NICHT, dass das Video "
         "diese Motive enthält. Ordne normale Wörter und Umschreibungen "
         "passenden sichtbaren Tags zu. "
