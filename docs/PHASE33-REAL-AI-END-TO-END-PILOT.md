@@ -472,3 +472,45 @@ bereitgestellt. Für den nächsten sicheren Schritt lädt
 der Betreiber den gewählten Clip als MP4 herunter und
 reicht ihn bei Bedarf zur Dateiprüfung ein. Die KI bleibt
 zunächst deaktiviert; keine API-Kosten ausgelöst.
+
+
+## Tatsächlich hochgeladene Mixkit-Test-MP4 technisch geprüft (28.12.2026)
+
+Die Testdatei
+`mixkit-hotel-room-with-modern-minimalist-style-4488-hd-ready.mp4`
+wurde vom Betreiber tatsächlich bereitgestellt und lokal mit
+`ffprobe`, `ffmpeg` und vier Bildstichproben kontrolliert.
+
+**Verifizierte Mediendaten:**
+- **7.513.347 Bytes** (ca. 7,51 MB) – unter der 30-MB-Grenze;
+- **26,500 Sekunden** – unter der 30-s-Grenze;
+- **1280 × 720 Pixel**, 16:9 (HD, **nicht Full HD**);
+- H.264 Main Profile, `yuv420p`, **30 fps**, 795 Frames;
+- **keine Audiospur**;
+- SHA-256 der tatsächlich übermittelten Datei:
+  `3bddd28e9ecc64b55cd676765743d62c442fd955cd422df293525729d246cc99`;
+- vollständige FFmpeg-Dekodierung ohne Fehler.
+
+Bildstichproben bei **2, 9, 16 und 24 Sekunden** zeigen ein
+modernes Hotelzimmer mit Bett, Fenster und grafisch gemusterter
+Wand. Die Kamerabewegung bietet über die Clipdauer nur eine
+**geringe Motivvariation** und **keine deutlich unterschiedlichen
+Szenen**. Das Video ist deshalb **für einen ersten technischen
+KI-End-to-End-Smoke-Test geeignet**, aber **nicht** für die starke
+Behauptung, dass VeloCut verschiedene Räume, Perspektiven und
+härtere Schnitte zuverlässig auswählt. Nach dem Smoke-Test einen
+zweiten Versuch mit 3–4 unterschiedlichen lizenzierten Ansichten
+planen. Stockmaterial nicht als echte Empfehlung eines Hotels
+ausgeben.
+
+**Lizenzquelle:** Mixkit-Video 4488,
+https://mixkit.co/free-stock-video/hotel-room-with-modern-minimalist-style-4488/
+(Kostenlos nutzbare Stockvideo-Lizenz, nicht Public Domain).
+Die MP4 selbst wurde **nicht in GitHub** abgelegt.
+
+**Noch kein API-Aufruf:** `STAGING_AI_SMOKE_TEST_ENABLED` ist
+nach dem zuletzt vom Betreiber bestätigten Stand weiterhin
+in der Staging-App deaktiviert. Zum Start eines KI-Tests muss
+der Betreiber den Schalter ausdrücklich aktivieren und
+anschließend den geschützten Entwickler-Workflow bewusst
+starten. Kein vorbereiteter Szenen-JSON-Bericht wird verwendet.
