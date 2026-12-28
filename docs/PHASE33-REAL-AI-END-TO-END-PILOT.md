@@ -663,3 +663,67 @@ Der Betreiber soll die Ansicht für den
 Status/Fehlertyp, keine Prompt-/Response-Inhalte,
 Schlüssel oder IDs teilen. App nicht rebooten
 und Analysebutton nicht erneut anklicken.
+
+
+## Fehlender API-Fehlereintrag – sichere Diagnostik ergänzt (28.12.2026)
+
+Nach einer ersten realen KI-Analyse trat in der Streamlit-App
+`GoalParsingError` im Schritt `Nutzerwunsch verstehen` auf,
+und in den Projekt-Dashboards zu **Usage**, **Spend**
+und **API-Fehler** wurden nach Betreiberangaben
+**0 Tokens**, **0,00 USD** und **kein API-Fehlereintrag**
+angezeigt. Der Betreiber vermutete, dass der neue
+API-Key nicht korrekt mit Streamlit verknüpft sei.
+
+**Einschätzung:** Ein API-Verknüpfungs- oder Berechtigungsproblem
+ist plausibel, aber **nicht bewiesen**. Der Code erreichte
+`understand_user_goal()`, das API-Ausnahmen **und** lokale
+JSON-/Schemafehler als `GoalParsingError` kapselt.
+Null Dashboard-Werte können durch Projekt-/Zeitfilter,
+Anzeigeverzögerung oder abgewiesene/gar nicht
+beim Modell angekommene Requests entstehen.
+Dass VeloCut *gar nichts getan* habe, stimmt nicht:
+Die lokale Video-Vorprüfung war erfolgreich.
+
+**Korrektur (ohne API-Aufruf):**
+- Neues `ai_error_diagnostics.py` sucht die ursprüngliche
+  Python-Ausnahme über `__cause__` und zeigt nur eine
+  **kontrollierte Fehlermeldung** mit HTTP-Status/Kategorie
+  (z. B. 401 falscher Key, 403 fehlende Berechtigung,
+  429 Ausgaben-/Kontingentlimit) oder eine separate
+  **JSON-/Schemafehlerkategorie**.
+- Die **rohen OpenAI-Fehlermeldungen, HTTP-Bodies,
+  Konto-/Request-IDs und Prompts** werden nicht
+  in der Benutzeroberfläche ausgegeben.
+- `staging_app.py` behandelt `GoalParsingError`
+  ausdrücklich, statt nur den äußeren Fehlertyp
+  zu zeigen. Der Fehlertext weist darauf hin,
+  den einmaligen Analyseversuch nicht durch
+  einen Neustart unbemerkt zurückzusetzen.
+- Ergänzt: `tests/test_ai_error_diagnostics.py`
+  prüft verschiedene Statuscodes, typische
+  JSON-/Schemafehler, unbekannte Ausnahmen
+  und die Nichtweitergabe von Geheimnissen.
+- **Unverändert:** Zugangssperre,
+  `STAGING_AI_SMOKE_TEST_ENABLED`, Entwickler-
+  und Pilotrollen, die 30-s-/30-MB-Grenzen,
+  Max-Retries 0 und die pro Serverprozess
+  einmalig reservierte KI-Nutzung. `main`
+  und Stripe bleiben unberührt.
+- Kein neuer kostenpflichtiger OpenAI-Aufruf.
+
+**Wichtig:** Die Ursache des **bereits gescheiterten**
+Aufrufs kann durch dieses Update **nicht nachträglich**
+rekonstruiert werden; die alte Ausnahme wurde nicht
+gespeichert. Erst ein späterer **separat bewusst
+freigegebener** Testaufruf könnte mit der neuen
+sicheren Diagnostik einen eindeutigen HTTP-Status
+oder Schemafehler sichtbar machen.
+
+**Nächster Schritt:** Automatisierte Offline-Tests
+prüfen. Das Deployment der neuen Testversion
+setzt gegebenenfalls den **prozesslokalen Einmal-
+Versuchszähler** zurück. Deshalb **keine Analyse
+direkt nach dem Deployment** starten und den
+Test-Schalter zur Sicherheit bis zur neuen
+ausdrücklichen Testfreigabe deaktivieren.

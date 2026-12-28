@@ -16,6 +16,8 @@ from pathlib import Path
 import streamlit as st
 
 from prototype_intent import analyze_files
+from user_goals import GoalParsingError
+from ai_error_diagnostics import safe_goal_error_diagnosis
 from preview_clips import PreviewError, pick_suggestions, render_report_previews
 from manual_editor import (
     ClipEdit, EditorError, prepare_edited_segments,
@@ -44,7 +46,7 @@ from pilot_feedback import (
 )
 
 
-LAB_BUILD = "KI-Kostenschutz 1 | 2026-12-27"
+LAB_BUILD = "KI-Fehlerdiagnose 1 | 2026-12-28"
 
 
 st.set_page_config(
@@ -566,6 +568,24 @@ if not is_pilot and st.button("🤖 Inhalt und Wunsch analysieren", type="primar
                 st.error(str(exc))
                 if not state["api_started"]:
                     st.info("Dieser Versuch hat keine neuen OpenAI-Anfragen gestartet.")
+            except GoalParsingError as exc:
+                # Niemals den rohen Providerfehler ausgeben: enthaelt
+                # potenziell Konto-IDs, Prompts oder andere private Daten.
+                st.error(
+                    "KI-Fehler im Schritt Nutzerwunsch verstehen: "
+                    + safe_goal_error_diagnosis(exc)
+                )
+                st.caption(
+                    "Es werden ausschliesslich technische Statuscodes "
+                    "oder lokale Fehlerkategorien gezeigt, keine "
+                    "API-Schluessel oder Anfrageinhalte."
+                )
+                if state["api_started"]:
+                    st.warning(
+                        "Der einmalige Analyseversuch ist bereits belegt. "
+                        "Bitte nicht erneut analysieren oder zum Zuruecksetzen "
+                        "der Sperre neu starten; zuerst den Fehler auswerten."
+                    )
             except ValueError as exc:
                 reason = str(exc)
                 # Nur bekannte, selbst formulierte Limits sicher anzeigen.
