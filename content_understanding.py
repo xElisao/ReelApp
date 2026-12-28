@@ -26,6 +26,56 @@ VISUAL_TAGS = frozenset({
 })
 
 
+
+def _scene_response_format() -> dict:
+    """Erzwingt JSON-Struktur der Bildbeobachtung bei gpt-4o-mini.
+
+    Die variable Bilddominanz wird als kleine Liste von Tag/Wert-Paaren
+    geliefert; lokal wird jedes Paar weiterhin gegen die tatsächlich
+    beobachteten Tags geprueft. Keine freie zusaetzliche JSON-Struktur.
+    """
+    categories = {
+        "type": "array",
+        "items": {"type": "string", "enum": sorted(CONTENT_NICHES)},
+    }
+    tags = {
+        "type": "array",
+        "items": {"type": "string", "enum": sorted(VISUAL_TAGS)},
+    }
+    dominance = {
+        "type": "object",
+        "properties": {
+            "tag": {"type": "string", "enum": sorted(VISUAL_TAGS)},
+            "strength": {"type": "number"},
+        },
+        "required": ["tag", "strength"],
+        "additionalProperties": False,
+    }
+    fields = {
+        "categories": categories,
+        "visual_tags": tags,
+        "summary": {"type": "string"},
+        "evidence": {"type": "string"},
+        "impact": {"type": "number"},
+        "technical_quality": {"type": "number"},
+        "prominence": {"type": "array", "items": dominance},
+    }
+    return {
+        "type": "json_schema",
+        "json_schema": {
+            "name": "velocut_scene_observation_v1",
+            "strict": True,
+            "schema": {
+                "type": "object",
+                "properties": fields,
+                "required": list(fields),
+                "additionalProperties": False,
+            },
+        },
+    }
+
+
+
 class ContentUnderstandingError(RuntimeError):
     """Visuelle Klassifikation fehlgeschlagen; nicht heimlich schätzen."""
 
@@ -87,11 +137,26 @@ class SceneObservation:
 def _read_prominence(payload: dict, tags: tuple[str, ...]) -> tuple[tuple[str, float], ...]:
     """Ausdrücklich beobachtete Dominanz; fehlende Werte bleiben unbekannt."""
     raw = payload.get("prominence", {})
-    if not isinstance(raw, dict) or len(raw) > 12:
-        raise ValueError("prominence muss eine kleine JSON-Zuordnung sein.")
-    if any(key not in tags for key in raw):
-        raise ValueError("Dominanz darf nur erkannte Tags enthalten.")
-    return tuple(sorted(raw.items()))
+    if isinstance(raw, list):
+        # Neues verbindliches API-Schema, begrenzt und nur echte visuelle Tags.
+        if len(raw) > 12 or any(
+            not isinstance(item, dict)
+            or set(item) != {"tag", "strength"}
+            for item in raw
+        ):
+            raise ValueError("prominence: ungueltige Tag/Wert-Liste.")
+        pairs = [(item["tag"], item["strength"]) for item in raw]
+    elif isinstance(raw, dict):
+        # Alte Offline-Berichte und historische Tests ohne neue API.
+        if len(raw) > 12:
+            raise ValueError("prominence muss eine kleine Zuordnung sein.")
+        pairs = list(raw.items())
+    else:
+        raise ValueError("prominence muss eine Liste oder Zuordnung sein.")
+    keys = [key for key, _ in pairs]
+    if len(set(keys)) != len(keys) or any(key not in tags for key in keys):
+        raise ValueError("Dominanz darf nur einmal pro erkanntem Tag stehen.")
+    return tuple(sorted(pairs))
 
 
 def _read_list(data: dict, key: str, allowed: frozenset[str]) -> tuple[str, ...]:
@@ -138,10 +203,11 @@ def observe_window(
         "Antworte ausschließlich mit JSON-Objekt: "
         "categories (Liste), visual_tags (Liste), summary (kurzer Satz), "
         "evidence (konkrete sichtbare Beobachtung), impact (0 bis 5), "
-        "technical_quality (0 bis 5), prominence (JSON-Objekt: jedem "
-        "wirklich erkannten visuellen Tag seine Bilddominanz zuordnen, "
-        "Skala 0 bis 5; 0=sehr klein/kaum sichtbar, "
-        "5=bildfüllend oder klarer visueller Mittelpunkt). "
+        "technical_quality (0 bis 5), prominence (JSON-Liste mit "
+        "Objekten {tag, strength}: nur wirklich erkannte visuelle "
+        "Tags und deren Bilddominanz zuordnen, Skala 0 bis 5; "
+        "0=sehr klein/kaum sichtbar, "
+        "5=bildfuellend oder klarer visueller Mittelpunkt). "
         "Beurteile die Dominanz anhand von Objektgröße, Position und "
         "Bildgestaltung in den gezeigten Einzelbildern – nicht nach "
         "Erzähltext oder Nutzerpräferenzen. Auch bei mehreren sichtbaren "
@@ -179,10 +245,13 @@ def observe_window(
                 )},
                 {"role": "user", "content": content},
             ],
-            response_format={"type": "json_object"},
+            response_format=_scene_response_format(),
             temperature=0.2,
         )
-        payload = json.loads(response.choices[0].message.content)
+        message = response.choices[0].message
+        if getattr(message, "refusal", None):
+            raise ValueError("Keine verwertbare Bildantwort.")
+        payload = json.loads(message.content)
         if not isinstance(payload, dict):
             raise ValueError("Kein JSON-Objekt.")
         tags = _read_list(payload, "visual_tags", VISUAL_TAGS)

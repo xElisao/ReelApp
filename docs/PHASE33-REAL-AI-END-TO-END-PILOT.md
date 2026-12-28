@@ -865,16 +865,48 @@ https://developers.openai.com/api/docs/guides/structured-outputs
   `max_retries=0`. Kein Eingriff in
   öffentliches `main`, Stripe, Kundendaten.
 
-**Noch zu klären:** Die Bestätigung
-`JSON schema` wird erst im nächsten bewusst
-genehmigten echten API-Test nachgewiesen.
-Die zusätzliche Bildbeobachtungs-API
-verwendet derzeit weiterhin den bisherigen
-JSON-Modus und könnte nach einem
-erfolgreichen Nutzerziel eigene
-Validierungsprobleme zeigen; dieser
-erste Fix sollte daher **nicht** als
-vollständig gelöster KI-End-to-End-Export
-dargestellt werden. Vor einem weiteren
-kostenpflichtigen Versuch das Dashboard
-und die Testfreigabe erneut prüfen.
+**Noch zu klären:** Die echte API-Antwort auf
+`JSON schema` wird erst beim nächsten bewusst
+genehmigten API-Test nachgewiesen.
+Auch mit strikten Schemata bleiben technische
+API-Fehler, Refusals, fehlende Bildbelege,
+ungültige Wertbereiche und FFmpeg-Fehler möglich;
+der Fix ist **kein Beweis eines erfolgreichen
+KI-End-to-End-Reel-Exports**. Vor einem weiteren
+kostenpflichtigen Versuch Dashboard und Freigabe prüfen.
+
+
+### Auch das Bildbeobachtungs-JSON strukturiert (28.12.2026)
+
+Um nach einem erfolgreich interpretierten Nutzerwunsch nicht
+beim **nächsten** Chat-Completions-JSON erneut zu scheitern,
+wird auch `content_understanding.observe_window()` von
+`json_object` auf **`json_schema` mit `strict=True`**
+umgestellt. Das Schema erzwingt die sieben Felder
+`categories`, `visual_tags`, `summary`,
+`evidence`, `impact`, `technical_quality`
+und `prominence`, einschließlich Enum der erlaubten
+Nischen und Tags. `prominence` ist nun ein Array aus
+expliziten `{tag, strength}`-Paaren statt eines
+frei benannten Objekts; alte Offline-Reports und
+vorherige Unit-Mocks im Dict-Format werden vom lokalen
+Parser weiterhin akzeptiert. Lokal kontrollieren wir
+unverändert, ob ein dominantes Motiv wirklich unter
+`visual_tags` vorkam, und verweigern ungültige,
+erfundene oder doppelte Einträge.
+
+Der neue Schema-Aufbau ist bewusst **einzelbildbasiert**,
+nicht kontinuierliche Video-/Sprachverarbeitung.
+Die neuen Offline-Tests validieren beides:
+- exakte Schema-Feldmengen und erlaubte Werte;
+- Hotel-Mockantwort mit Bildbeleg, sichtbarem Bett
+  und Fenster inklusive Bilddominanz;
+- Ablehnung einer behaupteten Fensterdominanz,
+  wenn das Fenster nicht visuell erkannt wurde;
+- keine automatischen zusätzlichen API-Aufrufe.
+
+**Keine Live-API-Anfrage im Implementierungsprozess.**
+Auch dieses Schema benötigt erst einen bewusst
+genehmigten begrenzten Praxistest. Bisherige
+Berechtigungen, kostenpflichtige Einmalversuchssperre,
+privater Streamlit-Zugang und `main` bleiben unberührt.

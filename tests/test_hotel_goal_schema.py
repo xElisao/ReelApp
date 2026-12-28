@@ -8,7 +8,10 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 from candidate_windows import CandidateWindow
-from content_understanding import SceneObservation, VISUAL_TAGS, observe_window
+from content_understanding import (
+    ContentUnderstandingError, SceneObservation, VISUAL_TAGS,
+    _scene_response_format, observe_window,
+)
 from frame_sampler import SampledFrame
 from intent_ranking import rank_for_goal
 from user_goals import (
@@ -146,6 +149,70 @@ class HotelGoalSchemaTests(unittest.TestCase):
         self.assertIn("bed", scene.visual_tags)
         self.assertIn("window", scene.visual_tags)
         self.assertNotIn("hotel_room", scene.visual_tags)
+
+
+    def test_strict_scene_schema_includes_allowed_categories_and_tags(self):
+        fmt = _scene_response_format()
+        self.assertEqual(fmt["type"], "json_schema")
+        config = fmt["json_schema"]
+        self.assertTrue(config["strict"])
+        schema = config["schema"]
+        self.assertEqual(set(schema["required"]), set(schema["properties"]))
+        self.assertFalse(schema["additionalProperties"])
+        prominence = schema["properties"]["prominence"]
+        self.assertEqual(prominence["type"], "array")
+        fields = prominence["items"]["properties"]
+        self.assertEqual(set(fields), {"tag", "strength"})
+        self.assertEqual(set(fields["tag"]["enum"]), set(VISUAL_TAGS))
+
+    def test_hotel_scene_parses_new_structured_prominence_list(self):
+        video = VideoMetadata(
+            source_id="video-1", path="/tmp/dummy.mp4",
+            duration_seconds=27.0, width=1280, height=720,
+            fps=30, has_audio=False, video_codec="h264",
+        )
+        client = model_reply({
+            "categories": ["general"],
+            "visual_tags": ["bedroom", "interior", "bed", "window"],
+            "summary": "Bett am Fenster",
+            "evidence": "Bett und Fenster sind erkennbar",
+            "impact": 4,
+            "technical_quality": 3,
+            "prominence": [
+                {"tag": "bed", "strength": 4},
+                {"tag": "window", "strength": 2},
+            ],
+        })
+        scene = observe_window(
+            client, video, CandidateWindow("video-1", 0, 8),
+            frames=[SampledFrame(2, b"example-jpeg")],
+        )
+        self.assertEqual(scene.prominence_for("bed"), 4)
+        self.assertEqual(scene.prominence_for("window"), 2)
+        args = client.chat.completions.create.call_args.kwargs
+        self.assertEqual(args["response_format"]["type"], "json_schema")
+        self.assertEqual(client.chat.completions.create.call_count, 1)
+
+    def test_vision_rejects_prominence_for_unseen_object_without_retries(self):
+        video = VideoMetadata(
+            source_id="video-1", path="/tmp/dummy.mp4",
+            duration_seconds=27.0, width=1280, height=720,
+            fps=30, has_audio=False, video_codec="h264",
+        )
+        client = model_reply({
+            "categories": ["general"],
+            "visual_tags": ["bed"],
+            "summary": "Sichtbares Bett", "evidence": "Bett im Bild",
+            "impact": 4, "technical_quality": 4,
+            "prominence": [{"tag": "window", "strength": 5}],
+        })
+        with self.assertRaises(ContentUnderstandingError):
+            observe_window(
+                client, video, CandidateWindow("video-1", 0, 8),
+                frames=[SampledFrame(2, b"example-jpeg")],
+            )
+        self.assertEqual(client.chat.completions.create.call_count, 1)
+
 
 
 if __name__ == "__main__":
