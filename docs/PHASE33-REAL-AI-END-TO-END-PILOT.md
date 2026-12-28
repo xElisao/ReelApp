@@ -945,3 +945,10 @@ vollständig:
   Feature-Schalter nicht als neues
   Testeinverständnis gilt. Es wird
   **noch kein weiterer KI-Aufruf angeordnet**.
+
+
+## Neues KI-Zielformat in der Test-App sichtbar (28.12.2026)
+
+Nach erfolgreicher CI-Abnahme der strikten JSON-Schemata (249/249 Tests) wurde der Betreiber gebeten, die geschützte Streamlit-Test-App im Entwicklerzugang neu zu laden und die Buildkennung **`KI-Zielformat 1 | 2026-12-28`** zu kontrollieren. Er antwortete **„sichtbar“**.
+
+**Status:** Neue Version in der bereitgestellten Test-App vom Betreiber gesehen. Eine erfolgreiche echte OpenAI-Anfrage oder ein vollständiger KI-Reel-Export wird damit **nicht** bestätigt. Der zweite kostenpflichtig möglicherweise relevante Versuch war zuvor beim Parsen der KI-Antwort gescheitert. Durch Deployment/Reboot kann die prozesslokale Einmalversuchssperre zurückgesetzt sein. Vor einem dritten Versuch **keinen Analysebutton betätigen**; zunächst API-Analytics **Ausgaben** im Projekt `VeloCut KI-Test` für den 28.12.2026 sowie das verbleibende monatliche Projektlimit prüfen, da die alten 0-USD-Anzeigen vor dem zweiten Aufruf erhoben wurden. Anschließend erst bewusst und einmalig freigeben, falls Budget und Voraussetzungen weiter passen. Keine Zugangsdaten speichern.
