@@ -355,3 +355,26 @@ Der standardmäßig gesperrte KI-Schalter
 `STAGING_AI_SMOKE_TEST_ENABLED` darf vor dem
 separaten Freigabeschritt nicht aktiviert werden.
 **Keine kostenpflichtige Analyse gestartet.**
+
+
+## Streamlit-API-Secret laut Betreiber aktualisiert (28.12.2026)
+
+Nach Erstellung eines neuen, eingeschränkten API-Schlüssels im Projekt
+**VeloCut KI-Test** wurde der Betreiber angewiesen, in der privat
+bereitgestellten Streamlit-App ausschließlich den Wert von
+`OPENAI_API_KEY` in **Settings → Secrets** zu ersetzen.
+Der Betreiber bestätigte dies mit **„gespeichertz“**
+(als „gespeichert“ interpretiert).
+
+**Status:** Änderung des Streamlit-Secrets **vom Betreiber gemeldet**;
+keine Einsicht in Schlüsselwert, Fingerabdruck oder das Secret selbst.
+Die wirksame Übernahme nach App-Neustart ist **noch offen**.
+Das KI-Secret `STAGING_AI_SMOKE_TEST_ENABLED` soll weiterhin
+**fehlen bzw. false bleiben**, damit bis zur bewussten
+Freischaltung **keine kostenpflichtigen KI-Aufrufe** starten.
+
+**Nächster Schritt:** geschützte Streamlit-App neu starten,
+danach die Entwickleransicht samt Buildkennung
+`KI-Kostenschutz 1 | 2026-12-27` und die gesperrte KI-Funktion
+im Browser prüfen. Keine Passwörter oder API-Schlüssel
+im Chat oder GitHub hinterlegen.
