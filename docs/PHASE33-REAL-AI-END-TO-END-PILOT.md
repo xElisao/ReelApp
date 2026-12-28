@@ -546,3 +546,55 @@ Nach bestätigter Sichtbarkeit der KI-Kosten-Checkbox im Entwicklerzugang wurde 
 **Status:** Kostenfreie Preflight-Bedienung laut Betreiber durchgeführt. Die konkreten vom Streamlit-Browser angezeigten Metadaten oder der genaue Erfolgstext wurden noch nicht als Screenshot geliefert; daher nicht als unabhängig verifizierter Streamlit-Metadatenvergleich interpretieren. Die separate lokale Untersuchung der 26,5-s-MP4 war bereits erfolgreich. Es wurde noch kein KI-Analysebutton betätigt.
 
 **Nächster Schritt:** Eigene Anweisung für den echten KI-Lauf eingeben, z. B. „Erstelle ein kurzes Hochkant-Reel mit den schönsten Ansichten dieses modernen Hotelzimmers. Bevorzuge einen guten Überblick sowie Details von Bett und Fenster.“; `Interessante Stellen genauer untersuchen` **deaktiviert** lassen. Zusätzliche Kosten-Checkbox und KI-Analyseknopf bis zur bewussten Startfreigabe unberührt lassen.
+
+
+## Erster realer KI-Aufruf im Zielverständnis gescheitert (28.12.2026)
+
+**Tatsächlicher Browser-Screenshot des ersten KI-End-to-End-Smoke-Tests
+im Entwicklerzugang:** Nach erfolgreichem Preflight der Mixkit-Hotel-MP4
+erschienen **`Technisch geprüft: video-1: 26.5s`**, dann
+
+> Fehler im Schritt „Nutzerwunsch verstehen“ (GoalParsingError).
+> Bitte die Fehlermeldung oder die geschützten Serverlogs prüfen.
+
+und
+
+> Möglicherweise wurden bereits API-Anfragen berechnet.
+> Bitte vorerst keine neue Analyse starten.
+
+**Auswertung des tatsächlich eingesetzten Codes:** Die Funktion
+`understand_user_goal()` in `user_goals.py` führt zunächst
+`client.chat.completions.create(..., response_format={"type":"json_object"})`
+aus, dekodiert die Antwort und validiert Stil, Tags und Wunschfelder.
+**Alle** dabei auftretenden Fehler werden durch einen breiten
+`except Exception` als `GoalParsingError` gekapselt.
+Die Entwickleroberfläche zeigt **nur den äußeren Fehlertyp**;
+deshalb lässt sich aus dem Screenshot allein **nicht unterscheiden**:
+API-Fehler (z. B. Schlüssel-/Modell-/Berechtigungsproblem),
+Netzwerk-/Timeoutproblem, ungültige JSON-Antwort,
+fehlende Pflichtfelder, ungültige Tags oder andere lokale
+Validierungsfehler.
+
+**Bestätigt:** Fehler bei Phase Nutzerwunsch; noch keine
+KI-Video-Szenenauswahl und kein fertiger Reel-Export.
+**Nicht bestätigt:** Ob API-Request erfolgreich zugestellt,
+berechnet oder abgewiesen wurde, und welche Ursache genau
+vorliegt. Der einmalige Prozess-Gate-Startversuch wird vor
+dem API-Call reserviert und bleibt nach Fehler belegt;
+**keinen erneuten kostenpflichtigen Analyseversuch** bzw.
+keinen App-Reboot zum Quota-Reset anweisen.
+
+**Sicherster nächster Schritt ohne API-Kosten:**
+Im OpenAI-API-Dashboard das Projekt **VeloCut KI-Test**
+auswählen, unter **Logs** (ggf. zusätzlich Usage/Analytics)
+den Zeitpunkt des einen Aufrufs prüfen.
+Nur **Statuscode, Endpunkt, Modell und ggf. Fehlerkategorie**
+übermitteln. **Keine vollständigen Prompt-/Response-Bodies,
+API-Schlüssel, Header, persönliche IDs oder Sessiondaten**
+in Chat oder GitHub posten. Falls der API-Request
+erfolgreich war, lokal die Parser-/Schema-Validierung
+und das Fehlerinstrumentarium untersuchen; falls
+er abgewiesen wurde, Rechte/Modell-/Key-Zuordnung
+gezielt prüfen. Erst nach Ursachenklärung und
+erneuter ausdrücklicher Freigabe eventuell einen
+weiteren KI-Aufruf starten.
