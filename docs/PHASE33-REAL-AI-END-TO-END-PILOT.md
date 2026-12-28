@@ -537,3 +537,12 @@ Nach der nutzerbestätigten Speicherung von `STAGING_AI_SMOKE_TEST_ENABLED = tru
 Nach Aktivierung des expliziten Secrets `STAGING_AI_SMOKE_TEST_ENABLED = true` und dem Reboot der geschützten Streamlit-Test-App wurde der Betreiber gebeten, im Entwicklerzugang die Checkbox zur einmaligen, kostenpflichtigen KI-Analyse zu überprüfen. Er antwortete **„sichtbra“** (als „sichtbar“ interpretiert).
 
 **Status:** Checkbox für die bewusste Entwickler-KI-Freigabe nach Nutzerangabe sichtbar. Sie wurde noch nicht aktiviert; **kein KI-Analyseaufruf wurde durch diesen Schritt ausgelöst**. Die Pilotrolle bleibt vom KI-Analysepfad ausgeschlossen. Nächster Schritt: die bereits lokal überprüfte Mixkit-Hotel-MP4 (26,5 s, 7,51 MB) in der Entwickler-Test-App als einziges Video hochladen, zunächst nur den kostenfreien Preflight prüfen und die KI-Schaltfläche noch nicht drücken.
+
+
+## Hotel-MP4 in Streamlit ohne KI-Kosten vorgeprüft (28.12.2026)
+
+Nach bestätigter Sichtbarkeit der KI-Kosten-Checkbox im Entwicklerzugang wurde der Betreiber angewiesen, die bereits technisch separat geprüfte Mixkit-Hotel-MP4 als einziges Video hochzuladen und **„🔍 Video prüfen (ohne KI-Kosten)“** zu betätigen. Er bestätigte den Schritt mit **„geprüft“**.
+
+**Status:** Kostenfreie Preflight-Bedienung laut Betreiber durchgeführt. Die konkreten vom Streamlit-Browser angezeigten Metadaten oder der genaue Erfolgstext wurden noch nicht als Screenshot geliefert; daher nicht als unabhängig verifizierter Streamlit-Metadatenvergleich interpretieren. Die separate lokale Untersuchung der 26,5-s-MP4 war bereits erfolgreich. Es wurde noch kein KI-Analysebutton betätigt.
+
+**Nächster Schritt:** Eigene Anweisung für den echten KI-Lauf eingeben, z. B. „Erstelle ein kurzes Hochkant-Reel mit den schönsten Ansichten dieses modernen Hotelzimmers. Bevorzuge einen guten Überblick sowie Details von Bett und Fenster.“; `Interessante Stellen genauer untersuchen` **deaktiviert** lassen. Zusätzliche Kosten-Checkbox und KI-Analyseknopf bis zur bewussten Startfreigabe unberührt lassen.
