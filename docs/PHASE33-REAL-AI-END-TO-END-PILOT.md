@@ -331,3 +331,27 @@ oder in GitHub kopieren**. Vor einem realen KI-Aufruf muss dessen
 Zuordnung geprüft und der Key ausschließlich als Streamlit-Secret
 hinterlegt werden. `STAGING_AI_SMOKE_TEST_ENABLED` bleibt
 bis zum bewussten Freigabeschritt deaktiviert.
+
+
+## Eingeschränkter API-Testschlüssel erstellt (28.12.2026)
+
+Der Betreiber hat im Projekt **VeloCut KI-Test** einen neuen
+API-Schlüssel angelegt und die Erstellung mit **„Erstellt“**
+bestätigt. Zuvor waren im vom Betreiber bereitgestellten
+Screenshot unter **Restricted → Model capabilities**
+ausschließlich **Chat completions = Request** und die anderen
+sichtbaren Endpunkte **None** konfiguriert. Das Projekt-
+Ausgabenlimit wurde zuvor als **5 USD / Monat, Limit enforced**
+bestätigt. Für den Schlüssel selbst wurden ebenfalls **5 USD**
+als festes monatliches Limit im Einstellungsfenster gezeigt.
+
+**Status:** Erstellung und beabsichtigte restriktive
+Berechtigungen vom Betreiber bestätigt; der tatsächliche
+Schlüssel und seine vollständigen Eigenschaften wurden
+**nicht eingesehen oder gespeichert**. Es ist noch **nicht**
+bestätigt, dass der neue Schlüssel als `OPENAI_API_KEY`
+in den Secrets der geschützten Streamlit-Test-App liegt.
+Der standardmäßig gesperrte KI-Schalter
+`STAGING_AI_SMOKE_TEST_ENABLED` darf vor dem
+separaten Freigabeschritt nicht aktiviert werden.
+**Keine kostenpflichtige Analyse gestartet.**
