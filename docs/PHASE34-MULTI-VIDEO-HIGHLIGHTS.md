@@ -165,3 +165,35 @@ keine exakten bewegungsabhaengigen
 Schnittzeitpunkte, Musik oder Dialoge.
 Der Export ist noch kein
 nahezu unbegrenzter Multi-Minuten-Editor.
+
+
+## CI-Abnahme (28.12.2026)
+
+Nach der Erweiterung der Testoberfläche und der identischen,
+kostenbewussten Vorprüfungs-/Pipeline-Fensterplanung wurde
+[Commit `76d95987`](https://github.com/xElisao/ReelApp/commit/76d95987af238df6aa668df4365ce69d814a1131)
+im [GitHub-Actions-Lauf `52295469548`](https://github.com/xElisao/ReelApp/actions/runs/52295469548)
+erfolgreich geprüft:
+
+- **260/260 Offline-Unit-Tests erfolgreich.**
+- Staging-Abhängigkeitschecks Python **3.12 und 3.13 erfolgreich**.
+- Die neuen Tests kontrollieren vollständige, lückenlose
+  8-s-Zeitfensterabdeckung bei drei 60-s-Quellvideos,
+  exakt 24 Fenster, gemeinsames Scheduling von
+  Preflight und Pipeline, 1–3 Videos,
+  60-s-/30-MiB-/75-MiB-Grenzen, ein
+  KI-Versuch je Prozess und verschiedene
+  Unterkunfts-Motive in simulierten Berichten.
+- **Noch nicht durch echten 3-Video-Upload bzw.
+  kostenpflichtigen KI-Aufruf validiert.**
+- Der erste echte einzelne KI-Reel-Export bleibt
+  der zuletzt praktisch bestätigte Videoerfolg.
+- Der Betreiber soll als nächstes im
+  Entwicklerzugang nur die Buildkennung
+  **`Mehrvideo-KI 1 | 2026-12-28`** prüfen.
+  **Noch keine weitere KI-Analyse starten:**
+  Das Deployment kann den prozesslokalen
+  einmaligen KI-Versuchszähler zurücksetzen;
+  für den nächsten Test werden vorher geeignete
+  und lizenzierte Videos beschafft und die
+  Ausgaben ausdrücklich neu freigegeben.
