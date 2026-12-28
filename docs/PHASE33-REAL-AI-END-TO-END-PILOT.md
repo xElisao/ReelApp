@@ -530,3 +530,10 @@ Nach erfolgreicher technischer Prüfung der freigegebenen 26,5-s-Mixkit-Hotel-MP
 Nach der nutzerbestätigten Speicherung von `STAGING_AI_SMOKE_TEST_ENABLED = true` in den Streamlit-Secrets wurde der Betreiber angewiesen, die geschützte Staging-App neu zu starten. Er bestätigte den Neustart mit **„neu gestartet“**.
 
 **Status:** Reboot vom Betreiber bestätigt. Die wirksame Freischaltung ist noch nicht durch eine UI-Sichtkontrolle nachgewiesen; bislang **kein kostenpflichtiger KI-Aufruf** gestartet. Nächster Schritt: im Entwicklerzugang prüfen, ob der zuvor sichtbare Hinweis zur deaktivierten KI entfällt und stattdessen die ausdrücklich zu aktivierende Checkbox zur API-Kostenfreigabe erscheint. Noch **keine Checkbox aktivieren** und den Analysebutton **nicht** anklicken. Die Pilotrolle bleibt vom KI-Analysezugang ausgeschlossen.
+
+
+## KI-Kosten-Checkbox im Entwicklerzugang sichtbar (28.12.2026)
+
+Nach Aktivierung des expliziten Secrets `STAGING_AI_SMOKE_TEST_ENABLED = true` und dem Reboot der geschützten Streamlit-Test-App wurde der Betreiber gebeten, im Entwicklerzugang die Checkbox zur einmaligen, kostenpflichtigen KI-Analyse zu überprüfen. Er antwortete **„sichtbra“** (als „sichtbar“ interpretiert).
+
+**Status:** Checkbox für die bewusste Entwickler-KI-Freigabe nach Nutzerangabe sichtbar. Sie wurde noch nicht aktiviert; **kein KI-Analyseaufruf wurde durch diesen Schritt ausgelöst**. Die Pilotrolle bleibt vom KI-Analysepfad ausgeschlossen. Nächster Schritt: die bereits lokal überprüfte Mixkit-Hotel-MP4 (26,5 s, 7,51 MB) in der Entwickler-Test-App als einziges Video hochladen, zunächst nur den kostenfreien Preflight prüfen und die KI-Schaltfläche noch nicht drücken.
