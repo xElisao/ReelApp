@@ -418,3 +418,57 @@ freigeschaltet wird. Nächster Schritt: ein eigenes/freigegebenes,
 unvertrauliches Testvideo von maximal **30 Sekunden und 30 MB**
 für genau eine echte KI-Analyse auswählen. Für die beobachtbare
 Szenenauswahl sollte es mehrere unterscheidbare Ansichten enthalten.
+
+
+## Lizenzgeprüfte Stockvideo-Kandidaten für den ersten KI-Test (28.12.2026)
+
+Der Betreiber hat um die Auswahl passender lizenzfrei nutzbarer
+Videoaufnahmen statt eigener Aufnahmen gebeten. Die folgenden
+drei Videoseiten und ihre **seitenspezifischen** Nutzungsbedingungen
+wurden als frei nutzbar und bearbeitbar geprüft:
+
+1. **Empfohlen für ersten KI-Test: Mixkit 4488 – „Hotel room
+   with modern minimalist style“.** Laut Video-Seite
+   **27 Sekunden**, **30 fps**, **7,17 MB**.
+   Hotelzimmer-Kameraschwenk mit Bett und Fenster.
+   Unter **Mixkit Stock Video Free License**,
+   auch für kommerzielle / persönliche Projekte.
+   https://mixkit.co/free-stock-video/hotel-room-with-modern-minimalist-style-4488/
+2. **Alternativ: Mixkit 44405 – „Drone tour of a coast at
+   sunset“.** Laut Video-Seite **28 Sekunden**,
+   **50 fps**, **10,3 MB**, Strand, Palmen,
+   Ferienhäuser und Berge aus der Luft.
+   Ebenfalls **Mixkit Stock Video Free License**.
+   https://mixkit.co/free-stock-video/drone-tour-of-a-coast-at-sunset-44405/
+3. **Alternativ: Pexels 20387758 – „villa with pool in
+   Montenegro“.** Laut Video-Seite **27 Sekunden**,
+   **3840×2160**; nach Herunterladen ggf. auf maximal
+   30 MB reduzieren. Als **Pexels Free** markiert.
+   https://www.pexels.com/video/villa-with-pool-in-montenegro-20387758/
+   Allgemeine Lizenz: https://www.pexels.com/license/
+
+**Wichtige Lizenzunterscheidung:** „Kostenlos unter
+Stockvideo-Lizenz nutzbar“ heißt **nicht** urheberrechtsfrei
+oder automatisch Public Domain. Nur die jeweiligen
+kostenlos lizenzierten Versionen herunterladen; nicht
+Mixkit-„Restricted License“-/nur privat verfügbare
+Videos als kommerziell frei bezeichnen. Keine
+Markenunterstützung oder echte Bewerbung eines
+konkreten abgebildeten Hotels suggerieren.
+Keine Stockvideos als Rohdateien in GitHub einstellen.
+
+**Gegenwärtige Grenze:** Der erste empfohlene Clip ist
+ein **durchgehender Kameraschwenk**; damit testen wir
+den Wunschabgleich und die Wahl von Zeitfenstern,
+**aber noch nicht die Auswahl aus mehreren stark
+unterschiedlichen Kameraeinstellungen oder harten Schnitten**.
+Ein späteres zusammengesetztes 20–30-s-Video mit
+3–4 unterschiedlichen lizenzierten Ansichten sollte
+einen zweiten, aussagekräftigeren KI-Test bilden.
+
+Die Medien wurden nur als Quellen **recherchiert**, nicht als
+heruntergeladene und technisch überprüfte MP4-Dateien
+bereitgestellt. Für den nächsten sicheren Schritt lädt
+der Betreiber den gewählten Clip als MP4 herunter und
+reicht ihn bei Bedarf zur Dateiprüfung ein. Die KI bleibt
+zunächst deaktiviert; keine API-Kosten ausgelöst.
