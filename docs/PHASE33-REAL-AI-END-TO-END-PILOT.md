@@ -1094,3 +1094,95 @@ Ton- und Schnittqualität. Aus 720p-Quellmaterial
 entstehen dabei keine neuen 1080p-Details.
 Keine zweite KI-Analyse erforderlich:
 der folgende Export kann mit FFmpeg erfolgen.
+
+
+## Erster fertiger Reel-Export aus echter KI-Szenenauswahl verifiziert (28.12.2026)
+
+**Meilenstein: vollständiger technischer KI-End-to-End-Prozess**
+Original-MP4 → eigener Textwunsch → KI-Szenenanalyse →
+automatisch priorisierte Zeitfenster → zwei Vorschauen →
+**fertiges MP4-Reel aus dem Originalvideo**, vom Betreiber
+erstellt und anschließend im Chat bereitgestellt.
+
+Geprüfte Benutzerdatei:
+`velocut_test_reel_9x16_blur_mute_cut_social_1080p_original (1).mp4`.
+
+**Tatsächlich verifizierte Dateidaten** (FFprobe,
+vollständige FFmpeg-Dekodierung ohne Fehler):
+- MP4-Container, **H.264**, **1080 × 1920** (9:16);
+- **16,000 Sekunden**, **24 fps**, **384 Frames**;
+- **1.155.372 Bytes** (ca. 1,16 MB);
+- **keine Audiospur**;
+- SHA-256:
+  `ee544118ab9dd3cf4b8e42bd898768810daa4b5ae14fb5201645f82042bb29f1`.
+
+**Szenenabgleich anhand der tatsächlich gespeicherten
+KI-Analyse-JSON und Bildvergleich mit dem echten
+Mixkit-Originalvideo**:
+- Reel `0–8 s` entspricht dem Quellvideo **6–14 s**;
+- Reel `8–16 s` entspricht dem Quellvideo **18–26 s**.
+- Die Übereinstimmung wurde an mehreren Zeitpunkten
+  mit Framevergleich Original ↔ mittlere Reel-Bildebene
+  bestätigt (u. a. Reel 2/4/10/12 s auf Original
+  8/10/20/22 s; geringe mittlere Pixeldifferenz).
+- Beide KI-Vorschläge wurden damit **tatsächlich verwendet**,
+  **chronologisch** statt in KI-Rangfolge exportiert;
+  keinerlei Szenenzeitfenster frei erfunden.
+- Szenen mit **direktem Schnitt um Sekunde 8**,
+  ohne Überblendung.
+- Mitte: das gesamte 16:9-Hotelzimmer-Bild,
+  oben/unten: weichgezeichneter vertikaler
+  Hintergrund; kein sichtbarer schwarzer Balken
+  bei den geprüften Bildstichproben.
+- Das Quellvideo liegt nur in **1280×720** vor;
+  die fertigen 1080×1920 sind eine
+  **Exportauflösung, keine echte Full-HD-Detailquelle**.
+- Im getesteten Export sind keine Musik,
+  Titel oder CTA-Texte eingeblendet. Das ist
+  erwartungsgemäß die gewählte Minimalvariante.
+
+**Qualitätsbefund und Grenzen:**
+- Der erste echte KI→Reel-Workflow ist
+  technisch bestanden, inklusive Export
+  und Dateiwiedergabe. Er wurde jedoch
+  **im Entwicklerzugang mit Anleitung**
+  durchgeführt, also noch **kein Test
+  vollständig autonomer Endnutzerbedienung**.
+- Beide ausgewählten Teile zeigen
+  **dasselbe moderne Zimmer und Bett**
+  während eines einzigen langsamen
+  Kameraschwenks. Der Übergang
+  etwa bei Sekunde 8 kann deshalb
+  als **kleiner Bildsprung** statt
+  neuer interessanter Perspektive wirken.
+  Die KI hat die Szene inhaltlich
+  passend identifiziert, aber
+  **visuelle Vielfalt und Dramaturgie
+  sind damit noch nicht bewiesen**.
+- Ein eigenständig als Marketing-Reel
+  überzeugender Endschnitt mit Musik,
+  attraktivem Titel und unterschiedlichen
+  Einstellungen bleibt ein späterer
+  Qualitäts-Test. Die interne KI-Rangwertung
+  ist keine unabhängig kalibrierte
+  Qualitätskennzahl.
+- Die **konkreten API-Kosten des erfolgreichen
+  dritten Versuchs wurden noch nicht nachträglich
+  aus dem Usage-Dashboard verifiziert**.
+  Der fertig gerenderte FFmpeg-Reel selbst
+  benötigt **keinen neuen KI-Aufruf**.
+- **Roh-Stockvideo, Endreel und echte Analyse-JSON
+  wurden ausschließlich lokal geprüft und
+  nicht ins GitHub-Repository geladen**;
+  keine persönlichen Secrets oder Zugangsdaten.
+
+**Nächster sinnvoller Test ohne neue KI-API-Kosten:**
+In der geschützten App aus dem gespeicherten
+Analysebericht eine zweite Variante mit
+eingeblendetem Eröffnungstitel/Schlusszeile
+und ggf. weicher 0,5-s-Überblendung rendern,
+die erste Minimalversion als Vergleich aufheben.
+Danach den Prozess mit mehreren **inhaltlich
+verschiedenen**, lizenzierten Originalclips
+validieren, statt aus diesem Einzelkameraschwenk
+professionelle KI-Schnittqualität abzuleiten.
