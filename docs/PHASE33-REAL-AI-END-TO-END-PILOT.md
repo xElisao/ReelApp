@@ -398,3 +398,23 @@ kein echter OpenAI-API-Aufruf ausgeführt.
 **Nächster Schritt:** Entwicklerzugang öffnen, Buildkennung und
 Hinweis `Kostenpflichtige KI-Analyse derzeit deaktiviert`
 prüfen; keine Secrets oder Zugangsdaten veröffentlichen.
+
+
+## Kostenschutz in der bereitgestellten Test-App sichtbar (28.12.2026)
+
+Nach Austausch des eingeschränkten VeloCut-KI-Test-API-Keys in den
+Streamlit-Secrets und Reboot wurde der Betreiber gebeten, im
+**Entwicklerzugang** sowohl die Buildkennung
+**„KI-Kostenschutz 1 | 2026-12-27“** als auch den gelben Hinweis
+**„Kostenpflichtige KI-Analyse derzeit deaktiviert“** zu kontrollieren.
+Er bestätigte mit **„sichtbar beides“**.
+
+**Status:** Neuer Build sowie deaktivierte KI-Testfunktion nach
+Betreiber-Sichtkontrolle in der geschützten Staging-App sichtbar.
+Damit wurde **kein echter API-Aufruf oder Schlüssel-Funktionstest**
+ausgeführt; die Wirksamkeit des neuen API-Schlüssels ist noch offen.
+`STAGING_AI_SMOKE_TEST_ENABLED` bleibt deaktiviert, bis bewusst
+freigeschaltet wird. Nächster Schritt: ein eigenes/freigegebenes,
+unvertrauliches Testvideo von maximal **30 Sekunden und 30 MB**
+für genau eine echte KI-Analyse auswählen. Für die beobachtbare
+Szenenauswahl sollte es mehrere unterscheidbare Ansichten enthalten.
