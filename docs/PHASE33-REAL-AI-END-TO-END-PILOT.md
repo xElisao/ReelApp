@@ -514,3 +514,12 @@ in der Staging-App deaktiviert. Zum Start eines KI-Tests muss
 der Betreiber den Schalter ausdrücklich aktivieren und
 anschließend den geschützten Entwickler-Workflow bewusst
 starten. Kein vorbereiteter Szenen-JSON-Bericht wird verwendet.
+
+
+## KI-Smoke-Test-Schalter laut Betreiber gespeichert (28.12.2026)
+
+Nach erfolgreicher technischer Prüfung der freigegebenen 26,5-s-Mixkit-Hotel-MP4 wurde der Betreiber angewiesen, in **Streamlit → Settings → Secrets** die Zeile `STAGING_AI_SMOKE_TEST_ENABLED = true` zu ergänzen und zu speichern. Er bestätigte den Schritt mit **„gespeichert“**.
+
+**Status:** Aktivierung des booleschen Staging-Secrets **vom Betreiber gemeldet**, aber noch **nicht** durch Reboot und UI-Sichtkontrolle bestätigt. Entwickler- und Pilotpasswörter sowie `OPENAI_API_KEY` sollten unverändert bleiben. Der vorab geprüfte OpenAI-Projektausgabenrahmen beträgt 5 USD monatlich (Limit enforced, keine absolute Kostengarantie).
+
+**Nächster Schritt:** App-Reboot; danach nur mit dem Entwicklerzugang prüfen, ob die Checkbox zur bewussten kostenpflichtigen KI-Testfreigabe erscheint. **Noch nicht** `🤖 Inhalt und Wunsch analysieren` drücken und keinen API-Aufruf auslösen. Keine Secrets im Repository speichern.
