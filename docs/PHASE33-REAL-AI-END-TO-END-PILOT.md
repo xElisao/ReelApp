@@ -968,3 +968,77 @@ Nach Bestätigung der Version `KI-Zielformat 1 | 2026-12-28`, 249/249 bestandene
 **Status:** Vorbereiteter Originalvideo-Upload laut Betreiber; noch keine dritte Analyse und keine neue API-Abrechnung bestätigt. Der bereits bekannte Hotelwunsch soll vor der bewussten kostenpflichtigen Freigabe auf Vorhandensein geprüft werden; der zusätzliche KI-Detaildurchlauf muss deaktiviert bleiben. Der dritte Aufruf kann geringe API-Kosten erzeugen. Das vorab eingerichtete Projekt-/Key-Limit von jeweils 5 USD monatlich bleibt bestehen, ist aber keine mathematisch garantierte Obergrenze.
 
 **Nächster Versuch:** Genau einmalige bewusste Entwickler-KI-Analyse mit der aktuellen Schema-Version; bei Fehler kein wiederholtes Klicken/Neustart. Bei Erfolg den Report lokal herunterladen und die Szenenqualität anschließend ohne weitere API-Aufrufe prüfen. Weder Geheimnisse noch Originalvideo in GitHub speichern.
+
+
+## Dritter KI-Versuch: erfolgreiche echte Szenenanalyse (28.12.2026)
+
+**Erstmals erfolgreiche echte KI-Szenenauswahl im Entwicklerzugang.**
+Nach Korrektur der strikten JSON-Schemata in
+`KI-Zielformat 1 | 2026-12-28` berichtete der Betreiber
+den dritten bewussten kostenpflichtigen KI-Smoke-Test
+mit der bereits geprüften **Mixkit-Hotel-MP4 4488**
+(26,5 s; 1280 × 720; 7,51 MB) und lieferte drei
+Screenshots der Staging-App als Beleg.
+
+In der App erschien:
+- `Technisch geprüft: video-1: 26.5s`
+- **„Analyse abgeschlossen; Ergebnis ist gespeichert.“**
+- Ausgewerteter Nutzerwunsch:
+  **„Erstelle ein kurzes Hochkant-Reel mit den schönsten
+  Ansichten dieses modernen Hotelzimmers. Bevorzuge einen
+  guten Überblick sowie Details von Bett und Fenster.“**
+- Erkannte Kategorie: `general`.
+- Verstandene sichtbare Fokustags:
+  **Schlafzimmer, Innenräume, Betten, Fenster**.
+- Transparenter Hinweis: „guter Überblick über das Zimmer“
+  anhand einzelner Standbilder nicht sicher prüfbar.
+
+**Vom Modell anhand tatsächlicher Videostichproben
+vorgeschlagene Ausschnitte:**
+1. `video-1`, **18,00–26,00 s**,
+   **76,7/100** (interner Rangwert):
+   modernes Schlafzimmer mit Bett, geometrischer
+   grüner/schwarzer Wandgestaltung und Fenster.
+2. `video-1`, **6,00–14,00 s**,
+   **67,0/100**: Bett mit schwarzer Bettdecke,
+   gemustertem Kopfteil und Fenster.
+
+Beide Szenen enthalten bildbelegte Tags
+`bed, bedroom, interior, window` mit
+geschätzter mittlerer Bilddominanz des
+Hauptmotivs **3,7/5**. Der Betreiber bestätigte,
+dass in der App **abspielbare Vorschauen** sichtbar
+sind. Im Analysebereich ist
+**„JSON-Ergebnis herunterladen“** vorhanden.
+
+**Wichtigste Einordnung:** Dies ist die erste
+**nachweisbar vollständige KI-Analyse** vom
+Originalvideo über die Textzielinterpretation
+bis zu zwei automatisch priorisierten und
+belegten Zeitfenstern mit Vorschau.
+**Noch nicht nachgewiesen** ist ein aus diesen
+KI-Zeiten gerenderter und heruntergeladener
+Reel-MP4-Export. Die gewählten Ausschnitte
+stammen aus derselben kontinuierlichen
+Hotelzimmer-Kamerafahrt und sind noch kein
+belastbarer Test für mehrere verschiedene
+Aufnahmeperspektiven, Bewegungen oder
+harter Schnittgrenzen. KI-Scores sind
+unkalibrierte interne Rangwerte.
+**API-Abrechnung dieses dritten Versuchs
+noch nicht überprüft**; zuvor waren
+0 USD im Usage-/Spend-Kontext sichtbar.
+
+**Nächster Schritt:** Der Betreiber lädt
+**jetzt zunächst das echte KI-Analyse-JSON**
+lokal über `JSON-Ergebnis herunterladen`
+herunter und kann es auf Wunsch zur
+technischen Prüfung im Chat bereitstellen.
+Ab diesem Moment sind erneute bezahlte
+Analysen unnötig: Vorschaurendern und
+Reel-Export laufen lokal per FFmpeg.
+Originalvideo und JSON nicht in GitHub
+einchecken; keine API-Secrets in Berichten.
+Danach mit den beiden KI-Szenen einen
+9:16-Reel-Export erstellen und das fertige
+Video auf Schnittqualität prüfen.
