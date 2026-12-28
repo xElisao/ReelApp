@@ -378,3 +378,23 @@ danach die Entwickleransicht samt Buildkennung
 `KI-Kostenschutz 1 | 2026-12-27` und die gesperrte KI-Funktion
 im Browser prüfen. Keine Passwörter oder API-Schlüssel
 im Chat oder GitHub hinterlegen.
+
+
+## Streamlit nach Schlüsseltausch neu gestartet (28.12.2026)
+
+Nach dem vom Betreiber bestätigten Austausch des serverseitigen
+`OPENAI_API_KEY`-Secrets in der privat bereitgestellten Test-App
+wurde ein Neustart erbeten. Der Betreiber bestätigte dies mit
+**„nue gestartet“** (als „neu gestartet“ interpretiert).
+
+**Status:** Streamlit-Reboot nach Key-Wechsel vom Betreiber bestätigt.
+**Noch nicht verifiziert:** Sichtbarkeit des aktuellen Builds
+`KI-Kostenschutz 1 | 2026-12-27`, Wirksamkeit des neuen API-Schlüssels
+und die korrekte Darstellung der gesperrten KI-Analysefunktion.
+Das Secret `STAGING_AI_SMOKE_TEST_ENABLED` darf vor dem
+separaten Freigabeschritt nicht aktiviert werden. Es wurde
+kein echter OpenAI-API-Aufruf ausgeführt.
+
+**Nächster Schritt:** Entwicklerzugang öffnen, Buildkennung und
+Hinweis `Kostenpflichtige KI-Analyse derzeit deaktiviert`
+prüfen; keine Secrets oder Zugangsdaten veröffentlichen.
