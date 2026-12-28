@@ -305,3 +305,29 @@ durch Betreiber in dessen privatem API-Dashboard),
 API-Limits, geschützte Streamlit-Secrets,
 manuelle App-Prüfung, danach ausdrücklich
 gestarteter echter KI-Test mit eigener MP4.
+
+
+## API-Projektlimit laut Screenshot eingestellt (28.12.2026)
+
+Der Betreiber zeigte die **OpenAI-API-Projekteinstellungen** seines
+neu erstellten Projekts **„VeloCut KI-Test“** als Screenshot.
+In der Registerkarte **„Limits“** waren erkennbar:
+
+- **Project spend limit: „Limit enforced“** (aktiv, nicht nur Warnung).
+- **0,00 USD / 5,00 USD** aktueller monatlicher Projektverbrauch.
+- Zusätzlich ein **Spend alert bei 100 % (5 USD)**.
+- Der Projektlimit-Zyklus setzt laut UI in drei Tagen zurück.
+
+Damit ist die **projektweite Ausgabengrenze anhand des Screenshots
+vom Betreiber nachgewiesen**, nicht aber die API-Key-Zuordnung
+und auch nicht das Verhalten bei einer tatsächlichen API-Anfrage.
+Ein Limit kann verzögert greifen und folglich überschritten werden.
+Es wurde weder der Projekt-Identifier noch ein API-Key oder
+personenbezogenes Material gespeichert.
+
+**Nächster Schritt:** im selben API-Projekt einen nur für VeloCut
+bestimmten Secret-Key erstellen, aber **niemals in den Chat
+oder in GitHub kopieren**. Vor einem realen KI-Aufruf muss dessen
+Zuordnung geprüft und der Key ausschließlich als Streamlit-Secret
+hinterlegt werden. `STAGING_AI_SMOKE_TEST_ENABLED` bleibt
+bis zum bewussten Freigabeschritt deaktiviert.
