@@ -1042,3 +1042,55 @@ einchecken; keine API-Secrets in Berichten.
 Danach mit den beiden KI-Szenen einen
 9:16-Reel-Export erstellen und das fertige
 Video auf Schnittqualität prüfen.
+
+
+## Erstes echtes KI-Analyse-JSON vom Betreiber empfangen und geprüft (28.12.2026)
+
+Nach dem nachgewiesenen erfolgreichen dritten KI-Durchlauf
+hat der Betreiber das **tatsächlich heruntergeladene**
+`velocut_analysis (2).json` im Chat bereitgestellt.
+Es wurde lokal eingelesen und inhaltlich strukturell
+geprüft, **ohne neue OpenAI-API-Anfrage**.
+Es umfasst **6.102 Bytes** und hat SHA-256
+`8c2c21a3ff850f7d8df5b5a568646d0bafef8ae9c930e10c85471d246b3ff93b`.
+Dies ist ein **technischer Dateifingerabdruck**;
+der Rohbericht wird nicht in GitHub eingecheckt.
+
+**Bestätigte Berichtsinhalte:**
+- `mode = cached_static_frame_visual_observations_no_audio`
+- `video_count = 1`, `analyzed_windows = 5`,
+  `extracted_frame_counts.video-1 = 53`.
+- Textwunsch: kurzes Hochkant-Reel mit schönen Ansichten
+  eines modernen Hotelzimmers, Überblick, Bett und Fenster.
+  Zielstil `scenic`, Tags `bedroom, interior, bed, window`.
+- Kategorie `general`; keine harten Bildwechsel erkannt.
+- Fünf beobachtete Zeitfenster; zwei finale Empfehlungen:
+  1. `video-1: 18.00–26.00` s, Score `76.7`;
+  2. `video-1: 6.00–14.00` s, Score `66.95`.
+- Beide Zeitfenster je **8,00 s**, überschneidungsfrei,
+  innerhalb der separat geprüften 26,5-s-Mixkit-MP4.
+  Alle empfohlenen Zeitfenster stimmen exakt mit
+  einem beobachteten Zeitfenster überein.
+- Intern verifizierte Bild-Tags `bed, bedroom, interior, window`;
+  „guter Überblick über das Zimmer“ explizit nur
+  eingeschränkt durch Standbilder belegbar.
+
+**Technisch gültig und zur weiteren Bearbeitung geeignet.**
+Die Reihenfolge im KI-Ranking ist **nicht chronologisch**:
+das am höchsten bewertete späte Zeitfenster
+`18–26` steht vor `6–14`. Weil beide aus
+demselben fortlaufenden Kameraschwenk stammen,
+soll beim nächsten Reel-Export als erstes
+**„Reihenfolge der Clips im Reel → Chronologisch“**
+gewählt werden (`6–14` vor `18–26`).
+Dies vermeidet einen offensichtlichen Rücksprung
+innerhalb derselben Kamerafahrt, ohne die vom
+Modell vorgeschlagenen Zeitfenster zu verändern.
+
+**Noch nicht abgeschlossen:** Tatsächlich gerenderte
+End-MP4 aus den KI-Szenen, Wiedergabeprüfung, Länge,
+1080×1920-Ausgabe aus dem echten 1280×720-Original,
+Ton- und Schnittqualität. Aus 720p-Quellmaterial
+entstehen dabei keine neuen 1080p-Details.
+Keine zweite KI-Analyse erforderlich:
+der folgende Export kann mit FFmpeg erfolgen.
