@@ -727,3 +727,28 @@ Versuchszähler** zurück. Deshalb **keine Analyse
 direkt nach dem Deployment** starten und den
 Test-Schalter zur Sicherheit bis zur neuen
 ausdrücklichen Testfreigabe deaktivieren.
+
+
+### CI-Abnahme der datensparsamen Fehlerdiagnose (28.12.2026)
+
+Die nachträgliche Entwickler-Korrektur
+[Commit `6c3a9dae`](https://github.com/xElisao/ReelApp/commit/6c3a9dae29155450da245e568afb404e53d701c5)
+wurde in
+[GitHub Actions `52288538221`](https://github.com/xElisao/ReelApp/actions/runs/52288538221)
+**erfolgreich geprüft**:
+
+- **239 von 239 Offline-Unit-Tests erfolgreich.**
+- Staging-Abhängigkeitschecks Python 3.12 und 3.13 erfolgreich.
+- Sechs neue Diagnose-Tests unterscheiden HTTP-Statuscodes,
+  kaputte JSON-Strukturen und unbekannte Fehler;
+  Tests prüfen, dass geheime Prompt- und API-Fehlertexte
+  **nicht** in UI-Diagnosen gelangen.
+- Keine OpenAI-API-Anfragen von CI oder diesem Update.
+- **Noch offen:** Nach Deployment die Buildkennung
+  `KI-Fehlerdiagnose 1 | 2026-12-28` im
+  Entwicklerzugang sichtbar prüfen. **Keine
+  neue Analyse starten**, bis der Betreiber diese
+  Version bestätigt und ein weiterer, ausdrücklich
+  akzeptierter begrenzter KI-Test geplant ist.
+- **Hinweis:** Der neue Code kann den früheren
+  `GoalParsingError` nicht rückwirkend klassifizieren.
