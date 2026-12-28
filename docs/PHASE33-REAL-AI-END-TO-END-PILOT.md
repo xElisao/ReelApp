@@ -632,3 +632,34 @@ prüfen. Keine geheimen Schlüssel oder Prompts
 in Screenshots teilen, App nicht neu starten,
 Prozess-Gate nicht zurücksetzen, nicht erneut
 auf Analyse klicken.
+
+
+## Spend-Dashboard zeigt 0 USD nach erstem KI-Fehler (28.12.2026)
+
+Nach dem Screenshot mit 0 Tokens im Nutzung-Dashboard
+hat der Betreiber auch die **Analysen → Ausgaben**
+für den 28. Dezember 2026 gezeigt.
+Dort ist **„Gesamtausgaben 0,00 $“** sichtbar,
+der Graph liegt auf Null.
+
+**Nur daraus belegbar:** Im gewählten Zeitraum,
+API-Ausgaben-Kontext und zum Zeitpunkt des Screenshots
+wurden **keine Kosten angezeigt**. Das ist keine
+abschließende Abrechnungsbescheinigung:
+mögliche Aktualisierungsverzögerungen oder
+Filterkontext wurden nicht unabhängig ausgeschlossen.
+
+**Fehler weiterhin offen:** Der zuvor aufgezeichnete
+`GoalParsingError` tritt im Schritt
+`Nutzerwunsch verstehen` auf. Die Funktion
+`understand_user_goal` fängt API- und JSON-
+Validierungsfehler als gemeinsame äußere Exception;
+die Ursache lässt sich weder aus 0 Tokens noch 0 USD
+ableiten. In der Analytics-Seitenleiste ist
+**„API-Fehler“** sichtbar. Das ist die nächste
+sichere Prüfung ohne erneuten API-Aufruf.
+Der Betreiber soll die Ansicht für den
+28. Dezember öffnen und nur einen anonymisierten
+Status/Fehlertyp, keine Prompt-/Response-Inhalte,
+Schlüssel oder IDs teilen. App nicht rebooten
+und Analysebutton nicht erneut anklicken.
