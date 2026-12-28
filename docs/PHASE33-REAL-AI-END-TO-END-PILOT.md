@@ -761,3 +761,27 @@ Nach erfolgreicher CI-Abnahme der neuen Fehlerdiagnose (239/239 Tests) und deren
 **Status:** Neue Staging-Version vom Betreiber im Browser bestätigt. Der konkrete Fehler des ersten KI-Aufrufs bleibt ungeklärt, weil die alte Ausnahme nicht aufgezeichnet wurde. Ein erneuter Analyseaufruf wurde im Rahmen dieser Sichtprüfung nicht ausgeführt. Da Deployments Prozesszustände zurücksetzen können, ist die prozesslokale Einmalversuchssperre nicht als fortbestehend zu bewerten.
 
 **Sichere nächste Vorbereitung:** Kontrollieren, ob die bisher verwendete Mixkit-Hotel-MP4 (26,5 s) nach dem Reload weiterhin als einziges Video geladen ist. Falls nicht, dieselbe Originaldatei erneut hochladen und ausschließlich `🔍 Video prüfen (ohne KI-Kosten)` ausführen. Die Zusatz-Detailanalyse bleibt ausgeschaltet. Erst nach dieser Kontrolle und klarer, bewusster Freigabe darf **höchstens ein** weiterer KI-Test zur Fehlerdiagnose ausgelöst werden. API-Kosten, Ergebnis und sichere technische Fehlerkategorie anschließend dokumentieren; keine Zugangsdaten speichern.
+
+
+## Hotelvideo für zweiten Diagnoseversuch vorbereitet (28.12.2026)
+
+Nach manueller Bestätigung der neuen, im Entwicklerzugang sichtbaren
+Fehlerdiagnose und Aufforderung, die ursprüngliche Mixkit-Hotel-MP4
+(26,5 s) erneut zu laden bzw. beizubehalten und nur den kostenlosen
+Preflight auszuführen, meldete der Betreiber **„bereit“**.
+
+**Status:** Hochgeladenes Hotelvideo und Bereitschaft für einen
+zweiten, bewusst gestarteten, begrenzten KI-Diagnoseversuch
+**vom Betreiber gemeldet**. Noch keine neuen Nutzungs- oder
+Ergebniswerte und kein zweiter API-Aufruf bestätigt.
+
+**Anweisung zum zweiten Versuch:** ursprünglichen Hotelwunsch
+prüfen, die zusätzliche Detailanalyse deaktiviert lassen,
+die API-Kostenbestätigung nur bewusst aktivieren und
+`🤖 Inhalt und Wunsch analysieren` **genau einmal** betätigen.
+Bei erneutem Fehler den von `ai_error_diagnostics.py` sicher
+formulierten Status bzw. die Fehlerkategorie dokumentieren;
+**keinen direkten dritten Versuch, keinen Reboot**.
+Weiter gilt das vom Betreiber kontrollierte API-Projektlimit
+von 5 USD/Monat, ohne Garantie einer absoluten Kostenobergrenze.
+Keine Passwörter oder API-Schlüssel dokumentieren.
