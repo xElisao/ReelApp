@@ -523,3 +523,10 @@ Nach erfolgreicher technischer Prüfung der freigegebenen 26,5-s-Mixkit-Hotel-MP
 **Status:** Aktivierung des booleschen Staging-Secrets **vom Betreiber gemeldet**, aber noch **nicht** durch Reboot und UI-Sichtkontrolle bestätigt. Entwickler- und Pilotpasswörter sowie `OPENAI_API_KEY` sollten unverändert bleiben. Der vorab geprüfte OpenAI-Projektausgabenrahmen beträgt 5 USD monatlich (Limit enforced, keine absolute Kostengarantie).
 
 **Nächster Schritt:** App-Reboot; danach nur mit dem Entwicklerzugang prüfen, ob die Checkbox zur bewussten kostenpflichtigen KI-Testfreigabe erscheint. **Noch nicht** `🤖 Inhalt und Wunsch analysieren` drücken und keinen API-Aufruf auslösen. Keine Secrets im Repository speichern.
+
+
+## Streamlit nach Aktivierung des KI-Smoke-Schalters neu gestartet (28.12.2026)
+
+Nach der nutzerbestätigten Speicherung von `STAGING_AI_SMOKE_TEST_ENABLED = true` in den Streamlit-Secrets wurde der Betreiber angewiesen, die geschützte Staging-App neu zu starten. Er bestätigte den Neustart mit **„neu gestartet“**.
+
+**Status:** Reboot vom Betreiber bestätigt. Die wirksame Freischaltung ist noch nicht durch eine UI-Sichtkontrolle nachgewiesen; bislang **kein kostenpflichtiger KI-Aufruf** gestartet. Nächster Schritt: im Entwicklerzugang prüfen, ob der zuvor sichtbare Hinweis zur deaktivierten KI entfällt und stattdessen die ausdrücklich zu aktivierende Checkbox zur API-Kostenfreigabe erscheint. Noch **keine Checkbox aktivieren** und den Analysebutton **nicht** anklicken. Die Pilotrolle bleibt vom KI-Analysezugang ausgeschlossen.
