@@ -752,3 +752,12 @@ wurde in
   akzeptierter begrenzter KI-Test geplant ist.
 - **Hinweis:** Der neue Code kann den früheren
   `GoalParsingError` nicht rückwirkend klassifizieren.
+
+
+## Neue KI-Fehlerdiagnose im Entwicklerzugang sichtbar (28.12.2026)
+
+Nach erfolgreicher CI-Abnahme der neuen Fehlerdiagnose (239/239 Tests) und deren Deployment wurde der Betreiber angewiesen, die privat geschützte Streamlit-App im Entwicklerzugang neu zu laden und die Buildkennung **`KI-Fehlerdiagnose 1 | 2026-12-28`** zu kontrollieren. Die Rückmeldung war **„sichtbar“**.
+
+**Status:** Neue Staging-Version vom Betreiber im Browser bestätigt. Der konkrete Fehler des ersten KI-Aufrufs bleibt ungeklärt, weil die alte Ausnahme nicht aufgezeichnet wurde. Ein erneuter Analyseaufruf wurde im Rahmen dieser Sichtprüfung nicht ausgeführt. Da Deployments Prozesszustände zurücksetzen können, ist die prozesslokale Einmalversuchssperre nicht als fortbestehend zu bewerten.
+
+**Sichere nächste Vorbereitung:** Kontrollieren, ob die bisher verwendete Mixkit-Hotel-MP4 (26,5 s) nach dem Reload weiterhin als einziges Video geladen ist. Falls nicht, dieselbe Originaldatei erneut hochladen und ausschließlich `🔍 Video prüfen (ohne KI-Kosten)` ausführen. Die Zusatz-Detailanalyse bleibt ausgeschaltet. Erst nach dieser Kontrolle und klarer, bewusster Freigabe darf **höchstens ein** weiterer KI-Test zur Fehlerdiagnose ausgelöst werden. API-Kosten, Ergebnis und sichere technische Fehlerkategorie anschließend dokumentieren; keine Zugangsdaten speichern.
