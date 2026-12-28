@@ -598,3 +598,37 @@ er abgewiesen wurde, Rechte/Modell-/Key-Zuordnung
 gezielt prüfen. Erst nach Ursachenklärung und
 erneuter ausdrücklicher Freigabe eventuell einen
 weiteren KI-Aufruf starten.
+
+
+## Usage-Dashboard nach KI-Fehler zeigt 0 Tokens (28.12.2026)
+
+Der Betreiber öffnete nach dem ersten fehlgeschlagenen KI-Smoke-Test
+das OpenAI-API-Analytics-**Nutzung**-Diagramm für den
+**28. Dezember 2026** und teilte einen Screenshot mit.
+Im sichtbaren Bereich wurde **„Gesamtzahl der Tokens: 0“**
+angezeigt; sämtliche gezeigten Token-Zeitreihen lagen auf 0.
+
+**Befund:** Im gewählten Analytics-Kontext wurden zu diesem
+Zeitpunkt keine verarbeiteten Tokens **angezeigt**. Die Ansicht
+beweist **nicht**, dass die Anfrage das richtige Projekt
+erreichte oder nicht erreichte, und **nicht**, dass es
+gar keine Kosten gab. Mögliche Erklärungen bleiben:
+abgewiesene Anfrage, falscher Filter/Projektkontext,
+Datenverzögerung oder ein vor der Modellverarbeitung
+auftretender Fehler. Der äußerste
+`GoalParsingError` verdeckt noch immer den echten
+inneren Ausnahmetyp. **Keine Kausaldiagnose oder
+neuen KI-Aufruf aus diesem Screenshot ableiten.**
+
+Die aktuelle offizielle Hilfe unter
+https://help.openai.com/de-de/articles/10478918-reviewing-api-usage-and-costs
+bestätigt: Projektfilter, Zeitauswahl (UTC)
+und verzögertes Erscheinen jüngster Nutzung
+müssen beachtet werden. **Nächster kostenfreier
+Schritt:** In **Analytics → Spend (Ausgaben)** des
+Projekts `VeloCut KI-Test` den
+28. Dezember 2026 und ggf. angebrachte Filter
+prüfen. Keine geheimen Schlüssel oder Prompts
+in Screenshots teilen, App nicht neu starten,
+Prozess-Gate nicht zurücksetzen, nicht erneut
+auf Analyse klicken.
