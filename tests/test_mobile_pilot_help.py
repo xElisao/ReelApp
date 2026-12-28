@@ -25,7 +25,7 @@ class MobilePilotGuideTests(unittest.TestCase):
         self.assertLess(password_guard, guide)
         self.assertLess(guide, upload)
         self.assertIn('expanded=is_pilot', self.code[guide:upload])
-        self.assertIn('LAB_BUILD = "KI-Zielformat 1 | 2026-12-28"', self.code)
+        self.assertIn('LAB_BUILD = "Mehrvideo-KI 1 | 2026-12-28"', self.code)
 
     def test_guide_mentions_files_zip_json_and_manual_demo(self):
         guide = self.code.split('with st.expander(\n    "📱 Erste Schritte am Handy', 1)[1]

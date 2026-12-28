@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from staging_preflight import VideoPreflightError, inspect_videos
+from candidate_windows import generate_analysis_windows
 from video_probe import VideoMetadata
 
 
@@ -41,12 +42,32 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual([x.source_id for x in result], ["video-1", "video-2"])
 
     @patch("staging_preflight.probe_video")
-    def test_three_long_videos_exceed_analysis_budget(self, probe):
+    def test_three_full_minute_videos_fit_exactly_in_24_windows(self, probe):
         def make_metadata(path, source_id):
-            return fake_metadata(source_id=source_id, duration=59.8)
+            return fake_metadata(source_id=source_id, duration=60.0)
         probe.side_effect = make_metadata
-        with self.assertRaisesRegex(VideoPreflightError, "24 insgesamt"):
-            inspect_videos([Path("1.mp4"), Path("2.mp4"), Path("3.mp4")])
+        infos = inspect_videos([Path("1.mp4"), Path("2.mp4"), Path("3.mp4")])
+        self.assertEqual(len(infos), 3)
+        plans = [
+            generate_analysis_windows(x.source_id, x.duration_seconds, video_count=3)
+            for x in infos
+        ]
+        self.assertEqual([len(x) for x in plans], [8, 8, 8])
+        self.assertEqual(sum(map(len, plans)), 24)
+        for plan in plans:
+            self.assertEqual(plan[0].start_seconds, 0)
+            self.assertEqual(plan[-1].end_seconds, 60)
+            for first, second in zip(plan, plan[1:]):
+                self.assertLessEqual(
+                    second.start_seconds, first.end_seconds,
+                    "Der gesamte Videoinhalt muss ohne Zeitluecken abgedeckt sein",
+                )
+
+    @patch("staging_preflight.probe_video")
+    def test_long_video_is_rejected_without_api(self, probe):
+        probe.return_value = fake_metadata(duration=61.0)
+        with self.assertRaises(VideoPreflightError):
+            inspect_videos([Path("over.mp4")])
 
     @patch("staging_preflight.probe_video")
     def test_zero_uploaded_videos_rejected(self, probe):

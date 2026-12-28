@@ -71,3 +71,31 @@ def generate_candidate_windows(
         )
         for start in starts
     ]
+
+
+
+# Die Multi-Clip-Analyse wahrt ein serverseitiges Fensterbudget.
+# Bei drei 60-s-Quellen decken acht Fenster je Quelle (24 insgesamt)
+# die komplette Zeitachse ohne Luecken ab. Weniger Ueberlappung
+# bedeutet geringere zeitliche Praezision; keine versteckte Teilauswahl.
+ANALYSIS_WINDOW_SECONDS = 8.0
+ANALYSIS_MAX_WINDOWS = 24
+
+
+def generate_analysis_windows(
+    source_id: str, duration_seconds: float, *, video_count: int,
+) -> list[CandidateWindow]:
+    """Gemeinsamer Fensterplan fuer kostenfreien Preflight und echte KI.
+
+    1-2 Quellen: 8-s-Fenster, Schrittweite 6 s.
+    3 Quellen: 8-s-Fenster, Schrittweite 7,5 s,
+    damit je 60 s maximal 8 API-Bildbeobachtungen anfallen.
+    """
+    if type(video_count) is not int or not 1 <= video_count <= 3:
+        raise ValueError("Videoanzahl muss zwischen 1 und 3 liegen.")
+    return generate_candidate_windows(
+        source_id, duration_seconds,
+        window_seconds=ANALYSIS_WINDOW_SECONDS,
+        stride_seconds=7.5 if video_count == 3 else 6.0,
+        max_windows=8 if video_count == 3 else 12,
+    )

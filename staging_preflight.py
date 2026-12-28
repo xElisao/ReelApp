@@ -9,7 +9,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Sequence
 
-from candidate_windows import generate_candidate_windows
+from candidate_windows import generate_analysis_windows
 from video_probe import VideoMetadata, probe_video
 
 MAX_DURATION_SECONDS = 60
@@ -36,12 +36,9 @@ def inspect_videos(paths: Sequence[Path]) -> tuple[VideoMetadata, ...]:
             )
     count = 0
     for item in metadata:
-        windows = generate_candidate_windows(
-            item.source_id,
-            item.duration_seconds,
-            window_seconds=8,
-            stride_seconds=6,
-            max_windows=12,
+        windows = generate_analysis_windows(
+            item.source_id, item.duration_seconds,
+            video_count=len(metadata),
         )
         count += len(windows)
     if count > MAX_TOTAL_COARSE_WINDOWS:

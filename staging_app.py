@@ -40,13 +40,14 @@ from staging_preflight import VideoPreflightError, inspect_videos
 from pilot_access import allowed_pilot_passwords, authorize_access, auth_fingerprint
 from hotel_demo import validate_hotel_demo_video
 from ai_trial_guard import AITrialLimitError, ProcessLocalTrialGate, validate_trial_inputs
+from candidate_windows import generate_analysis_windows
 from pilot_feedback import (
     PILOT_GROUPS, USABILITY_RESULTS, PAID_TRIAL_CHOICES, PRICE_BANDS,
     build_pilot_feedback,
 )
 
 
-LAB_BUILD = "KI-Zielformat 1 | 2026-12-28"
+LAB_BUILD = "Mehrvideo-KI 1 | 2026-12-28"
 
 
 st.set_page_config(
@@ -224,10 +225,11 @@ ai_spend_limit_confirmed = False
 if not is_pilot:
     ai_smoke_unlocked = _bool_secret("STAGING_AI_SMOKE_TEST_ENABLED")
     st.caption(
-        "Echter KI-Smoketest: maximal 1 Video bis 30 Sekunden / 30 MB, "
-        "keine zusaetzliche Detailanalyse, ein Startversuch pro laufendem "
-        "Serverprozess. Ein Neustart setzt den Zaehler zurueck. "
-        "API-Kosten sind moeglich."
+        "Entwickler-KI-Test: 1 bis 3 Videos, je maximal 60 Sekunden "
+        "und 30 MB (zusammen 75 MB). Maximal 24 grobe Analysefenster "
+        "ueber alle Videos; keine zusaetzliche Detailanalyse. "
+        "Nur ein Startversuch pro laufendem Serverprozess, "
+        "ein Neustart setzt ihn zurueck. API-Kosten sind moeglich."
     )
     if not ai_smoke_unlocked:
         st.warning(
@@ -268,7 +270,7 @@ if not is_pilot:
     instruction = st.text_area(
         "Was soll das Reel zeigen?",
         value="Zeige die spannendsten Momente",
-        help="Beispiele: Zeig die besten Kurven; Zeig schöne Bergpanoramen",
+        help="Beispiele: Zeig Hotelzimmer, Pool und Garten; Zeig Bergpanoramen",
     )
     category_label = st.selectbox(
         "Erkannte Kategorie bei Bedarf überschreiben", list(options)
@@ -315,6 +317,19 @@ if st.button("🔍 Video prüfen (ohne KI-Kosten)"):
                     f"{info.source_id}: {info.duration_seconds:.1f} Sekunden, "
                     f"{info.width} × {info.height} Pixel"
                 )
+            planned_windows = sum(
+                len(generate_analysis_windows(
+                    info.source_id, info.duration_seconds,
+                    video_count=len(infos),
+                ))
+                for info in infos
+            )
+            st.caption(
+                f"Geplante grobe KI-Bildanalysen: {planned_windows} "
+                "Zeitfenster insgesamt (plus ein Aufruf fuer den Textwunsch). "
+                "Die gesamte Videolaenge wird abgedeckt, "
+                "aber kurze Ereignisse zwischen Stichproben koennen fehlen."
+            )
         except VideoPreflightError as exc:
             st.error(str(exc))
         except Exception as exc:
@@ -393,7 +408,9 @@ def _display(report: dict, *, show_refined: bool, download_key: str) -> None:
         "exercise": "Übungen", "vehicles": "Fahrzeuge",
         "wheelie": "Wheelie", "interior": "Innenräume",
         "bedroom": "Schlafzimmer", "bed": "Betten",
-        "window": "Fenster",
+        "window": "Fenster", "pool": "Pool", "garden": "Garten",
+        "terrace": "Terrasse", "building": "Gebaeude",
+        "kitchen": "Kueche", "bathroom": "Badezimmer",
     }
     focus = goal.get("focus_tags") or []
     if focus:
@@ -459,8 +476,8 @@ if not is_pilot and st.button("🤖 Inhalt und Wunsch analysieren", type="primar
         st.error("Der kostenpflichtige KI-Test ist serverseitig gesperrt.")
     elif not ai_spend_limit_confirmed:
         st.error("Bitte erst den erzwungenen API-Key-Ausgabenschutz bestaetigen.")
-    elif not uploads or len(uploads) != 1:
-        st.error("Fuer den ersten KI-Test bitte genau ein Video hochladen.")
+    elif not uploads or not 1 <= len(uploads) <= 3:
+        st.error("Fuer diesen KI-Test bitte 1 bis 3 Videos hochladen.")
     elif refine:
         st.error("Fuer den KI-Kostentest bitte die zusaetzliche Detailanalyse deaktivieren.")
     elif len(instruction) > 1000:
@@ -486,7 +503,7 @@ if not is_pilot and st.button("🤖 Inhalt und Wunsch analysieren", type="primar
                     infos = inspect_videos(paths)
                     validate_trial_inputs(
                         video_sizes=[item.size for item in uploads],
-                        duration_seconds=infos[0].duration_seconds,
+                        video_durations_seconds=[x.duration_seconds for x in infos],
                         instruction=instruction,
                         refine=refine,
                     )

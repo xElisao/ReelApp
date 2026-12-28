@@ -9,11 +9,15 @@ Ausgabenlimit einrichten; dessen Durchsetzung kann verzoegert wirken.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from math import isfinite
+from typing import Sequence
 from threading import Lock
 
 
-MAX_AI_TRIAL_VIDEO_SECONDS = 30.0
+MAX_AI_TRIAL_VIDEOS = 3
+MAX_AI_TRIAL_VIDEO_SECONDS = 60.0
 MAX_AI_TRIAL_VIDEO_BYTES = 30 * 1024 * 1024
+MAX_AI_TRIAL_TOTAL_BYTES = 75 * 1024 * 1024
 MAX_AI_TRIAL_INSTRUCTION_LENGTH = 240
 
 
@@ -22,22 +26,34 @@ class AITrialLimitError(ValueError):
 
 
 def validate_trial_inputs(
-    *, video_sizes: list[int], duration_seconds: float,
+    *, video_sizes: Sequence[int], video_durations_seconds: Sequence[float],
     instruction: str, refine: bool,
 ) -> None:
-    """Fail closed: nur 1 Video, 30 Sekunden, keine Detail-KI."""
-    if len(video_sizes) != 1:
-        raise AITrialLimitError(
-            "Fuer den ersten KI-Test bitte genau ein Originalvideo waehlen."
-        )
-    if video_sizes[0] <= 0 or video_sizes[0] > MAX_AI_TRIAL_VIDEO_BYTES:
-        raise AITrialLimitError(
-            "Fuer den ersten KI-Test darf die MP4 hoechstens 30 MB gross sein."
-        )
-    if not 0 < duration_seconds <= MAX_AI_TRIAL_VIDEO_SECONDS:
-        raise AITrialLimitError(
-            "Fuer den ersten KI-Test muss das Video hoechstens 30 Sekunden lang sein."
-        )
+    """Fail closed: 1-3 Videos je bis 60 s / 30 MB, gesamt 75 MB.
+
+    Diese Grenzen betreffen nur den entwicklerinternen KI-Smoke-Test.
+    Sie gelten VOR allen API-Aufrufen; eine harte Ausgabengrenze
+    auf OpenAI-Projektebene bleibt separat erforderlich.
+    """
+    if not 1 <= len(video_sizes) <= MAX_AI_TRIAL_VIDEOS:
+        raise AITrialLimitError("Fuer den KI-Test bitte 1 bis 3 Originalvideos waehlen.")
+    if len(video_durations_seconds) != len(video_sizes):
+        raise AITrialLimitError("Fuer jedes Video muss eine Pruefdauer vorliegen.")
+    if any(
+        type(size) is not int or size <= 0 or size > MAX_AI_TRIAL_VIDEO_BYTES
+        for size in video_sizes
+    ):
+        raise AITrialLimitError("Jedes Originalvideo darf hoechstens 30 MB gross sein.")
+    if sum(video_sizes) > MAX_AI_TRIAL_TOTAL_BYTES:
+        raise AITrialLimitError("Alle Videos zusammen duerfen hoechstens 75 MB gross sein.")
+    if any(
+        isinstance(duration, bool)
+        or not isinstance(duration, (int, float))
+        or not isfinite(duration)
+        or not 0 < duration <= MAX_AI_TRIAL_VIDEO_SECONDS
+        for duration in video_durations_seconds
+    ):
+        raise AITrialLimitError("Jedes Video muss zwischen 0 und 60 Sekunden lang sein.")
     if not isinstance(instruction, str) or not instruction.strip():
         raise AITrialLimitError("Bitte einen kurzen eigenen Wunsch eingeben.")
     if len(instruction) > MAX_AI_TRIAL_INSTRUCTION_LENGTH:
@@ -47,7 +63,6 @@ def validate_trial_inputs(
             "Bitte 'Interessante Stellen genauer untersuchen' deaktivieren: "
             "die Detail-KI ist im Kostentest gesperrt."
         )
-
 
 @dataclass
 class ProcessLocalTrialGate:

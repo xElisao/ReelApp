@@ -24,6 +24,12 @@ _VISIBLE_FOCUS_PATTERNS = (
     (r"\binnenraum\w*|\bzimmer\w*", "interior"),
     (r"\bbett\w*|\bbetten\w*", "bed"),
     (r"\bfenster\w*", "window"),
+    (r"\bpool\w*|\bschwimmbecken\w*|\bswimmingpool\w*", "pool"),
+    (r"\bgarten\w*|\bgaerten\w*|\bgärten\w*", "garden"),
+    (r"\bterrass\w*", "terrace"),
+    (r"\bgebaeude\w*|\bgebäude\w*|\bfassade\w*", "building"),
+    (r"\bkueche\w*|\bküche\w*", "kitchen"),
+    (r"\bbadezimmer\w*|\bbad\b", "bathroom"),
     (r"\bfitness\b|\bworkout\w*|\bgym\b", "fitness"),
     (r"\btrainings?\b|\bübung\w*", "exercise"),
 )
@@ -191,8 +197,12 @@ def understand_user_goal(
         "nicht im Mittelpunkt stehen sollen), "
         "uncheckable_requests (nicht mit diesem Tagvokabular überprüfbare "
         "inhaltliche Wünsche, als kurze deutsche Strings). "
-        "Hotelzimmer: sichtbare Raummerkmale sind bedroom/interior, "
-        "Bett und Fenster sind bed/window. Ein Bett beweist aber kein Hotel. "
+        "Unterkunft: sichtbare Zimmermerkmale sind bedroom/interior, "
+        "Bett/Fenster sind bed/window, Aussenansichten koennen pool, "
+        "garden, terrace oder building enthalten. Bade- und "
+        "Kuechenansichten koennen bathroom/kitchen zeigen. "
+        "Nur die Nutzerpraeferenz interpretieren; ein Bett "
+        "beweist kein Hotel. "
         "Nenne bei erkennbaren Motiven immer passende focus_tags; sie "
         "beschreiben Nutzerpräferenzen und behaupten NICHT, dass das Video "
         "diese Motive enthält. Ordne normale Wörter und Umschreibungen "

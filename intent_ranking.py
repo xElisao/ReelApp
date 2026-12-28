@@ -17,7 +17,7 @@ from visual_diversity import ShotFingerprint, likely_same_camera_view
 
 STYLE_TAGS = {
     "action": frozenset({"cornering", "overtaking", "wheelie", "sports", "exercise"}),
-    "scenic": frozenset({"scenery", "mountains", "forest", "water", "sunset", "city"}),
+    "scenic": frozenset({"scenery", "mountains", "forest", "water", "sunset", "city", "pool", "garden", "terrace"}),
     "emotional": frozenset({"reaction", "gesture", "people", "sunset"}),
     "informative": frozenset({"product", "gesture", "food"}),
     "balanced": frozenset(),

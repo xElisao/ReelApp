@@ -19,7 +19,7 @@ from typing import Callable
 
 from adaptive_refinement import refine_for_goal
 from batch_frames import extract_frame_cache, select_cached_frames
-from candidate_windows import generate_candidate_windows
+from candidate_windows import generate_analysis_windows
 from content_understanding import observe_window
 from highlight_models import CONTENT_NICHES
 from intent_ranking import rank_for_goal
@@ -69,9 +69,8 @@ def analyze_files(
     windows = [
         (item, window)
         for item in metadata
-        for window in generate_candidate_windows(
-            item.source_id, item.duration_seconds,
-            window_seconds=8, stride_seconds=6, max_windows=12,
+        for window in generate_analysis_windows(
+            item.source_id, item.duration_seconds, video_count=len(metadata),
         )
     ]
     if len(windows) > MAX_TOTAL_WINDOWS:
