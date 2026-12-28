@@ -910,3 +910,38 @@ Auch dieses Schema benötigt erst einen bewusst
 genehmigten begrenzten Praxistest. Bisherige
 Berechtigungen, kostenpflichtige Einmalversuchssperre,
 privater Streamlit-Zugang und `main` bleiben unberührt.
+
+
+### Vollständige CI-Abnahme der strikten KI-Antwortschemata (28.12.2026)
+
+Nach Behebung eines von GitHub Actions beim ersten Commit entdeckten
+Syntaxfehlers in der neuen Hotel-Prompt-Formulierung und der
+zusätzlichen Absicherung der Bildbeobachtungsantworten bestanden
+die endgültigen CI-Prüfungen auf
+[Commit `aa21c1ee`](https://github.com/xElisao/ReelApp/commit/aa21c1eed4e810fefd32b5762696b39bc9817c28)
+im [Workflow `52290941939`](https://github.com/xElisao/ReelApp/actions/runs/52290941939)
+vollständig:
+
+- **249 von 249 Offline-Tests bestanden.**
+- **Python 3.12 und 3.13:** sämtliche
+  Staging-Abhängigkeitschecks bestanden.
+- Mock-Tests decken das strikte Zielschema
+  und strikte Bildbeobachtungsschema ab,
+  inklusive Hotelzimmer-/Bett-/Fensterwunsch,
+  erkennbaren Bildmotiven, ungültigen Tags,
+  zurückgewiesenen Halluzinationen und
+  **ohne automatische API-Wiederholungen**.
+- **Kein kostenpflichtiger OpenAI-Aufruf**
+  durch die Implementierung oder Tests.
+- Die neue Buildkennung ist
+  **`KI-Zielformat 1 | 2026-12-28`**.
+- **Manuelle Sichtprüfung dieses Builds im
+  geschützten Entwicklerzugang noch offen.**
+  Vor einem dritten begrenzten KI-Praxistest
+  zuerst diese Buildkennung kontrollieren.
+  Die prozesslokale Einmalversuchssperre
+  kann durch das Deployment zurückgesetzt
+  worden sein, weshalb der bestehende
+  Feature-Schalter nicht als neues
+  Testeinverständnis gilt. Es wird
+  **noch kein weiterer KI-Aufruf angeordnet**.
